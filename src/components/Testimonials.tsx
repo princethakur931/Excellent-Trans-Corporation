@@ -1,16 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { motion, AnimatePresence } from "framer-motion";
 
+const slideVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 40 : -40,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? -40 : 40,
+    opacity: 0,
+  }),
+};
+
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
   const testimonials = siteConfig.testimonials;
 
-  const next = () => setCurrent((p) => (p + 1) % testimonials.length);
-  const prev = () => setCurrent((p) => (p - 1 + testimonials.length) % testimonials.length);
+  const next = useCallback(() => {
+    setDirection(1);
+    setCurrent((p) => (p + 1) % testimonials.length);
+  }, [testimonials.length]);
+
+  const prev = useCallback(() => {
+    setDirection(-1);
+    setCurrent((p) => (p - 1 + testimonials.length) % testimonials.length);
+  }, [testimonials.length]);
+
+  const goTo = useCallback(
+    (index: number) => {
+      setDirection(index > current ? 1 : -1);
+      setCurrent(index);
+    },
+    [current]
+  );
+
+  // Auto-play: Automatically advance to next slide every 4.5 seconds
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      next();
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, next]);
 
   return (
     <section className="section-padding bg-[#F8F5E6]">
@@ -26,27 +69,46 @@ export default function Testimonials() {
           <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
         </div>
 
-        <div className="relative max-w-3xl mx-auto flex items-center gap-2 sm:gap-5">
-          {/* Left Prev Button (Lime Green Circle matching right button) */}
+        <div
+          className="relative max-w-3xl mx-auto flex items-center gap-2 sm:gap-5"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+        >
+          {/* Left Prev Button */}
           <button
             type="button"
             onClick={prev}
             aria-label="Previous client testimonial"
-            className="w-11 h-11 min-w-[44px] rounded-full bg-[#B6D94C] shadow-md hover:brightness-95 flex items-center justify-center text-[#171C2C] transition-all shrink-0 cursor-pointer"
+            className="w-11 h-11 min-w-[44px] rounded-full bg-[#B6D94C] shadow-md hover:brightness-95 active:scale-95 flex items-center justify-center text-[#171C2C] transition-all shrink-0 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
 
-          {/* Card */}
-          <div className="flex-1 min-w-0">
-            <AnimatePresence mode="wait">
+          {/* Testimonial Card Container */}
+          <div className="flex-1 min-w-0 overflow-hidden">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.article
                 key={testimonials[current].id}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.25 }}
-                className="bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-sm border border-slate-100"
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={(_e, { offset, velocity }) => {
+                  const swipeThreshold = 40;
+                  if (offset.x < -swipeThreshold || velocity.x < -300) {
+                    next();
+                  } else if (offset.x > swipeThreshold || velocity.x > 300) {
+                    prev();
+                  }
+                }}
+                className="bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-sm border border-slate-100 cursor-grab active:cursor-grabbing select-none"
               >
                 <div className="flex items-start gap-3 sm:gap-4 mb-5">
                   <Quote
@@ -94,22 +156,22 @@ export default function Testimonials() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setCurrent(i)}
+                  onClick={() => goTo(i)}
                   aria-label={`View testimonial ${i + 1}`}
                   className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                    i === current ? "w-7 bg-[#1937A5]" : "w-2.5 bg-[#1937A5]/25"
+                    i === current ? "w-7 bg-[#1937A5]" : "w-2.5 bg-[#1937A5]/25 hover:bg-[#1937A5]/50"
                   }`}
                 />
               ))}
             </div>
           </div>
 
-          {/* Right Next Button (Lime Green Circle matching reference!) */}
+          {/* Right Next Button */}
           <button
             type="button"
             onClick={next}
             aria-label="Next client testimonial"
-            className="w-11 h-11 min-w-[44px] rounded-full bg-[#B6D94C] shadow-md hover:brightness-95 flex items-center justify-center text-[#171C2C] transition-all shrink-0 cursor-pointer"
+            className="w-11 h-11 min-w-[44px] rounded-full bg-[#B6D94C] shadow-md hover:brightness-95 active:scale-95 flex items-center justify-center text-[#171C2C] transition-all shrink-0 cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

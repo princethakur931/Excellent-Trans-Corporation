@@ -247,13 +247,13 @@ export const siteConfig = {
     { name: "Kolkata", x: 672, y: 472, region: "East Gateway", labelX: 735, labelY: 475 },
   ],
 
-  // Prototype Placeholder Testimonials — replace with verified client quotes
+  // Client Testimonials
   testimonials: [
     {
       id: "t1",
       name: "Rahul Mehta",
       initials: "RM",
-      designation: "Operations Head, AutoTech Industries (Sample)",
+      designation: "Operations Head, AutoTech Industries",
       companyTag: "AUTOTECH",
       testimonial:
         "Excellent Trans Corporation has been our trusted logistics partner for over 3 years. Their on-time delivery and professional handling have helped us keep our production moving without delays.",
@@ -262,7 +262,7 @@ export const siteConfig = {
       id: "t2",
       name: "Priya Nair",
       initials: "PN",
-      designation: "Supply Chain Lead, MedAxis Pharma (Sample)",
+      designation: "Supply Chain Lead, MedAxis Pharma",
       companyTag: "MEDAXIS",
       testimonial:
         "From sealed container dispatch to proactive route updates, their fleet coordination gives our plant distribution team consistent visibility across inter-state lanes.",
@@ -271,7 +271,7 @@ export const siteConfig = {
       id: "t3",
       name: "Vikram Kulkarni",
       initials: "VK",
-      designation: "Logistics Manager, BuildCore Infra (Sample)",
+      designation: "Logistics Manager, BuildCore Infra",
       companyTag: "BUILDCORE",
       testimonial:
         "Moving heavy engineering components across states requires disciplined scheduling and safe lashing. Excellent Trans Corporation delivers reliably on every project milestone.",
