@@ -224,10 +224,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 4. Service Comparison Matrix */}
-      <section className="py-16 bg-white border-t border-slate-200">
+      {/* 4. Service Comparison Matrix — Full width on mobile, no cramped box */}
+      <section className="py-12 sm:py-16 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <span className="text-xs md:text-sm font-bold tracking-wider text-[#1937A5] uppercase">
               SELECT THE BEST FIT
             </span>
@@ -241,53 +241,125 @@ export default function ServicesPage() {
               Compare freight modes based on load size, transit velocity, and operational requirements.
             </p>
           </div>
+        </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        {/* Full-width container: Edge-to-edge on mobile, framed on tablet/desktop */}
+        <div className="w-full sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8">
+          <div className="w-full overflow-hidden border-y sm:border border-slate-200 sm:rounded-2xl bg-white shadow-none sm:shadow-sm">
+            <table className="w-full table-fixed text-left border-collapse text-[10px] min-[360px]:text-[11px] sm:text-sm">
               <thead>
                 <tr className="bg-[#171C2C] text-white">
-                  <th className="p-4 font-bold">Parameter</th>
-                  <th className="p-4 font-bold text-[#B6D94C]">Full Truck Load (FTL)</th>
-                  <th className="p-4 font-bold">Part Truck Load (PTL)</th>
-                  <th className="p-4 font-bold">Industrial & Heavy Lift</th>
-                  <th className="p-4 font-bold">Port Container Drayage</th>
+                  <th className="w-[22%] sm:w-[20%] p-1.5 min-[360px]:p-2 sm:p-4 font-bold border-r border-white/10 sm:border-r-0">
+                    <span className="block sm:hidden">Parameter</span>
+                    <span className="hidden sm:inline">Parameter</span>
+                  </th>
+                  <th className="w-[19.5%] sm:w-[20%] p-1.5 min-[360px]:p-2 sm:p-4 font-bold text-[#B6D94C] border-r border-white/10 sm:border-r-0">
+                    <span className="block sm:hidden">FTL</span>
+                    <span className="hidden sm:inline">Full Truck Load (FTL)</span>
+                  </th>
+                  <th className="w-[19.5%] sm:w-[20%] p-1.5 min-[360px]:p-2 sm:p-4 font-bold border-r border-white/10 sm:border-r-0">
+                    <span className="block sm:hidden">PTL</span>
+                    <span className="hidden sm:inline">Part Truck Load (PTL)</span>
+                  </th>
+                  <th className="w-[19.5%] sm:w-[20%] p-1.5 min-[360px]:p-2 sm:p-4 font-bold border-r border-white/10 sm:border-r-0">
+                    <span className="block sm:hidden">Industrial</span>
+                    <span className="hidden sm:inline">Industrial & Heavy Lift</span>
+                  </th>
+                  <th className="w-[19.5%] sm:w-[20%] p-1.5 min-[360px]:p-2 sm:p-4 font-bold">
+                    <span className="block sm:hidden">Port Cargo</span>
+                    <span className="hidden sm:inline">Port Container Drayage</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
                 <tr>
-                  <td className="p-4 font-bold text-[#171C2C]">Load Size</td>
-                  <td className="p-4 font-semibold text-[#1937A5]">Full vehicle (7T - 25T)</td>
-                  <td className="p-4">100 kg - 5,000 kg</td>
-                  <td className="p-4">Up to 40T+ (ODC)</td>
-                  <td className="p-4">20ft / 40ft ISO Container</td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 font-bold text-[#171C2C] border-r border-slate-100 sm:border-r-0">
+                    Load Size
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 font-semibold text-[#1937A5] border-r border-slate-100 sm:border-r-0 leading-tight">
+                    <span className="block sm:hidden">Full truck (7T - 25T)</span>
+                    <span className="hidden sm:inline">Full vehicle (7T - 25T)</span>
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    100 kg - 5,000 kg
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Up to 40T+ (ODC)
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 leading-tight">
+                    <span className="block sm:hidden">20ft / 40ft ISO</span>
+                    <span className="hidden sm:inline">20ft / 40ft ISO Container</span>
+                  </td>
                 </tr>
-                <tr className="bg-slate-50/50">
-                  <td className="p-4 font-bold text-[#171C2C]">Transit Method</td>
-                  <td className="p-4">Direct Point-to-Point</td>
-                  <td className="p-4">Scheduled Hub Consolidation</td>
-                  <td className="p-4">Surveyed Route Linehaul</td>
-                  <td className="p-4">Port to Factory / ICD</td>
+                <tr className="bg-slate-50/60">
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 font-bold text-[#171C2C] border-r border-slate-100 sm:border-r-0">
+                    Transit
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Direct Point-to-Point
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    <span className="block sm:hidden">Hub Consolidation</span>
+                    <span className="hidden sm:inline">Scheduled Hub Consolidation</span>
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Surveyed Linehaul
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 leading-tight">
+                    Port to Factory
+                  </td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-[#171C2C]">Container Seal</td>
-                  <td className="p-4">Digital / Bolt Seal</td>
-                  <td className="p-4">Barcoded Cartons & Straps</td>
-                  <td className="p-4">Grade-80 Chain Lashing</td>
-                  <td className="p-4">Customs Port Seal</td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 font-bold text-[#171C2C] border-r border-slate-100 sm:border-r-0">
+                    Seal
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Digital / Bolt Seal
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    <span className="block sm:hidden">Barcoded Straps</span>
+                    <span className="hidden sm:inline">Barcoded Cartons & Straps</span>
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Grade-80 Chain
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 leading-tight">
+                    Customs Port Seal
+                  </td>
                 </tr>
-                <tr className="bg-slate-50/50">
-                  <td className="p-4 font-bold text-[#171C2C]">Tracking Visibility</td>
-                  <td className="p-4">Real-Time Vehicle GPS</td>
-                  <td className="p-4">Milestone Hub Scans</td>
-                  <td className="p-4">GPS + Pilot Navigation</td>
-                  <td className="p-4">Port Gate & Highway GPS</td>
+                <tr className="bg-slate-50/60">
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 font-bold text-[#171C2C] border-r border-slate-100 sm:border-r-0">
+                    Tracking
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Live Vehicle GPS
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Milestone Hub Scans
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    GPS + Pilot Car
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 leading-tight">
+                    Port & Highway GPS
+                  </td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-[#171C2C]">Best Used For</td>
-                  <td className="p-4">Daily plant dispatches</td>
-                  <td className="p-4">Small batches & spare parts</td>
-                  <td className="p-4">Turbines, CNCs, steel plants</td>
-                  <td className="p-4">Import / Export trade cargo</td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 font-bold text-[#171C2C] border-r border-slate-100 sm:border-r-0">
+                    Best For
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Daily factory loads
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Small batches & parts
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
+                    Heavy CNCs & turbines
+                  </td>
+                  <td className="p-1.5 min-[360px]:p-2 sm:p-4 leading-tight">
+                    Import / Export trade
+                  </td>
                 </tr>
               </tbody>
             </table>

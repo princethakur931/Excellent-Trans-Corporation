@@ -52,7 +52,7 @@ export const siteConfig = {
   phoneLink: "tel:+919870407755",
   email: "info@excellenttrans.example",
   whatsappNumber: "919870407755",
-  address: "Plot XX, Logistics Park, Industrial Corridor, City — 400001, India (Placeholder)",
+  address: "Transport Nagar - Nigdi, Pune, Maharashtra, India",
 
   social: {
     facebook: "#contact",
@@ -330,12 +330,20 @@ export const siteConfig = {
 
   branches: [
     {
-      city: "Head Office — Mumbai",
+      city: "Head Office — Pune",
+      state: "Maharashtra",
+      address: "Transport Nagar - Nigdi, Pune, Maharashtra, India",
+      phone: "+91 98704 07755",
+      email: "pune@excellenttrans.example",
+      isHeadquarters: true,
+    },
+    {
+      city: "Mumbai Port Gateway",
       state: "Maharashtra",
       address: "Plot 42, Logistics Park, Near JNPT Port Corridor, Navi Mumbai — 400707",
       phone: "+91 98704 07755",
       email: "mumbai@excellenttrans.example",
-      isHeadquarters: true,
+      isHeadquarters: false,
     },
     {
       city: "Delhi NCR Regional Hub",
