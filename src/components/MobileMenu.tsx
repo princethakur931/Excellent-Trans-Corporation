@@ -181,14 +181,30 @@ export default function MobileMenu({
                           onClick={() => toggleSection(item.label)}
                           aria-label={`Toggle ${item.label} dropdown sub-items`}
                           aria-expanded={isExpanded}
-                          className="py-3 px-3.5 flex items-center gap-2 text-slate-500 hover:text-[#1937A5] cursor-pointer"
+                          className={`py-3 px-3.5 flex items-center gap-2 cursor-pointer transition-colors ${
+                            isActive
+                              ? "text-white"
+                              : "text-slate-500 hover:text-[#1937A5]"
+                          }`}
                         >
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-900/10 text-slate-700 font-bold">
+                          <span
+                            className={`text-[11px] px-2 py-0.5 rounded-full font-extrabold transition-colors ${
+                              isActive
+                                ? "bg-white text-[#1937A5]"
+                                : "bg-amber-900/10 text-slate-700"
+                            }`}
+                          >
                             {item.subItems!.length}
                           </span>
                           <ChevronDown
                             className={`w-5 h-5 transition-transform duration-200 ${
-                              isExpanded ? "rotate-180 text-[#1937A5]" : "text-slate-400"
+                              isExpanded ? "rotate-180" : ""
+                            } ${
+                              isActive
+                                ? "text-white"
+                                : isExpanded
+                                ? "text-[#1937A5]"
+                                : "text-slate-400"
                             }`}
                           />
                         </button>

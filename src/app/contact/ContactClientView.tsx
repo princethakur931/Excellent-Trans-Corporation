@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Phone,
   Mail,
@@ -75,7 +76,7 @@ export default function ContactClientView() {
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#B6D94C] font-semibold">Contact & Branches</span>
+            <span className="text-[#B6D94C] font-semibold">Contact</span>
           </nav>
 
           <div className="max-w-3xl">
@@ -324,54 +325,19 @@ export default function ContactClientView() {
             </div>
           </div>
 
-          {/* Right Info Column — Corporate HQ & Assurances */}
+          {/* Right Info Column — Corporate HQ Graphic Banner & Assurances */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#171C2C] text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
-              <span className="text-xs font-bold text-[#B6D94C] uppercase tracking-wider">
-                CORPORATE HEADQUARTERS
-              </span>
-              <h3 className="text-2xl font-bold" style={{ fontFamily: "var(--font-manrope)" }}>
-                {siteConfig.companyFullName}
-              </h3>
-              <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                Centralized dispatch operations, fleet telematics control room, and commercial contracting management.
-              </p>
-
-              <div className="space-y-4 pt-2 border-t border-white/10 text-xs sm:text-sm">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#B6D94C] shrink-0 mt-1" />
-                  <div>
-                    <strong className="text-white block">Registered Address:</strong>
-                    <span className="text-white/75">{siteConfig.address}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#B6D94C] shrink-0 mt-1" />
-                  <div>
-                    <strong className="text-white block">Direct Control Phone:</strong>
-                    <span className="text-white/75">{siteConfig.phone}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#B6D94C] shrink-0 mt-1" />
-                  <div>
-                    <strong className="text-white block">Commercial Inquiries:</strong>
-                    <span className="text-white/75">{siteConfig.email}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#B6D94C] shrink-0 mt-1" />
-                  <div>
-                    <strong className="text-white block">Operating Hours:</strong>
-                    <span className="text-white/75">
-                      24 Hours / 7 Days a Week (Fleet Dispatch & Emergency Line)
-                    </span>
-                  </div>
-                </div>
-              </div>
+            {/* Corporate HQ Banner Image — Full width edge-to-edge on mobile, sleek framed card on desktop */}
+            <div className="-mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full rounded-none sm:rounded-3xl overflow-hidden shadow-lg border-y sm:border border-white/10 bg-[#171C2C]">
+              <Image
+                src="/images/contact-hq-banner.jpg"
+                alt="Excellent Trans Corporation Corporate Headquarters - Transport Nagar - Nigdi, Pune, Maharashtra"
+                width={1024}
+                height={341}
+                sizes="(max-width: 1024px) 100vw, 520px"
+                className="w-full h-auto object-cover block"
+                priority
+              />
             </div>
 
             {/* Quick Guarantees */}
@@ -395,70 +361,6 @@ export default function ContactClientView() {
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Complete Regional Branch Network Grid */}
-      <section className="py-16 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs md:text-sm font-bold tracking-wider text-[#1937A5] uppercase">
-              LOCAL HUBS
-            </span>
-            <h2
-              className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#171C2C] mt-1"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Our Regional Branch Offices
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Physical staging yards, branch management, and vehicle dispatch centers across India.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {siteConfig.branches.map((b) => (
-              <div
-                key={b.city}
-                className="p-6 rounded-2xl bg-[#F8F5E6] border border-slate-200 hover:border-[#1937A5]/40 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-[#1937A5] uppercase tracking-wider">
-                      {b.state}
-                    </span>
-                    {b.isHeadquarters && (
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#1937A5] text-white font-bold">
-                        Head Office
-                      </span>
-                    )}
-                  </div>
-                  <h3
-                    className="text-lg font-bold text-[#171C2C] mb-2"
-                    style={{ fontFamily: "var(--font-manrope)" }}
-                  >
-                    {b.city}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                    {b.address}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-200/80 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-500 font-medium">Branch Phone:</span>
-                    <a href={`tel:${b.phone}`} className="font-bold text-[#1937A5] hover:underline">
-                      {b.phone}
-                    </a>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-500 font-medium">Email Desk:</span>
-                    <span className="font-medium text-slate-700">{b.email}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
