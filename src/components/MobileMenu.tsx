@@ -134,7 +134,7 @@ export default function MobileMenu({
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation menu"
-                className="w-11 h-11 rounded-xl bg-white/80 hover:bg-white border border-amber-900/10 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-xl bg-[#B6D94C] hover:brightness-95 flex items-center justify-center transition-all cursor-pointer shadow-xs"
               >
                 <X className="w-5 h-5 text-[#171C2C]" />
               </button>
@@ -161,8 +161,8 @@ export default function MobileMenu({
                           isActive
                             ? "bg-[#1937A5] text-white"
                             : isExpanded
-                            ? "bg-white/80 text-[#171C2C]"
-                            : "text-[#171C2C] hover:bg-white/60"
+                            ? "bg-amber-900/[0.04] text-[#171C2C]"
+                            : "text-[#171C2C] hover:bg-amber-900/[0.04]"
                         }`}
                       >
                         {/* Parent Title: Direct Navigation on click */}
@@ -202,14 +202,14 @@ export default function MobileMenu({
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.2 }}
-                            className="overflow-hidden bg-white/70 rounded-xl mt-1 p-1.5 space-y-0.5 border border-amber-900/10"
+                            className="overflow-hidden bg-[#F8F5E6] rounded-xl mt-1 p-1.5 space-y-0.5 border border-amber-900/10"
                           >
                             {item.subItems!.map((sub) => (
                               <Link
                                 key={sub.label}
                                 href={sub.href}
                                 onClick={onClose}
-                                className="flex items-center px-3.5 py-2.5 text-sm text-slate-700 hover:text-[#1937A5] hover:bg-[#F8F5E6] rounded-lg font-medium transition-colors"
+                                className="flex items-center px-3.5 py-2.5 text-sm text-slate-700 hover:text-[#1937A5] hover:bg-amber-900/[0.05] rounded-lg font-medium transition-colors"
                               >
                                 <span>{sub.label}</span>
                               </Link>
@@ -235,7 +235,7 @@ export default function MobileMenu({
                       className={`flex items-center min-h-[48px] px-4 py-3 text-base font-semibold rounded-xl transition-colors ${
                         isActive
                           ? "bg-[#1937A5] text-white"
-                          : "text-[#171C2C] hover:bg-white/60"
+                          : "text-[#171C2C] hover:bg-amber-900/[0.04]"
                       }`}
                       style={{ fontFamily: "var(--font-manrope)" }}
                     >

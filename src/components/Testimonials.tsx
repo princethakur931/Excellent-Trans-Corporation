@@ -15,29 +15,24 @@ export default function Testimonials() {
   return (
     <section className="section-padding bg-[#F8F5E6]">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 md:mb-12">
-          <div>
-            <p className="eyebrow">CLIENT TESTIMONIALS</p>
-            <h2
-              className="text-[26px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              What Our Clients Say
-            </h2>
-            <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
-          </div>
-          <span className="text-[11px] font-medium text-[#697586] bg-white border border-slate-200 px-3 py-1 rounded-full self-start sm:self-auto">
-            Sample Placeholder Feedback
-          </span>
+        <div className="mb-8 md:mb-12">
+          <p className="eyebrow">CLIENT TESTIMONIALS</p>
+          <h2
+            className="text-[26px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight"
+            style={{ fontFamily: "var(--font-manrope)" }}
+          >
+            What Our Clients Say
+          </h2>
+          <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
         </div>
 
         <div className="relative max-w-3xl mx-auto flex items-center gap-2 sm:gap-5">
-          {/* Left Prev Button (Light Grey/White Circle) */}
+          {/* Left Prev Button (Lime Green Circle matching right button) */}
           <button
             type="button"
             onClick={prev}
             aria-label="Previous client testimonial"
-            className="w-11 h-11 min-w-[44px] rounded-full bg-white border border-slate-200 shadow-sm hover:bg-slate-100 flex items-center justify-center text-[#171C2C] transition-colors shrink-0 cursor-pointer"
+            className="w-11 h-11 min-w-[44px] rounded-full bg-[#B6D94C] shadow-md hover:brightness-95 flex items-center justify-center text-[#171C2C] transition-all shrink-0 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>

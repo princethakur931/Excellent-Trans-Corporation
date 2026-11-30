@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -26,27 +25,6 @@ const serviceIcons = {
 } as const;
 
 export default function Services() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const carouselRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = () => {
-    if (!carouselRef.current) return;
-    const { scrollLeft, clientWidth } = carouselRef.current;
-    if (clientWidth > 0) {
-      const index = Math.round(scrollLeft / clientWidth);
-      setActiveIndex(index);
-    }
-  };
-
-  const scrollToIndex = (index: number) => {
-    if (!carouselRef.current) return;
-    carouselRef.current.scrollTo({
-      left: index * carouselRef.current.clientWidth,
-      behavior: "smooth",
-    });
-    setActiveIndex(index);
-  };
-
   const handleSelectService = (service: ServiceItem) => {
     window.dispatchEvent(
       new CustomEvent("etc:select-cargo", {
@@ -86,15 +64,22 @@ export default function Services() {
           </Link>
         </div>
 
-        {/* Mobile: 1 Complete Card at a time, 100% container width, perfectly centered */}
-        <div className="md:hidden">
+        {/* Mobile: Exactly 1 card per screen, 16px inter-card gap, smooth horizontal swipe without vertical scroll interference */}
+        <div className="md:hidden w-full overflow-hidden">
           <div
-            ref={carouselRef}
-            onScroll={handleScroll}
-            className="w-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar scroll-smooth"
+            className="w-full flex gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar touch-pan-y"
+            style={{
+              overscrollBehaviorX: "contain",
+              scrollSnapType: "x mandatory",
+              WebkitOverflowScrolling: "touch",
+            }}
           >
             {siteConfig.services.map((service, i) => (
-              <div key={service.id} className="w-full shrink-0 snap-center">
+              <div
+                key={service.id}
+                className="min-w-full w-full shrink-0 snap-center"
+                style={{ scrollSnapStop: "always" }}
+              >
                 <ServiceCard
                   service={service}
                   index={i}
@@ -102,23 +87,6 @@ export default function Services() {
                   onSelect={() => handleSelectService(service)}
                 />
               </div>
-            ))}
-          </div>
-
-          {/* Pagination Indicators */}
-          <div className="flex items-center justify-center gap-2 pt-4">
-            {siteConfig.services.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => scrollToIndex(i)}
-                aria-label={`Go to service card ${i + 1}`}
-                className={`transition-all rounded-full cursor-pointer ${
-                  activeIndex === i
-                    ? "w-6 h-2 bg-[#1937A5]"
-                    : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
-                }`}
-              />
             ))}
           </div>
         </div>
@@ -152,14 +120,8 @@ function ServiceCard({
 }) {
   const Icon = serviceIcons[service.icon];
 
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#3159E8]/40 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between w-full"
-    >
+  const cardContent = (
+    <div className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 md:hover:border-[#3159E8]/40 shadow-xs md:hover:shadow-xl transition-all duration-300 flex flex-col justify-between w-full">
       <div>
         <div className="relative h-44 sm:h-44 overflow-hidden bg-[#EAF1FC]">
           <Image
@@ -167,9 +129,9 @@ function ServiceCard({
             alt={service.title}
             fill
             sizes={mobile ? "100vw" : "(max-width: 1024px) 50vw, 33vw"}
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover md:group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171C2C]/45 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#171C2C]/45 via-transparent to-transparent pointer-events-none" />
           {/* Minimal Cobalt Blue Icon Badge */}
           <div className="absolute bottom-3 left-3.5 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm shadow-sm flex items-center justify-center text-[#1937A5]">
             <Icon className="w-5 h-5" />
@@ -178,7 +140,7 @@ function ServiceCard({
 
         <div className="p-4 sm:p-5">
           <h3
-            className="text-[17px] sm:text-lg font-semibold text-[#171C2C] leading-snug mb-1.5 group-hover:text-[#1937A5] transition-colors"
+            className="text-[17px] sm:text-lg font-semibold text-[#171C2C] leading-snug mb-1.5 md:group-hover:text-[#1937A5] transition-colors"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             {service.title}
@@ -192,7 +154,7 @@ function ServiceCard({
       <div className="px-4 sm:px-5 pb-4 pt-1 flex items-center justify-between border-t border-slate-200/50">
         <Link
           href={`/services/${service.id}`}
-          className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors py-1"
+          className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#1937A5] md:hover:text-[#3159E8] transition-colors py-1"
           style={{ fontFamily: "var(--font-manrope)" }}
         >
           <span>Explore Details</span>
@@ -203,11 +165,29 @@ function ServiceCard({
           type="button"
           onClick={onSelect}
           aria-label={`Request quote for ${service.title}`}
-          className="w-9 h-9 min-w-[36px] rounded-full bg-white border border-slate-200 group-hover:bg-[#1937A5] group-hover:border-[#1937A5] text-[#171C2C] group-hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-xs"
+          className="w-9 h-9 min-w-[36px] rounded-full bg-white border border-slate-200 md:group-hover:bg-[#1937A5] md:group-hover:border-[#1937A5] text-[#171C2C] md:group-hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-xs"
         >
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
+    </div>
+  );
+
+  // On mobile touch: render stable card without framer-motion translateY to avoid scroll shifting
+  if (mobile) {
+    return <div className="w-full select-none">{cardContent}</div>;
+  }
+
+  // On desktop/tablet: smooth entry animation
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.4, delay: index * 0.05 }}
+      className="w-full flex"
+    >
+      {cardContent}
     </motion.article>
   );
 }

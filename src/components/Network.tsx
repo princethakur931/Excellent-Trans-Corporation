@@ -93,19 +93,19 @@ export default function Network() {
   );
 
   return (
-    <section id="network" className="px-3.5 sm:px-6 lg:px-8 py-8 md:py-14 bg-[#F8F5E6]">
-      <div className="max-w-7xl mx-auto relative overflow-hidden rounded-3xl bg-[#071329] p-6 sm:p-10 lg:p-12 shadow-2xl border border-blue-900/40">
-        {/* Subtle technical ambient backlight */}
-        <div
-          className="absolute -top-32 -right-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#B6D94C]/10 rounded-full blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
+    <section id="network" className="relative w-full overflow-hidden bg-[#071329] py-12 md:py-16 lg:py-20 border-y border-blue-900/40">
+      {/* Subtle technical ambient backlight */}
+      <div
+        className="absolute -top-32 -right-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#B6D94C]/10 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Copy & Controls */}
           <div className="lg:col-span-4 space-y-5">
             <div>
