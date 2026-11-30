@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,6 +26,27 @@ const serviceIcons = {
 } as const;
 
 export default function Services() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const handleScroll = () => {
+    if (!carouselRef.current) return;
+    const { scrollLeft, clientWidth } = carouselRef.current;
+    if (clientWidth > 0) {
+      const index = Math.round(scrollLeft / clientWidth);
+      setActiveIndex(index);
+    }
+  };
+
+  const scrollToIndex = (index: number) => {
+    if (!carouselRef.current) return;
+    carouselRef.current.scrollTo({
+      left: index * carouselRef.current.clientWidth,
+      behavior: "smooth",
+    });
+    setActiveIndex(index);
+  };
+
   const handleSelectService = (service: ServiceItem) => {
     window.dispatchEvent(
       new CustomEvent("etc:select-cargo", {
@@ -64,17 +86,41 @@ export default function Services() {
           </Link>
         </div>
 
-        {/* Mobile: Horizontal Scroll Carousel with partially visible next card */}
-        <div className="flex md:hidden gap-3.5 overflow-x-auto scroll-snap-x hide-scrollbar pb-3 -mx-4 px-4">
-          {siteConfig.services.map((service, i) => (
-            <ServiceCard
-              key={service.id}
-              service={service}
-              index={i}
-              mobile
-              onSelect={() => handleSelectService(service)}
-            />
-          ))}
+        {/* Mobile: 1 Complete Card at a time, 100% container width, perfectly centered */}
+        <div className="md:hidden">
+          <div
+            ref={carouselRef}
+            onScroll={handleScroll}
+            className="w-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar scroll-smooth"
+          >
+            {siteConfig.services.map((service, i) => (
+              <div key={service.id} className="w-full shrink-0 snap-center">
+                <ServiceCard
+                  service={service}
+                  index={i}
+                  mobile
+                  onSelect={() => handleSelectService(service)}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Pagination Indicators */}
+          <div className="flex items-center justify-center gap-2 pt-4">
+            {siteConfig.services.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => scrollToIndex(i)}
+                aria-label={`Go to service card ${i + 1}`}
+                className={`transition-all rounded-full cursor-pointer ${
+                  activeIndex === i
+                    ? "w-6 h-2 bg-[#1937A5]"
+                    : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Desktop & Tablet: 6-Card Grid */}
@@ -112,17 +158,15 @@ function ServiceCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className={`group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#3159E8]/40 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
-        mobile ? "w-[68vw] max-w-[268px] shrink-0" : ""
-      }`}
+      className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#3159E8]/40 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between w-full"
     >
       <div>
-        <div className="relative h-36 sm:h-44 overflow-hidden bg-[#EAF1FC]">
+        <div className="relative h-44 sm:h-44 overflow-hidden bg-[#EAF1FC]">
           <Image
             src={service.image}
             alt={service.title}
             fill
-            sizes={mobile ? "268px" : "(max-width: 1024px) 50vw, 33vw"}
+            sizes={mobile ? "100vw" : "(max-width: 1024px) 50vw, 33vw"}
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#171C2C]/45 via-transparent to-transparent" />
