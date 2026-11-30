@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================
+   EXCELLENT TRANS CORPORATION — Design System Tokens
+   ========================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Exact Brand Color Palette */
+  --color-cobalt: #1937A5;
+  --color-electric: #3159E8;
+  --color-lime: #B6D94C;
+  --color-offwhite: #F8F5E6;
+  --color-cosmic-latte: #F8F5E6;
+  --color-navy: #171C2C;
+  --color-secondary-blue: #0D2858;
+  --color-light-blue: #EAF1FC;
+  --color-muted: #697586;
+
+  /* Typography — Wired to next/font CSS variables */
+  --font-heading: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- Base ---- */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-navy);
+  background-color: #F8F5E6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* ---- Hide Scrollbar Everywhere (Desktop & Mobile) ---- */
+
+html,
+body,
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+  background: transparent !important;
+}
+
+/* ---- Shared Section Helpers ---- */
+
+.section-padding {
+  @apply px-4 py-12 md:px-8 lg:px-12 xl:px-16 md:py-16 lg:py-20;
+}
+
+.eyebrow {
+  @apply text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-[#1937A5] mb-1.5;
+  font-family: var(--font-body);
+}
+
+/* ---- Horizontal Carousel Snap ---- */
+
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-snap-x > * {
+  scroll-snap-align: start;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---- Reduced Motion ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Tabular Stats ---- */
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
 }
