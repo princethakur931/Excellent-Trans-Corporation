@@ -5,17 +5,76 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig, FleetVehicle } from "@/lib/siteConfig";
 import { motion } from "framer-motion";
-import { ChevronRight, ChevronLeft, Ruler, Weight, X, ArrowRight } from "lucide-react";
+import { ChevronRight, Ruler, Weight, X, ArrowRight } from "lucide-react";
 
 export default function Fleet() {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedVehicle, setSelectedVehicle] = useState<FleetVehicle | null>(null);
 
-  const scrollByAmount = (direction: "left" | "right") => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const step = direction === "right" ? 240 : -240;
-    el.scrollBy({ left: step, behavior: "smooth" });
+  const goToNext = () => {
+    setCurrentIndex((prev) => (prev + 1 < siteConfig.fleet.length ? prev + 1 : 0));
+  };
+
+  const goToPrev = () => {
+    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : siteConfig.fleet.length - 1));
+  };
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+  const touchEndY = useRef<number | null>(null);
+
+  const mouseStartX = useRef<number | null>(null);
+  const isMouseDown = useRef(false);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) return;
+    const diffX = touchStartX.current - touchEndX.current;
+    const diffY = (touchStartY.current || 0) - (touchEndY.current || 0);
+
+    if (Math.abs(diffX) > 30 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0) {
+        goToNext();
+      } else {
+        goToPrev();
+      }
+    }
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+    touchEndX.current = null;
+    touchEndY.current = null;
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    mouseStartX.current = e.clientX;
+    isMouseDown.current = true;
+  };
+
+  const handleMouseUp = (e: React.MouseEvent) => {
+    if (!isMouseDown.current || mouseStartX.current === null) return;
+    const diffX = mouseStartX.current - e.clientX;
+    if (Math.abs(diffX) > 30) {
+      if (diffX > 0) {
+        goToNext();
+      } else {
+        goToPrev();
+      }
+    }
+    isMouseDown.current = false;
+    mouseStartX.current = null;
   };
 
   const handleRequestVehicle = (vehicle: FleetVehicle) => {
@@ -41,7 +100,7 @@ export default function Fleet() {
           <div>
             <p className="eyebrow">OUR FLEET</p>
             <h2
-              className="text-[26px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight"
+              className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Right Vehicles for Every Load
@@ -53,55 +112,49 @@ export default function Fleet() {
             </p>
           </div>
 
-          {/* Desktop link to full fleet page & Mobile Carousel Controls */}
-          <div className="flex items-center gap-3 self-end">
-            <Link
-              href="/fleet"
-              className="hidden md:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors pb-1"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              <span>View Full Fleet Specs</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <div className="flex md:hidden items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollByAmount("left")}
-                aria-label="Scroll fleet left"
-                className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-[#171C2C] hover:bg-[#F5F7F9] cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollByAmount("right")}
-                aria-label="Scroll fleet right"
-                className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-[#171C2C] hover:bg-[#F5F7F9] cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
+          {/* Desktop link to full fleet page */}
+          <Link
+            href="/fleet"
+            className="hidden md:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors pb-1 self-end"
+            style={{ fontFamily: "var(--font-manrope)" }}
+          >
+            <span>View Full Fleet Specs</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        {/* Mobile: Horizontal Card Carousel */}
-        <div className="relative md:hidden">
+        {/* Mobile: 1 complete card at a time with smooth left/right swipe */}
+        <div
+          className="md:hidden w-full overflow-hidden select-none touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          onMouseDown={handleMouseDown}
+          onMouseUp={handleMouseUp}
+        >
           <div
-            ref={scrollRef}
-            className="flex gap-3.5 overflow-x-auto scroll-snap-x hide-scrollbar pb-3 -mx-4 px-4"
+            className="flex w-full transition-transform duration-300 ease-out"
+            style={{
+              transform: `translateX(calc(-${currentIndex * 100}% - ${currentIndex * 16}px))`,
+              gap: "16px",
+            }}
           >
             {siteConfig.fleet.map((vehicle, i) => (
-              <FleetCard
-                key={vehicle.id}
-                vehicle={vehicle}
-                index={i}
-                mobile
-                onExplore={() => setSelectedVehicle(vehicle)}
-              />
+              <div key={vehicle.id} className="min-w-full w-full shrink-0">
+                <FleetCard
+                  vehicle={vehicle}
+                  index={i}
+                  mobile
+                  onExplore={() => setSelectedVehicle(vehicle)}
+                  onNext={goToNext}
+                />
+              </div>
             ))}
           </div>
         </div>
+
+
 
         {/* Desktop & Tablet: Clean 5-Card Responsive Grid */}
         <div className="hidden md:grid grid-cols-2 lg:grid-cols-5 gap-5">
@@ -142,31 +195,30 @@ export default function Fleet() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 space-y-4">
-              <div>
-                <p className="eyebrow">FLEET SPECIFICATION PLACEHOLDER</p>
-                <h3
-                  id="fleet-modal-title"
-                  className="text-2xl font-bold text-[#171C2C]"
-                  style={{ fontFamily: "var(--font-manrope)" }}
-                >
-                  {selectedVehicle.name}
-                </h3>
-                <p className="text-sm text-[#697586] mt-1">{selectedVehicle.idealFor}</p>
-              </div>
 
-              <div className="rounded-2xl bg-[#F5F7F9] p-4 space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-[#171C2C]">
+            <div className="p-6">
+              <h3
+                id="fleet-modal-title"
+                className="text-xl font-bold text-[#171C2C] mb-2"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                {selectedVehicle.name}
+              </h3>
+              <p className="text-sm text-[#697586] mb-5 leading-relaxed">
+                {selectedVehicle.description}
+              </p>
+
+              <div className="bg-slate-50 rounded-2xl p-4 space-y-3 mb-6 border border-slate-100">
+                <div className="flex items-center gap-3 text-sm text-[#171C2C]">
                   <Weight className="w-4 h-4 text-[#1937A5] shrink-0" />
-                  <span>{selectedVehicle.capacityPlaceholder}</span>
+                  <span className="font-semibold">{selectedVehicle.capacityPlaceholder}</span>
                 </div>
-                <div className="flex items-center gap-2 text-[#171C2C]">
+                <div className="flex items-center gap-3 text-sm text-[#171C2C]">
                   <Ruler className="w-4 h-4 text-[#1937A5] shrink-0" />
-                  <span>{selectedVehicle.dimensionsPlaceholder}</span>
+                  <span className="font-semibold">{selectedVehicle.dimensionsPlaceholder}</span>
                 </div>
-                <p className="text-[11px] text-[#697586] pt-1">
-                  Exact payload and body dimensions vary by route permit and vehicle model. Update{" "}
-                  <code className="font-mono">siteConfig.ts</code> with verified fleet data.
+                <p className="text-[11px] text-[#697586]/90 pt-1 border-t border-slate-200/70">
+                  Ideal for: {selectedVehicle.bestFor}
                 </p>
               </div>
 
@@ -192,35 +244,30 @@ function FleetCard({
   index,
   mobile,
   onExplore,
+  onNext,
 }: {
   vehicle: FleetVehicle;
   index: number;
   mobile?: boolean;
   onExplore: () => void;
+  onNext?: () => void;
 }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
-      className={`group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#3159E8]/40 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between ${
-        mobile ? "w-[56vw] max-w-[220px] shrink-0" : ""
-      }`}
-    >
+  const cardContent = (
+    <div className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#3159E8]/40 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between w-full h-full">
       <div>
-        <div className="relative h-32 sm:h-36 bg-[#F5F7F9] overflow-hidden">
+        <div className="relative h-40 sm:h-36 bg-[#F5F7F9] overflow-hidden">
           <Image
             src={vehicle.image}
             alt={vehicle.name}
             fill
-            sizes={mobile ? "220px" : "(max-width: 1024px) 50vw, 20vw"}
-            className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+            sizes={mobile ? "100vw" : "(max-width: 1024px) 50vw, 20vw"}
+            className="object-contain p-3 group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
+            draggable={false}
           />
         </div>
-        <div className="p-4">
+        <div className="p-4 sm:p-5">
           <h3
-            className="text-[16px] sm:text-[17px] font-semibold text-[#171C2C] mb-2"
+            className="text-[17px] sm:text-[17px] font-semibold text-[#171C2C] mb-2"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             {vehicle.name}
@@ -238,16 +285,46 @@ function FleetCard({
         </div>
       </div>
 
-      <div className="px-4 pb-4 flex items-center justify-between border-t border-slate-200/50 pt-2">
+      <div className="px-4 sm:px-5 pb-4 pt-2 flex items-center justify-between border-t border-slate-200/50">
         <Link
           href={`/fleet#${vehicle.id}`}
           className="inline-flex items-center gap-1 text-xs sm:text-[13px] font-bold text-[#1937A5] hover:text-[#3159E8] hover:gap-1.5 transition-all py-1"
           style={{ fontFamily: "var(--font-manrope)" }}
         >
           <span>Explore Details</span>
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3.5 h-3.5" />
         </Link>
+
+        {mobile && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext?.();
+            }}
+            aria-label="Next vehicle card"
+            className="w-9 h-9 min-w-[36px] rounded-full bg-white border border-slate-200 text-[#171C2C] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-90"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        )}
       </div>
+    </div>
+  );
+
+  if (mobile) {
+    return <div className="w-full select-none">{cardContent}</div>;
+  }
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
+      className="flex flex-col justify-between"
+    >
+      {cardContent}
     </motion.article>
   );
 }

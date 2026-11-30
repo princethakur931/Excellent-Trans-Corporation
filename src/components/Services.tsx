@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,6 +26,77 @@ const serviceIcons = {
 } as const;
 
 export default function Services() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+  const touchEndY = useRef<number | null>(null);
+
+  const mouseStartX = useRef<number | null>(null);
+  const isMouseDown = useRef(false);
+
+  const goToNext = () => {
+    setCurrentIndex((prev) => (prev + 1 < siteConfig.services.length ? prev + 1 : 0));
+  };
+
+  const goToPrev = () => {
+    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : siteConfig.services.length - 1));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) return;
+    const diffX = touchStartX.current - touchEndX.current;
+    const diffY = (touchStartY.current || 0) - (touchEndY.current || 0);
+
+    // Only swipe if horizontal drag is greater than vertical drag and > 30px
+    if (Math.abs(diffX) > 30 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0) {
+        // Swiped Left -> Next Card
+        goToNext();
+      } else {
+        // Swiped Right -> Prev Card
+        goToPrev();
+      }
+    }
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+    touchEndX.current = null;
+    touchEndY.current = null;
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    mouseStartX.current = e.clientX;
+    isMouseDown.current = true;
+  };
+
+  const handleMouseUp = (e: React.MouseEvent) => {
+    if (!isMouseDown.current || mouseStartX.current === null) return;
+    const diffX = mouseStartX.current - e.clientX;
+    if (Math.abs(diffX) > 30) {
+      if (diffX > 0) {
+        goToNext();
+      } else {
+        goToPrev();
+      }
+    }
+    isMouseDown.current = false;
+    mouseStartX.current = null;
+  };
+
   const handleSelectService = (service: ServiceItem) => {
     window.dispatchEvent(
       new CustomEvent("etc:select-cargo", {
@@ -41,12 +113,12 @@ export default function Services() {
   return (
     <section id="services" className="section-padding bg-[#F8F5E6]">
       <div className="max-w-7xl mx-auto">
-        {/* Header matching reference with lime accent bar */}
-        <div className="flex items-end justify-between gap-4 mb-7 md:mb-11">
+        {/* Header with single-line title on mobile and no extra chevrons */}
+        <div className="flex items-center justify-between gap-3 mb-7 md:mb-11">
           <div>
             <p className="eyebrow">OUR SERVICES</p>
             <h2
-              className="text-[26px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight"
+              className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               End-to-End Transport Solutions
@@ -56,7 +128,7 @@ export default function Services() {
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors shrink-0 pb-1"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors shrink-0 pb-1"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             <span>View All Services</span>
@@ -64,27 +136,31 @@ export default function Services() {
           </Link>
         </div>
 
-        {/* Mobile: Exactly 1 card per screen, 16px inter-card gap, smooth horizontal swipe without vertical scroll interference */}
-        <div className="md:hidden w-full overflow-hidden">
+        {/* Mobile: 1 complete card at a time with swipe gesture and card -> arrow */}
+        <div
+          className="md:hidden w-full overflow-hidden select-none touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          onMouseDown={handleMouseDown}
+          onMouseUp={handleMouseUp}
+        >
           <div
-            className="w-full flex gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar touch-pan-y"
+            className="flex w-full transition-transform duration-300 ease-out"
             style={{
-              overscrollBehaviorX: "contain",
-              scrollSnapType: "x mandatory",
-              WebkitOverflowScrolling: "touch",
+              transform: `translateX(calc(-${currentIndex * 100}% - ${currentIndex * 16}px))`,
+              gap: "16px",
             }}
           >
             {siteConfig.services.map((service, i) => (
-              <div
-                key={service.id}
-                className="min-w-full w-full shrink-0 snap-center"
-                style={{ scrollSnapStop: "always" }}
-              >
+              <div key={service.id} className="min-w-full w-full shrink-0">
                 <ServiceCard
                   service={service}
                   index={i}
                   mobile
                   onSelect={() => handleSelectService(service)}
+                  onNext={goToNext}
                 />
               </div>
             ))}
@@ -112,11 +188,13 @@ function ServiceCard({
   index,
   mobile,
   onSelect,
+  onNext,
 }: {
   service: ServiceItem;
   index: number;
   mobile?: boolean;
   onSelect: () => void;
+  onNext?: () => void;
 }) {
   const Icon = serviceIcons[service.icon];
 
@@ -129,11 +207,12 @@ function ServiceCard({
             alt={service.title}
             fill
             sizes={mobile ? "100vw" : "(max-width: 1024px) 50vw, 33vw"}
-            className="object-cover md:group-hover:scale-105 transition-transform duration-500"
+            className="object-cover md:group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
+            draggable={false}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#171C2C]/45 via-transparent to-transparent pointer-events-none" />
           {/* Minimal Cobalt Blue Icon Badge */}
-          <div className="absolute bottom-3 left-3.5 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm shadow-sm flex items-center justify-center text-[#1937A5]">
+          <div className="absolute bottom-3 left-3.5 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm shadow-sm flex items-center justify-center text-[#1937A5] pointer-events-none">
             <Icon className="w-5 h-5" />
           </div>
         </div>
@@ -163,9 +242,16 @@ function ServiceCard({
 
         <button
           type="button"
-          onClick={onSelect}
-          aria-label={`Request quote for ${service.title}`}
-          className="w-9 h-9 min-w-[36px] rounded-full bg-white border border-slate-200 md:group-hover:bg-[#1937A5] md:group-hover:border-[#1937A5] text-[#171C2C] md:group-hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-xs"
+          onClick={(e) => {
+            e.stopPropagation();
+            if (mobile && onNext) {
+              onNext();
+            } else {
+              onSelect();
+            }
+          }}
+          aria-label={mobile ? "Next service" : `Request quote for ${service.title}`}
+          className="w-9 h-9 min-w-[36px] rounded-full bg-white border border-slate-200 md:group-hover:bg-[#1937A5] md:group-hover:border-[#1937A5] text-[#171C2C] md:group-hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-90"
         >
           <ArrowRight className="w-4 h-4" />
         </button>

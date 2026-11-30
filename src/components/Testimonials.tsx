@@ -18,7 +18,7 @@ export default function Testimonials() {
         <div className="mb-8 md:mb-12">
           <p className="eyebrow">CLIENT TESTIMONIALS</p>
           <h2
-            className="text-[26px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight"
+            className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             What Our Clients Say

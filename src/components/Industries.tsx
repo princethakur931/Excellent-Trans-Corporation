@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig, IndustryItem } from "@/lib/siteConfig";
@@ -16,6 +17,109 @@ const industryIcons = {
 } as const;
 
 export default function Industries() {
+  const [currentPair, setCurrentPair] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Group industries into pairs of 2 for mobile screen
+  const industryPairs: IndustryItem[][] = [];
+  for (let i = 0; i < siteConfig.industries.length; i += 2) {
+    industryPairs.push(siteConfig.industries.slice(i, i + 2));
+  }
+  const totalPairs = industryPairs.length;
+
+  const goToNext = () => {
+    setCurrentPair((prev) => (prev + 1 < totalPairs ? prev + 1 : 0));
+  };
+
+  const goToPrev = () => {
+    setCurrentPair((prev) => (prev > 0 ? prev - 1 : totalPairs - 1));
+  };
+
+  // Auto-swipe every 3.5 seconds on mobile carousel
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      setCurrentPair((prev) => (prev + 1 < totalPairs ? prev + 1 : 0));
+    }, 3500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, totalPairs]);
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+  const touchEndY = useRef<number | null>(null);
+
+  const mouseStartX = useRef<number | null>(null);
+  const isMouseDown = useRef(false);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    touchStartX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) {
+      setIsPaused(false);
+      return;
+    }
+    const diffX = touchStartX.current - touchEndX.current;
+    const diffY = (touchStartY.current || 0) - (touchEndY.current || 0);
+
+    if (Math.abs(diffX) > 30 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0) {
+        goToNext();
+      } else {
+        goToPrev();
+      }
+    }
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+    touchEndX.current = null;
+    touchEndY.current = null;
+
+    // Resume auto-swipe after 2.5 seconds of inactivity
+    setTimeout(() => {
+      setIsPaused(false);
+    }, 2500);
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsPaused(true);
+    mouseStartX.current = e.clientX;
+    isMouseDown.current = true;
+  };
+
+  const handleMouseUp = (e: React.MouseEvent) => {
+    if (!isMouseDown.current || mouseStartX.current === null) {
+      setIsPaused(false);
+      return;
+    }
+    const diffX = mouseStartX.current - e.clientX;
+    if (Math.abs(diffX) > 30) {
+      if (diffX > 0) {
+        goToNext();
+      } else {
+        goToPrev();
+      }
+    }
+    isMouseDown.current = false;
+    mouseStartX.current = null;
+    setTimeout(() => {
+      setIsPaused(false);
+    }, 2500);
+  };
+
   const handleIndustryClick = (industry: IndustryItem) => {
     window.dispatchEvent(
       new CustomEvent("etc:select-cargo", {
@@ -44,7 +148,7 @@ export default function Industries() {
           <div>
             <p className="eyebrow">INDUSTRIES WE SERVE</p>
             <h2
-              className="text-[26px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight"
+              className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Trusted by Leading Industries
@@ -54,7 +158,7 @@ export default function Industries() {
 
           <Link
             href="/industries"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors shrink-0 pb-1"
+            className="hidden md:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors shrink-0 pb-1"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             <span>Explore All Industries</span>
@@ -62,17 +166,51 @@ export default function Industries() {
           </Link>
         </div>
 
-        {/* Mobile: Horizontal Scroll Carousel with peek */}
-        <div className="flex md:hidden gap-3 overflow-x-auto scroll-snap-x hide-scrollbar pb-2 -mx-4 px-4">
-          {siteConfig.industries.map((industry, i) => (
-            <IndustryCard
-              key={industry.id}
-              industry={industry}
-              index={i}
-              mobile
-              onSelect={() => handleIndustryClick(industry)}
-            />
-          ))}
+        {/* Mobile: Exactly 2 complete cards at a time with smooth left/right swipe & auto-swipe */}
+        <div
+          className="md:hidden w-full overflow-hidden select-none touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          onMouseDown={handleMouseDown}
+          onMouseUp={handleMouseUp}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div
+            className="flex w-full transition-transform duration-300 ease-out"
+            style={{
+              transform: `translateX(calc(-${currentPair * 100}% - ${currentPair * 16}px))`,
+              gap: "16px",
+            }}
+          >
+            {industryPairs.map((pair, pIdx) => (
+              <div key={pIdx} className="grid grid-cols-2 gap-3 min-w-full w-full shrink-0">
+                {pair.map((industry, i) => (
+                  <IndustryCard
+                    key={industry.id}
+                    industry={industry}
+                    index={pIdx * 2 + i}
+                    mobile
+                    onSelect={() => handleIndustryClick(industry)}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile: Centered Explore All link below the image cards */}
+        <div className="mt-5 flex md:hidden justify-center">
+          <Link
+            href="/industries"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors py-2 px-4 rounded-full bg-white border border-slate-200/80 shadow-xs active:scale-95"
+            style={{ fontFamily: "var(--font-manrope)" }}
+          >
+            <span>Explore All Industries</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
         {/* Desktop & Tablet: 6-Card Grid */}
@@ -113,7 +251,7 @@ function IndustryCard({
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35, delay: index * 0.05 }}
       className={`group relative rounded-2xl overflow-hidden text-left shadow-sm hover:shadow-xl transition-all cursor-pointer ${
-        mobile ? "w-[38vw] min-w-[138px] max-w-[168px] h-[156px] shrink-0" : "aspect-[4/5]"
+        mobile ? "w-full aspect-[4/5] min-h-[160px]" : "aspect-[4/5]"
       }`}
       aria-label={`Request logistics quote for ${industry.name}`}
     >
@@ -121,18 +259,19 @@ function IndustryCard({
         src={industry.image}
         alt={`${industry.name} industrial freight operations`}
         fill
-        sizes={mobile ? "168px" : "(max-width: 1024px) 33vw, 17vw"}
-        className="object-cover group-hover:scale-110 transition-transform duration-500"
+        sizes={mobile ? "50vw" : "(max-width: 1024px) 33vw, 17vw"}
+        className="object-cover group-hover:scale-110 transition-transform duration-500 pointer-events-none select-none"
+        draggable={false}
       />
       {/* Dark Navy Readability Overlay */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
             "linear-gradient(180deg, rgba(23,28,44,0.18) 0%, rgba(23,28,44,0.52) 52%, rgba(13,40,88,0.92) 100%)",
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex flex-col gap-1.5">
+      <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex flex-col gap-1.5 pointer-events-none">
         <div className="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white group-hover:bg-[#B6D94C] group-hover:text-[#171C2C] group-hover:border-[#B6D94C] transition-colors">
           <Icon className="w-4 h-4" />
         </div>
