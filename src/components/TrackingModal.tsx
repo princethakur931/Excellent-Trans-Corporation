@@ -69,12 +69,12 @@ export default function TrackingModal({ isOpen, onClose }: TrackingModalProps) {
       aria-modal="true"
       aria-labelledby="tracking-modal-title"
     >
-      <div className="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative">
+      <div className="bg-[#F8F5E6] rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative border border-amber-900/10">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close tracking modal"
-          className="absolute top-5 right-5 w-10 h-10 rounded-xl bg-[#F5F7F9] hover:bg-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer border border-amber-900/10"
         >
           <X className="w-5 h-5 text-[#171C2C]" />
         </button>

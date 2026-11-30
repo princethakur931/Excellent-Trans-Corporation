@@ -119,14 +119,14 @@ export default function MobileMenu({
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: "100%" }}
           transition={{ type: "spring", damping: 28, stiffness: 240 }}
-          className="fixed inset-0 z-[60] bg-white flex flex-col justify-between overflow-y-auto lg:hidden"
+          className="fixed inset-0 z-[60] bg-[#F8F5E6] flex flex-col justify-between overflow-y-auto lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
         >
           <div>
             {/* Top Bar */}
-            <div className="flex items-center justify-between h-16 px-4 border-b border-slate-100 sticky top-0 bg-white/95 backdrop-blur-md z-10">
+            <div className="flex items-center justify-between h-16 px-4 border-b border-amber-900/10 sticky top-0 bg-[#F8F5E6]/95 backdrop-blur-md z-10">
               <Link href="/" onClick={onClose} aria-label="Excellent Trans Corporation Home">
                 <NorthlineLogo variant="light" size="sm" />
               </Link>
@@ -134,7 +134,7 @@ export default function MobileMenu({
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation menu"
-                className="w-11 h-11 rounded-xl bg-[#F5F7F9] hover:bg-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-xl bg-white/80 hover:bg-white border border-amber-900/10 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5 text-[#171C2C]" />
               </button>
@@ -159,10 +159,10 @@ export default function MobileMenu({
                       <div
                         className={`flex items-center justify-between min-h-[48px] rounded-xl transition-all ${
                           isActive
-                            ? "bg-[#EAF1FC] text-[#1937A5]"
+                            ? "bg-[#1937A5] text-white"
                             : isExpanded
-                            ? "bg-slate-100 text-[#171C2C]"
-                            : "text-[#171C2C] hover:bg-[#F5F7F9]"
+                            ? "bg-white/80 text-[#171C2C]"
+                            : "text-[#171C2C] hover:bg-white/60"
                         }`}
                       >
                         {/* Parent Title: Direct Navigation on click */}
@@ -183,7 +183,7 @@ export default function MobileMenu({
                           aria-expanded={isExpanded}
                           className="py-3 px-3.5 flex items-center gap-2 text-slate-500 hover:text-[#1937A5] cursor-pointer"
                         >
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-200/90 text-slate-700 font-bold">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-900/10 text-slate-700 font-bold">
                             {item.subItems!.length}
                           </span>
                           <ChevronDown
@@ -194,7 +194,7 @@ export default function MobileMenu({
                         </button>
                       </div>
 
-                      {/* Sub-Items Accordion Drawer (Clean sub-items only, no redundant tags or badges) */}
+                      {/* Sub-Items Accordion Drawer */}
                       <AnimatePresence>
                         {isExpanded && (
                           <motion.div
@@ -202,14 +202,14 @@ export default function MobileMenu({
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.2 }}
-                            className="overflow-hidden bg-[#F5F7F9] rounded-xl mt-1 p-1.5 space-y-0.5 border border-slate-200/80"
+                            className="overflow-hidden bg-white/70 rounded-xl mt-1 p-1.5 space-y-0.5 border border-amber-900/10"
                           >
                             {item.subItems!.map((sub) => (
                               <Link
                                 key={sub.label}
                                 href={sub.href}
                                 onClick={onClose}
-                                className="flex items-center px-3.5 py-2.5 text-sm text-slate-700 hover:text-[#1937A5] hover:bg-white rounded-lg font-medium transition-colors"
+                                className="flex items-center px-3.5 py-2.5 text-sm text-slate-700 hover:text-[#1937A5] hover:bg-[#F8F5E6] rounded-lg font-medium transition-colors"
                               >
                                 <span>{sub.label}</span>
                               </Link>
@@ -221,7 +221,7 @@ export default function MobileMenu({
                   );
                 }
 
-                // 2. Items WITHOUT Sub-Items (Clean Direct Link, NO blue dot, NO chevron)
+                // 2. Items WITHOUT Sub-Items
                 return (
                   <motion.div
                     key={item.label}
@@ -234,8 +234,8 @@ export default function MobileMenu({
                       onClick={onClose}
                       className={`flex items-center min-h-[48px] px-4 py-3 text-base font-semibold rounded-xl transition-colors ${
                         isActive
-                          ? "bg-[#EAF1FC] text-[#1937A5]"
-                          : "text-[#171C2C] hover:bg-[#F5F7F9]"
+                          ? "bg-[#1937A5] text-white"
+                          : "text-[#171C2C] hover:bg-white/60"
                       }`}
                       style={{ fontFamily: "var(--font-manrope)" }}
                     >
@@ -251,7 +251,7 @@ export default function MobileMenu({
           </div>
 
           {/* Drawer Bottom CTAs */}
-          <div className="p-4 border-t border-slate-100 bg-[#F5F7F9] space-y-3 sticky bottom-0">
+          <div className="p-4 border-t border-amber-900/10 bg-[#F8F5E6] space-y-3 sticky bottom-0">
             <Link
               href="/quote"
               onClick={onClose}

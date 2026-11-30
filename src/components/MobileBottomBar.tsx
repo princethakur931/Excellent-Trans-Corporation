@@ -30,7 +30,7 @@ export default function MobileBottomBar() {
 
   return (
     <div
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(23,28,44,0.08)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#F8F5E6]/95 backdrop-blur-md border-t border-amber-900/10 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(23,28,44,0.08)]"
       role="navigation"
       aria-label="Quick mobile actions"
     >
@@ -61,7 +61,7 @@ export default function MobileBottomBar() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="h-11 min-h-[44px] rounded-xl bg-white border border-slate-300 text-[#171C2C] font-bold text-[13px] flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform"
+          className="h-11 min-h-[44px] rounded-xl bg-white border border-amber-900/15 text-[#171C2C] font-bold text-[13px] flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform"
           style={{ fontFamily: "var(--font-manrope)" }}
         >
           <svg
