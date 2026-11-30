@@ -136,7 +136,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-slate-800">
                 <Image
-                  src="/images/hero-truck-excellent-v3.webp"
+                  src="/images/hero-truck.webp"
                   alt="Excellent Trans Corporation Heavy Container Logistics Fleet"
                   fill
                   className="object-cover"
