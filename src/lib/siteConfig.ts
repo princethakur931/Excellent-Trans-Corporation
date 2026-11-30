@@ -26,6 +26,8 @@ export interface FleetVehicle {
   capacityPlaceholder: string;
   dimensionsPlaceholder: string;
   idealFor: string;
+  bestFor?: string;
+  description?: string;
   image: string;
 }
 

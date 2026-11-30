@@ -205,7 +205,7 @@ export default function Fleet() {
                 {selectedVehicle.name}
               </h3>
               <p className="text-sm text-[#697586] mb-5 leading-relaxed">
-                {selectedVehicle.description}
+                {selectedVehicle.idealFor}
               </p>
 
               <div className="bg-slate-50 rounded-2xl p-4 space-y-3 mb-6 border border-slate-100">
@@ -218,7 +218,7 @@ export default function Fleet() {
                   <span className="font-semibold">{selectedVehicle.dimensionsPlaceholder}</span>
                 </div>
                 <p className="text-[11px] text-[#697586]/90 pt-1 border-t border-slate-200/70">
-                  Ideal for: {selectedVehicle.bestFor}
+                  Ideal for: {selectedVehicle.idealFor}
                 </p>
               </div>
 
