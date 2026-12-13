@@ -7,17 +7,15 @@ import {
   Eye,
   Truck,
   CheckCircle2,
-  ChevronRight,
   Award,
   Users,
   MapPin,
   Building2,
   FileCheck,
   Lock,
-  ArrowRight,
-  Phone,
 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
+import AboutHero from "@/components/AboutHero";
 
 export const metadata: Metadata = {
   title: `About Us | ${siteConfig.companyFullName}`,
@@ -36,56 +34,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#F8F5E6] min-h-screen">
       {/* 1. Page Hero Banner */}
-      <section className="relative bg-[#171C2C] text-white pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#3159E8_1px,transparent_1px)] [background-size:24px_24px]" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#B6D94C] font-semibold">About Us</span>
-          </nav>
-
-          <div className="max-w-3xl">
-            <span
-              className="inline-block text-xs md:text-sm font-bold tracking-wider text-[#B6D94C] uppercase mb-3"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              WHO WE ARE
-            </span>
-            <h1
-              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Moving Industries With Reliability,{" "}
-              <span className="text-[#B6D94C]">Integrity & Scale</span>
-            </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
-              {siteConfig.companyStory.subtitle} We empower manufacturers, industrial plants, and commercial enterprises with dependable point-to-point road freight.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/quote"
-                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#171C2C] font-bold text-sm md:text-base px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                Request Freight Quote
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={siteConfig.phoneLink}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm md:text-base px-6 py-3 rounded-full transition-all border border-white/20"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                <Phone className="w-4 h-4 text-[#B6D94C]" />
-                Call Desk: {siteConfig.phone}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <AboutHero />
 
       {/* 2. Company Story & Vision */}
       <section className="py-16 md:py-24 bg-white">

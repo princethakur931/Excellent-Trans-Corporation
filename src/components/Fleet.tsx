@@ -181,13 +181,13 @@ export default function Fleet() {
           aria-labelledby="fleet-modal-title"
         >
           <div className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div className="relative h-52 bg-[#F5F7F9]">
+            <div className="relative aspect-[800/597] w-full bg-[#F5F7F9] overflow-hidden">
               <Image
                 src={selectedVehicle.image}
                 alt={selectedVehicle.name}
                 fill
                 sizes="448px"
-                className="object-contain p-4"
+                className="object-cover"
               />
               <button
                 type="button"
@@ -256,46 +256,61 @@ function FleetCard({
   onNext?: () => void;
 }) {
   const cardContent = (
-    <div className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#3159E8]/40 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between w-full h-full">
+    <motion.div
+      whileHover={{ y: -8, scale: 1.015 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+      className="group relative bg-gradient-to-br from-[#C2E35B] via-[#B6D94C] to-[#A4C839] rounded-2xl overflow-hidden border border-[#96BA32]/80 hover:border-[#0D2858]/35 shadow-[0_10px_28px_-10px_rgba(23,28,44,0.18)] hover:shadow-[0_22px_45px_-12px_rgba(13,40,88,0.28)] ring-1 ring-inset ring-white/35 transition-[border-color,box-shadow] duration-300 flex flex-col justify-between w-full h-full"
+    >
+      {/* Subtle diagonal sheen sweep on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/30 to-transparent"
+      />
+
       <div>
-        <div className="relative h-40 sm:h-36 bg-[#F5F7F9] overflow-hidden">
+        <div className="relative aspect-[800/597] w-full bg-[#F5F7F9] overflow-hidden border-b border-[#171C2C]/10">
           <Image
             src={vehicle.image}
             alt={vehicle.name}
             fill
             sizes={mobile ? "100vw" : "(max-width: 1024px) 50vw, 20vw"}
-            className="object-contain p-3 group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
+            className="object-cover group-hover:scale-[1.07] transition-transform duration-500 ease-out pointer-events-none select-none"
             draggable={false}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171C2C]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           />
         </div>
         <div className="p-4 sm:p-5">
           <h3
-            className="text-[17px] sm:text-[17px] font-semibold text-[#171C2C] mb-2"
+            className="text-[17px] sm:text-[17px] font-bold text-[#171C2C] mb-2 tracking-tight"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             {vehicle.name}
           </h3>
-          <div className="space-y-1.5 text-xs text-[#697586]">
+          <div className="space-y-1.5 text-xs text-[#171C2C]/80 font-medium">
             <div className="flex items-start gap-1.5">
-              <Weight className="w-3.5 h-3.5 text-[#1937A5] shrink-0 mt-0.5" />
+              <Weight className="w-3.5 h-3.5 text-[#0D2858] shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110" />
               <span>{vehicle.capacityPlaceholder}</span>
             </div>
             <div className="flex items-start gap-1.5">
-              <Ruler className="w-3.5 h-3.5 text-[#1937A5] shrink-0 mt-0.5" />
+              <Ruler className="w-3.5 h-3.5 text-[#0D2858] shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110" />
               <span>{vehicle.dimensionsPlaceholder}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="px-4 sm:px-5 pb-4 pt-2 flex items-center justify-between border-t border-slate-200/50">
+      <div className="relative z-10 px-4 sm:px-5 pb-4 pt-2.5 flex items-center justify-between border-t border-[#171C2C]/12">
         <Link
           href={`/fleet#${vehicle.id}`}
-          className="inline-flex items-center gap-1 text-xs sm:text-[13px] font-bold text-[#1937A5] hover:text-[#3159E8] hover:gap-1.5 transition-all py-1"
+          className="inline-flex items-center gap-1 text-xs sm:text-[13px] font-bold text-[#0D2858] hover:text-[#171C2C] transition-colors py-1"
           style={{ fontFamily: "var(--font-manrope)" }}
         >
           <span>Explore Details</span>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <ChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
 
         {mobile && (
@@ -306,23 +321,33 @@ function FleetCard({
               onNext?.();
             }}
             aria-label="Next vehicle card"
-            className="w-9 h-9 min-w-[36px] rounded-full bg-white border border-slate-200 text-[#171C2C] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-90"
+            className="w-9 h-9 min-w-[36px] rounded-full bg-[#171C2C] text-[#B6D94C] flex items-center justify-center transition-all cursor-pointer shadow-sm hover:bg-[#0D2858] active:scale-90"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 
   if (mobile) {
-    return <div className="w-full select-none">{cardContent}</div>;
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.35 }}
+        className="w-full select-none py-2"
+      >
+        {cardContent}
+      </motion.div>
+    );
   }
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
       className="flex flex-col justify-between"
