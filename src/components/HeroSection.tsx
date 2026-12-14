@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, Clock, Globe } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function HeroSection() {
   return (
@@ -108,15 +108,21 @@ export default function HeroSection() {
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-12 py-3.5 sm:py-4">
             <div className="grid grid-cols-3 divide-x divide-white/15">
               {[
-                { icon: ShieldCheck, label: "Safe & Secure Cargo" },
-                { icon: Clock, label: "On-Time Delivery" },
-                { icon: Globe, label: "Pan-India & International Reach" },
+                { icon: "/images/icon-safe-cargo.png", label: "Safe & Secure Cargo" },
+                { icon: "/images/icon-ontime-clock.png", label: "On-Time Delivery" },
+                { icon: "/images/icon-pan-india.png", label: "Pan-India & International Reach" },
               ].map((item) => (
                 <div
                   key={item.label}
                   className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 px-2 text-center sm:text-left"
                 >
-                  <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0" />
+                  <Image
+                    src={item.icon}
+                    alt={item.label}
+                    width={28}
+                    height={28}
+                    className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0 drop-shadow-sm"
+                  />
                   <span className="text-[11px] sm:text-xs lg:text-sm font-medium text-white/90 leading-tight">
                     {item.label}
                   </span>
