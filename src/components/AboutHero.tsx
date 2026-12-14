@@ -10,7 +10,7 @@ export default function AboutHero() {
   return (
     <section
       aria-label="About Excellent Trans Corporation"
-      className="relative bg-[#071426] text-white min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10"
+      className="relative bg-[#071426] text-white min-h-[430px] md:h-[460px] flex items-center py-10 md:py-12 overflow-hidden border-b border-white/10"
     >
       {/* Full-width cinematic logistics background */}
       <motion.div
@@ -29,10 +29,10 @@ export default function AboutHero() {
         />
       </motion.div>
 
-      {/* Subtle left-side readability gradient only — keeps the truck, tracks & lighting vivid */}
+      {/* Dark navy gradient overlay — keeps text crisp on left and red truck vivid on right */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] bg-gradient-to-b from-[#071426]/75 via-[#071426]/30 to-transparent md:bg-gradient-to-r md:from-[#071426]/65 md:via-[#071426]/15 md:via-45% md:to-transparent"
+        className="absolute inset-0 z-[1] bg-gradient-to-b from-[#071426]/80 via-[#071426]/40 to-transparent md:bg-gradient-to-r md:from-[#071426]/85 md:via-[#071426]/40 md:via-50% md:to-transparent"
       />
 
       {/* Hero Content */}
@@ -43,7 +43,7 @@ export default function AboutHero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="flex items-center gap-2 text-xs md:text-sm text-white/65 mb-6"
+          className="flex items-center gap-2 text-xs md:text-sm text-white/65 mb-4"
         >
           <Link href="/" className="hover:text-white transition-colors">
             Home
@@ -58,11 +58,11 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            className="inline-flex items-center gap-2.5 mb-4"
+            className="inline-flex items-center gap-2.5 mb-3"
           >
             <span className="w-6 h-[2px] bg-[#B8F52E] rounded-full" aria-hidden="true" />
             <span
-              className="text-xs md:text-sm font-bold tracking-[0.18em] text-[#B8F52E] uppercase"
+              className="text-xs md:text-sm font-bold tracking-[0.18em] text-white/85 uppercase"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               WHO WE ARE
@@ -74,22 +74,22 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.16, ease: "easeOut" }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.12] mb-5"
+            className="text-[21px] min-[390px]:text-[23px] sm:text-4xl md:text-[48px] lg:text-[52px] font-extrabold tracking-tight text-white leading-[1.18] sm:leading-[1.12] mb-3.5 sm:mb-4"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
-            Moving Industries With Reliability,{" "}
-            <span className="text-[#B8F52E]">Integrity &amp; Scale</span>
+            Moving Industries With{" "}
+            <br className="sm:hidden" />
+            Reliability, <span className="text-[#B8F52E]">Integrity &amp; Scale</span>
           </motion.h1>
 
-          {/* Existing Company Description */}
+          {/* Description (max 2 lines) */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24, ease: "easeOut" }}
-            className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl"
+            className="text-[13px] min-[390px]:text-sm sm:text-base md:text-lg text-white/85 leading-relaxed max-w-xl line-clamp-2"
           >
-            {siteConfig.companyStory.subtitle} We empower manufacturers, industrial plants, and
-            commercial enterprises with dependable point-to-point road freight.
+            Delivering dependable freight and logistics solutions that keep India&apos;s industries moving.
           </motion.p>
 
           {/* CTAs */}
@@ -97,14 +97,14 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.32, ease: "easeOut" }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-6 flex flex-wrap items-center gap-3.5"
           >
             <Link
               href="/quote"
               className="group inline-flex items-center gap-2 bg-[#B8F52E] text-[#071426] font-bold text-sm md:text-base px-6 py-3.5 rounded-full hover:brightness-105 hover:shadow-[0_12px_28px_-6px_rgba(184,245,46,0.45)] active:scale-95 transition-all duration-300 shadow-lg"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              <span>Request Freight Quote</span>
+              <span>Request Truck</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
 
@@ -114,7 +114,7 @@ export default function AboutHero() {
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               <Phone className="w-4 h-4 text-[#B8F52E]" />
-              <span>Call Desk: {siteConfig.phone}</span>
+              <span>Transport Enquiries</span>
             </a>
           </motion.div>
         </div>

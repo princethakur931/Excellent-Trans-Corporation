@@ -39,9 +39,7 @@ export default function AboutPage() {
       {/* 2. Company Story & Vision */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left text */}
-            <div className="lg:col-span-7 space-y-6">
+          <div className="max-w-5xl space-y-6">
               <span className="text-xs md:text-sm font-bold tracking-wider text-[#1937A5] uppercase">
                 OUR JOURNEY & EXPERTISE
               </span>
@@ -79,83 +77,35 @@ export default function AboutPage() {
                   </p>
                 </div>
               </div>
-            </div>
-
-            {/* Right Image */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-slate-800">
-                <Image
-                  src="/images/hero-truck.webp"
-                  alt="Excellent Trans Corporation Heavy Container Logistics Fleet"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171C2C]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-white p-3 rounded-xl bg-[#171C2C]/85 backdrop-blur-sm border border-white/10">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xs text-[#B6D94C] font-bold uppercase tracking-wider">Fleet Standard</p>
-                      <p className="text-sm font-semibold">100% Telematics & Port-Compliant</p>
-                    </div>
-                    <span className="text-xs px-2.5 py-1 rounded-full bg-[#1937A5] text-white font-medium">Verified</span>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* 3. Core Values */}
-      <section className="py-16 md:py-20 bg-[#F8F5E6] border-y border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs md:text-sm font-bold tracking-wider text-[#1937A5] uppercase">
-              PRINCIPLES THAT DEFINE US
-            </span>
-            <h2
-              className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#171C2C] mt-1"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Our Core Operational Values
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Every route planned, every container sealed, and every dispatch monitored is guided by these commitments.
-            </p>
-          </div>
+      <section aria-label="Our Core Operational Values" className="w-full bg-white border-y border-slate-200/80 overflow-hidden">
+        {/* Mobile View Only */}
+        <div className="block md:hidden w-full">
+          <Image
+            src="/images/core-values-mobile.jpg"
+            alt="Our Core Operational Values — Zero-Compromise Cargo Safety, Live Visibility & Transparency, Predictable On-Time Transit, Scalable B2B Fleet Capacity"
+            width={768}
+            height={1024}
+            sizes="100vw"
+            className="w-full h-auto block"
+          />
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {siteConfig.values.map((val) => {
-              const IconComp = iconMap[val.icon as keyof typeof iconMap] || ShieldCheck;
-              return (
-                <div
-                  key={val.title}
-                  className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[#1937A5]/30 transition-all group flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-12 h-12 rounded-xl bg-[#EAF1FC] text-[#1937A5] group-hover:bg-[#1937A5] group-hover:text-white transition-colors flex items-center justify-center mb-5">
-                      <IconComp className="w-6 h-6" />
-                    </div>
-                    <h3
-                      className="text-lg font-bold text-[#171C2C] mb-2 group-hover:text-[#1937A5] transition-colors"
-                      style={{ fontFamily: "var(--font-manrope)" }}
-                    >
-                      {val.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {val.description}
-                    </p>
-                  </div>
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-[#1937A5]">
-                    <CheckCircle2 className="w-4 h-4 text-[#B6D94C]" />
-                    <span>Standard Operating Protocol</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        {/* Desktop / Window View Only */}
+        <div className="hidden md:block w-full">
+          <Image
+            src="/images/core-values-desktop-v2.jpg"
+            alt="Our Core Operational Values — Zero-Compromise Cargo Safety, Live Visibility & Transparency, Predictable On-Time Transit, Scalable B2B Fleet Capacity"
+            width={1024}
+            height={436}
+            sizes="100vw"
+            unoptimized
+            className="w-full h-auto block"
+          />
         </div>
       </section>
 
@@ -234,53 +184,6 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Company Growth Milestones */}
-      <section className="py-16 md:py-24 bg-[#171C2C] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs md:text-sm font-bold tracking-wider text-[#B6D94C] uppercase">
-              OUR MILESTONES
-            </span>
-            <h2
-              className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              15+ Years of Logistics Evolution
-            </h2>
-            <p className="text-white/70 text-sm sm:text-base mt-2">
-              Continuous investment in fleet capability, technology, and customer partnership.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {siteConfig.milestones.map((m) => (
-              <div
-                key={m.year}
-                className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#B6D94C]/40 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span
-                    className="text-2xl sm:text-3xl font-extrabold text-[#B6D94C] block mb-2"
-                    style={{ fontFamily: "var(--font-manrope)" }}
-                  >
-                    {m.year}
-                  </span>
-                  <h3 className="text-base font-bold text-white mb-2" style={{ fontFamily: "var(--font-manrope)" }}>
-                    {m.title}
-                  </h3>
-                  <p className="text-xs text-white/70 leading-relaxed">
-                    {m.description}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-[#3159E8] uppercase tracking-wider font-semibold">
-                  Milestone Achieved
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
