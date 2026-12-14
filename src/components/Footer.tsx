@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import {
   Phone,
@@ -13,37 +14,6 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import NorthlineLogo from "./NorthlineLogo";
-
-function SocialIcon({ name }: { name: "LinkedIn" | "Facebook" | "Twitter" | "Instagram" }) {
-  if (name === "LinkedIn") {
-    return (
-      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
-        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-      </svg>
-    );
-  }
-  if (name === "Facebook") {
-    return (
-      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
-        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
-      </svg>
-    );
-  }
-  if (name === "Twitter") {
-    return (
-      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
 
 type InfoModalType = "privacy" | "terms" | "sitemap" | null;
 
@@ -85,22 +55,28 @@ export default function Footer() {
             <p className="text-sm text-white/70 leading-relaxed max-w-xs">
               {siteConfig.companyDescription}
             </p>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-3">
               {(
                 [
-                  { label: "LinkedIn", href: siteConfig.social.linkedin },
-                  { label: "Facebook", href: siteConfig.social.facebook },
-                  { label: "Twitter", href: siteConfig.social.twitter },
-                  { label: "Instagram", href: siteConfig.social.instagram },
+                  { label: "LinkedIn", href: siteConfig.social.linkedin, icon: "/images/social-linkedin.png" },
+                  { label: "Facebook", href: siteConfig.social.facebook, icon: "/images/social-facebook.png" },
+                  { label: "Twitter", href: siteConfig.social.twitter, icon: "/images/social-twitter.png" },
+                  { label: "Instagram", href: siteConfig.social.instagram, icon: "/images/social-instagram.png" },
                 ] as const
-              ).map(({ label, href }) => (
+              ).map(({ label, href, icon }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#3159E8] text-white/80 hover:text-white flex items-center justify-center transition-colors"
+                  className="w-10 h-10 rounded-xl overflow-hidden hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 shadow-sm block"
                 >
-                  <SocialIcon name={label} />
+                  <Image
+                    src={icon}
+                    alt={label}
+                    width={40}
+                    height={40}
+                    className="w-full h-full object-cover"
+                  />
                 </a>
               ))}
             </div>

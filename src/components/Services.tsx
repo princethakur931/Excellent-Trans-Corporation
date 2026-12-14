@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -27,6 +27,15 @@ const serviceIcons = {
 
 export default function Services() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1 < siteConfig.services.length ? prev + 1 : 0));
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [isPaused, currentIndex]);
 
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
@@ -136,25 +145,54 @@ export default function Services() {
           </Link>
         </div>
 
-        {/* Mobile: 1 complete card at a time with swipe gesture and card -> arrow */}
+        {/* Mobile: 1 complete card at a time with auto-swipe + gesture and card -> arrow */}
         <div
           className="md:hidden w-full overflow-hidden select-none touch-pan-y"
-          onTouchStart={handleTouchStart}
+          onTouchStart={(e) => {
+            setIsPaused(true);
+            handleTouchStart(e);
+          }}
           onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onTouchCancel={handleTouchEnd}
-          onMouseDown={handleMouseDown}
-          onMouseUp={handleMouseUp}
+          onTouchEnd={() => {
+            handleTouchEnd();
+            setIsPaused(false);
+          }}
+          onTouchCancel={() => {
+            handleTouchEnd();
+            setIsPaused(false);
+          }}
+          onMouseDown={(e) => {
+            setIsPaused(true);
+            handleMouseDown(e);
+          }}
+          onMouseUp={(e) => {
+            handleMouseUp(e);
+            setIsPaused(false);
+          }}
         >
-          <div
-            className="flex w-full transition-transform duration-300 ease-out"
-            style={{
-              transform: `translateX(calc(-${currentIndex * 100}% - ${currentIndex * 16}px))`,
-              gap: "16px",
+          <motion.div
+            className="flex w-full"
+            style={{ gap: "16px" }}
+            animate={{
+              x: `calc(-${currentIndex * 100}% - ${currentIndex * 16}px)`,
+            }}
+            transition={{
+              type: "spring",
+              stiffness: 170,
+              damping: 24,
+              mass: 0.9,
             }}
           >
             {siteConfig.services.map((service, i) => (
-              <div key={service.id} className="min-w-full w-full shrink-0">
+              <motion.div
+                key={service.id}
+                className="min-w-full w-full shrink-0"
+                animate={{
+                  scale: i === currentIndex ? 1 : 0.94,
+                  opacity: i === currentIndex ? 1 : 0.65,
+                }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <ServiceCard
                   service={service}
                   index={i}
@@ -162,9 +200,9 @@ export default function Services() {
                   onSelect={() => handleSelectService(service)}
                   onNext={goToNext}
                 />
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         {/* Desktop & Tablet: 6-Card Grid */}
@@ -244,7 +282,7 @@ function ServiceCard({
 
       <div className="relative z-10 px-4 sm:px-5 pb-4 pt-2.5 flex items-center justify-between border-t border-[#171C2C]/12">
         <Link
-          href={`/services/${service.id}`}
+          href={`/services#${service.id}`}
           className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0D2858] hover:text-[#171C2C] transition-colors py-1"
           style={{ fontFamily: "var(--font-manrope)" }}
         >

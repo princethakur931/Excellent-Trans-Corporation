@@ -200,14 +200,6 @@ export default function ServicesPage() {
                     {/* Action Buttons */}
                     <div className="pt-4 flex flex-wrap items-center gap-3">
                       <Link
-                        href={`/services/${svc.slug}`}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#1937A5] text-white font-bold text-xs sm:text-sm hover:bg-[#0D2858] transition-colors"
-                        style={{ fontFamily: "var(--font-manrope)" }}
-                      >
-                        Explore Deep Specs
-                        <ChevronRight className="w-4 h-4" />
-                      </Link>
-                      <Link
                         href={`/quote?service=${svc.slug}`}
                         className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#B6D94C] text-[#171C2C] font-bold text-xs sm:text-sm hover:brightness-95 transition-all shadow-xs"
                         style={{ fontFamily: "var(--font-manrope)" }}

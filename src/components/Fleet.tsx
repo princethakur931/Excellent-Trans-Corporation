@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig, FleetVehicle } from "@/lib/siteConfig";
@@ -10,6 +10,15 @@ import { ChevronRight, Ruler, Weight, X, ArrowRight } from "lucide-react";
 export default function Fleet() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedVehicle, setSelectedVehicle] = useState<FleetVehicle | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused || selectedVehicle) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1 < siteConfig.fleet.length ? prev + 1 : 0));
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [isPaused, selectedVehicle, currentIndex]);
 
   const goToNext = () => {
     setCurrentIndex((prev) => (prev + 1 < siteConfig.fleet.length ? prev + 1 : 0));
@@ -126,25 +135,54 @@ export default function Fleet() {
           </Link>
         </div>
 
-        {/* Mobile: 1 complete card at a time with smooth left/right swipe */}
+        {/* Mobile: 1 complete card at a time with smooth auto-swipe & gesture */}
         <div
           className="md:hidden w-full overflow-hidden select-none touch-pan-y"
-          onTouchStart={handleTouchStart}
+          onTouchStart={(e) => {
+            setIsPaused(true);
+            handleTouchStart(e);
+          }}
           onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onTouchCancel={handleTouchEnd}
-          onMouseDown={handleMouseDown}
-          onMouseUp={handleMouseUp}
+          onTouchEnd={() => {
+            handleTouchEnd();
+            setIsPaused(false);
+          }}
+          onTouchCancel={() => {
+            handleTouchEnd();
+            setIsPaused(false);
+          }}
+          onMouseDown={(e) => {
+            setIsPaused(true);
+            handleMouseDown(e);
+          }}
+          onMouseUp={(e) => {
+            handleMouseUp(e);
+            setIsPaused(false);
+          }}
         >
-          <div
-            className="flex w-full transition-transform duration-300 ease-out"
-            style={{
-              transform: `translateX(calc(-${currentIndex * 100}% - ${currentIndex * 16}px))`,
-              gap: "16px",
+          <motion.div
+            className="flex w-full"
+            style={{ gap: "16px" }}
+            animate={{
+              x: `calc(-${currentIndex * 100}% - ${currentIndex * 16}px)`,
+            }}
+            transition={{
+              type: "spring",
+              stiffness: 170,
+              damping: 24,
+              mass: 0.9,
             }}
           >
             {siteConfig.fleet.map((vehicle, i) => (
-              <div key={vehicle.id} className="min-w-full w-full shrink-0">
+              <motion.div
+                key={vehicle.id}
+                className="min-w-full w-full shrink-0"
+                animate={{
+                  scale: i === currentIndex ? 1 : 0.94,
+                  opacity: i === currentIndex ? 1 : 0.65,
+                }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <FleetCard
                   vehicle={vehicle}
                   index={i}
@@ -152,9 +190,9 @@ export default function Fleet() {
                   onExplore={() => setSelectedVehicle(vehicle)}
                   onNext={goToNext}
                 />
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
 

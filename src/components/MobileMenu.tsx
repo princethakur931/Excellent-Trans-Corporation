@@ -43,14 +43,6 @@ const menuItems: MenuItem[] = [
   {
     label: "Services",
     href: "/services",
-    subItems: [
-      { label: "Full Truck Load (FTL)", href: "/services/ftl", tag: "7T - 25T" },
-      { label: "Part Truck Load (PTL)", href: "/services/ptl", tag: "Consolidated" },
-      { label: "Industrial Cargo", href: "/services/industrial", tag: "Heavy Lift" },
-      { label: "Loading & Unloading", href: "/services/loading", tag: "Dock Handling" },
-      { label: "Domestic Transportation", href: "/services/domestic", tag: "150+ Cities" },
-      { label: "International Freight", href: "/services/international", tag: "Port Drayage" },
-    ],
   },
   {
     label: "Fleet",

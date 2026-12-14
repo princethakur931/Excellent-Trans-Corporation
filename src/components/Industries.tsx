@@ -2,10 +2,9 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { siteConfig, IndustryItem } from "@/lib/siteConfig";
 import { motion } from "framer-motion";
-import { Factory, CarFront, FlaskConical, ShoppingBag, HardHat, Cog, ArrowRight } from "lucide-react";
+import { Factory, CarFront, FlaskConical, ShoppingBag, HardHat, Cog } from "lucide-react";
 
 const industryIcons = {
   Factory,
@@ -158,15 +157,6 @@ export default function Industries() {
             </h2>
             <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
           </div>
-
-          <Link
-            href="/industries"
-            className="hidden md:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors shrink-0 pb-1"
-            style={{ fontFamily: "var(--font-manrope)" }}
-          >
-            <span>Explore All Industries</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
 
         {/* Mobile: Exactly 2 complete cards at a time with smooth left/right swipe & auto-swipe */}
@@ -202,18 +192,6 @@ export default function Industries() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Mobile: Centered Explore All link below the image cards */}
-        <div className="mt-5 flex md:hidden justify-center">
-          <Link
-            href="/industries"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors py-2 px-4 rounded-full bg-white border border-slate-200/80 shadow-xs active:scale-95"
-            style={{ fontFamily: "var(--font-manrope)" }}
-          >
-            <span>Explore All Industries</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
 
         {/* Desktop & Tablet: 6-Card Grid */}

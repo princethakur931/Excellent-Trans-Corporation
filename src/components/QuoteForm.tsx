@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { MapPin, Box, ArrowRight, ChevronDown, CheckCircle2, MessageCircle, Mail } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ChevronDown, CheckCircle2, MessageCircle, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -108,7 +109,13 @@ export default function QuoteForm() {
                         : "border-slate-200 bg-white hover:border-[#1937A5]/50 focus-within:border-[#1937A5] focus-within:ring-2 focus-within:ring-[#1937A5]/15"
                     }`}
                   >
-                    <MapPin className="w-5 h-5 text-[#171C2C] shrink-0" />
+                    <Image
+                      src="/images/icon-location-pin.png"
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="w-8 h-8 object-contain shrink-0 select-none pointer-events-none"
+                    />
                     <div className="flex-1 min-w-0">
                       <span className="block text-[11px] font-bold text-[#171C2C] leading-tight">
                         Pickup Location
@@ -144,7 +151,13 @@ export default function QuoteForm() {
                         : "border-slate-200 bg-white hover:border-[#1937A5]/50 focus-within:border-[#1937A5] focus-within:ring-2 focus-within:ring-[#1937A5]/15"
                     }`}
                   >
-                    <MapPin className="w-5 h-5 text-[#171C2C] shrink-0" />
+                    <Image
+                      src="/images/icon-location-pin.png"
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="w-8 h-8 object-contain shrink-0 select-none pointer-events-none"
+                    />
                     <div className="flex-1 min-w-0">
                       <span className="block text-[11px] font-bold text-[#171C2C] leading-tight">
                         Delivery Location
@@ -180,7 +193,13 @@ export default function QuoteForm() {
                         : "border-slate-200 bg-white hover:border-[#1937A5]/50 focus-within:border-[#1937A5] focus-within:ring-2 focus-within:ring-[#1937A5]/15"
                     }`}
                   >
-                    <Box className="w-5 h-5 text-[#171C2C] shrink-0" />
+                    <Image
+                      src="/images/icon-cargo-box.png"
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="w-8 h-8 object-contain shrink-0 select-none pointer-events-none"
+                    />
                     <div className="flex-1 min-w-0">
                       <span className="block text-[11px] font-bold text-[#171C2C] leading-tight">
                         Cargo Type
@@ -215,14 +234,21 @@ export default function QuoteForm() {
                 </div>
               </div>
 
-              <button
+              <motion.button
                 type="submit"
-                className="w-full min-h-[50px] flex items-center justify-center gap-2 bg-[#1937A5] hover:bg-[#3159E8] active:scale-[0.99] text-white font-bold text-[15px] md:text-base rounded-2xl transition-all shadow-md cursor-pointer"
+                whileHover={{ y: -3, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 360, damping: 22 }}
+                className="group relative overflow-hidden w-full min-h-[52px] flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#1937A5] via-[#274CC7] to-[#142D88] text-white font-bold text-[15px] md:text-base rounded-2xl ring-1 ring-inset ring-white/25 shadow-[0_10px_25px_-8px_rgba(25,55,165,0.6)] hover:shadow-[0_18px_35px_-8px_rgba(49,89,232,0.7)] transition-shadow duration-300 cursor-pointer"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Get Quote
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                />
+                <span className="relative z-10">Get Quote</span>
+                <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </motion.button>
             </form>
           </>
         ) : (
