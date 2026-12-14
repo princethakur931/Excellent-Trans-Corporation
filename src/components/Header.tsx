@@ -7,13 +7,11 @@ import { Menu, Phone, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import NorthlineLogo from "./NorthlineLogo";
 import MobileMenu from "./MobileMenu";
-import TrackingModal from "./TrackingModal";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const [trackingOpen, setTrackingOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -124,10 +122,7 @@ export default function Header() {
         isOpen={isOpen}
         activeHref={pathname}
         onClose={() => setIsOpen(false)}
-        onOpenTracking={() => setTrackingOpen(true)}
       />
-
-      <TrackingModal isOpen={trackingOpen} onClose={() => setTrackingOpen(false)} />
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   Phone,
   Mail,
@@ -25,7 +26,7 @@ export default function ContactClientView() {
     company: "",
     email: "",
     phone: "",
-    inquiryType: "Freight Quotation / Rate Contract",
+    inquiryType: "Full Truck Load (FTL)",
     message: "",
   });
 
@@ -37,7 +38,7 @@ export default function ContactClientView() {
     const errs: Record<string, string> = {};
     if (!formData.name.trim()) errs.name = "Full Name is required.";
     if (!formData.company.trim()) errs.company = "Company Name is required.";
-    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    if (formData.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       errs.email = "Please enter a valid work email address.";
     }
     if (!formData.phone.trim() || formData.phone.length < 8) {
@@ -68,8 +69,20 @@ export default function ContactClientView() {
   return (
     <div className="bg-[#F8F5E6] min-h-screen">
       {/* 1. Page Hero Banner */}
-      <section className="relative bg-[#171C2C] text-white pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#3159E8_1px,transparent_1px)] [background-size:24px_24px]" />
+      <section className="relative bg-[#071426] text-white pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
+        <Image
+          src="/images/contact-hero-bg.jpg"
+          alt="Excellent Trans Corporation global logistics port and freight corridor"
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-[76%_70%] sm:object-[72%_center] md:object-center select-none pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-[1] bg-gradient-to-b from-[#071426]/70 via-[#071426]/25 to-transparent md:bg-gradient-to-r md:from-[#071426]/75 md:via-[#071426]/20 md:via-45% md:to-transparent"
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-6">
             <Link href="/" className="hover:text-white transition-colors">
@@ -100,86 +113,39 @@ export default function ContactClientView() {
         </div>
       </section>
 
-      {/* 2. Direct Contact Strip (Phone, WhatsApp, Email) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Phone */}
-          <a
-            href={siteConfig.phoneLink}
-            className="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:border-[#1937A5] transition-all flex items-center gap-4 group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-[#EAF1FC] text-[#1937A5] group-hover:bg-[#1937A5] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-              <Phone className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider block">
-                24x7 Control Room
-              </span>
-              <strong className="text-base sm:text-lg text-[#171C2C] group-hover:text-[#1937A5] transition-colors block">
-                {siteConfig.phone}
-              </strong>
-            </div>
-          </a>
-
-          {/* WhatsApp */}
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:border-emerald-500 transition-all flex items-center gap-4 group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-              <MessageSquare className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider block">
-                Instant WhatsApp Chat
-              </span>
-              <strong className="text-base sm:text-lg text-[#171C2C] group-hover:text-emerald-600 transition-colors block">
-                Quick Dispatch Desk
-              </strong>
-            </div>
-          </a>
-
-          {/* Email */}
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:border-[#3159E8] transition-all flex items-center gap-4 group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-[#EAF1FC] text-[#3159E8] group-hover:bg-[#3159E8] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-              <Mail className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider block">
-                Corporate Inquiries
-              </span>
-              <strong className="text-sm sm:text-base text-[#171C2C] group-hover:text-[#3159E8] transition-colors block truncate max-w-[210px]">
-                {siteConfig.email}
-              </strong>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      {/* 3. Inquiry Form & Corporate HQ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      {/* 2. Inquiry Form & Customer Support */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 md:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
           {/* Form Column */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-md">
-              <div className="mb-6">
-                <span className="text-xs font-bold text-[#1937A5] uppercase tracking-wider">
-                  SEND AN INQUIRY
-                </span>
-                <h2
-                  className="text-2xl sm:text-3xl font-extrabold text-[#171C2C] mt-1"
-                  style={{ fontFamily: "var(--font-manrope)" }}
-                >
-                  Request Commercial Consultation
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Fill in your details and our commercial logistics manager will respond with route feasibility and rate estimates.
-                </p>
+            <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-md">
+              {/* Form Header with Illustration */}
+              <div className="flex items-center justify-between gap-3 sm:gap-5 pb-5 mb-6 border-b border-slate-100">
+                <div>
+                  <span className="text-[11px] font-bold text-[#1937A5] uppercase tracking-[0.16em]">
+                    SEND AN INQUIRY
+                  </span>
+                  <h2
+                    className="text-2xl sm:text-3xl font-extrabold text-[#171C2C] mt-1 tracking-tight"
+                    style={{ fontFamily: "var(--font-manrope)" }}
+                  >
+                    Get a Freight Quote
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md">
+                    Share your route and load details for a quick rate estimate.
+                  </p>
+                </div>
+
+                <div className="w-28 h-28 sm:w-40 sm:h-40 md:w-44 md:h-44 shrink-0">
+                  <Image
+                    src="/images/contact-form-illustration.jpg"
+                    alt="Freight Inquiry Form"
+                    width={736}
+                    height={736}
+                    sizes="(max-width: 640px) 112px, 176px"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
               </div>
 
               {submitted ? (
@@ -188,10 +154,17 @@ export default function ContactClientView() {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-xl font-bold text-emerald-950" style={{ fontFamily: "var(--font-manrope)" }}>
-                    Inquiry Received Successfully!
+                    Inquiry Received!
                   </h3>
                   <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong>{formData.name}</strong>. Our logistics control desk has registered your inquiry. A dedicated manager will contact you at <strong>{formData.phone}</strong> or <strong>{formData.email}</strong> within 30 minutes.
+                    Thank you, <strong>{formData.name}</strong>. Our team will reach out to you at{" "}
+                    <strong>{formData.phone}</strong>
+                    {formData.email ? (
+                      <>
+                        {" "}or <strong>{formData.email}</strong>
+                      </>
+                    ) : null}{" "}
+                    within 30 minutes.
                   </p>
                   <button
                     type="button"
@@ -202,21 +175,21 @@ export default function ContactClientView() {
                         company: "",
                         email: "",
                         phone: "",
-                        inquiryType: "Freight Quotation / Rate Contract",
+                        inquiryType: "Full Truck Load (FTL)",
                         message: "",
                       });
                     }}
                     className="px-6 py-2.5 rounded-full bg-[#171C2C] text-white text-xs font-bold hover:bg-[#1937A5] transition-colors cursor-pointer"
                   >
-                    Submit Another Query
+                    Send Another Inquiry
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-name" className="text-xs font-bold text-[#171C2C] block mb-1">
-                        Full Name *
+                      <label htmlFor="contact-name" className="text-xs font-bold text-[#171C2C] block mb-1.5">
+                        Your Name *
                       </label>
                       <input
                         id="contact-name"
@@ -224,22 +197,22 @@ export default function ContactClientView() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Rajesh Sharma"
-                        className="w-full h-12 rounded-xl bg-[#F8F5E6] border border-slate-200 px-4 text-sm text-[#171C2C] focus:outline-none focus:border-[#1937A5]"
+                        className="w-full h-11 rounded-xl bg-[#F8F5E6]/70 focus:bg-white border border-slate-200 px-3.5 text-sm text-[#171C2C] placeholder:text-slate-400 focus:outline-none focus:border-[#1937A5] focus:ring-2 focus:ring-[#1937A5]/10 transition-all"
                       />
                       {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
                     </div>
 
                     <div>
-                      <label htmlFor="contact-company" className="text-xs font-bold text-[#171C2C] block mb-1">
-                        Company / Plant Name *
+                      <label htmlFor="contact-company" className="text-xs font-bold text-[#171C2C] block mb-1.5">
+                        Company Name *
                       </label>
                       <input
                         id="contact-company"
                         type="text"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        placeholder="e.g. Apex Engineering Ltd."
-                        className="w-full h-12 rounded-xl bg-[#F8F5E6] border border-slate-200 px-4 text-sm text-[#171C2C] focus:outline-none focus:border-[#1937A5]"
+                        placeholder="e.g. Apex Industries"
+                        className="w-full h-11 rounded-xl bg-[#F8F5E6]/70 focus:bg-white border border-slate-200 px-3.5 text-sm text-[#171C2C] placeholder:text-slate-400 focus:outline-none focus:border-[#1937A5] focus:ring-2 focus:ring-[#1937A5]/10 transition-all"
                       />
                       {errors.company && <p className="text-xs text-red-500 mt-1">{errors.company}</p>}
                     </div>
@@ -247,23 +220,8 @@ export default function ContactClientView() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-email" className="text-xs font-bold text-[#171C2C] block mb-1">
-                        Work Email *
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="name@company.com"
-                        className="w-full h-12 rounded-xl bg-[#F8F5E6] border border-slate-200 px-4 text-sm text-[#171C2C] focus:outline-none focus:border-[#1937A5]"
-                      />
-                      {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-phone" className="text-xs font-bold text-[#171C2C] block mb-1">
-                        Contact Phone Number *
+                      <label htmlFor="contact-phone" className="text-xs font-bold text-[#171C2C] block mb-1.5">
+                        Phone Number *
                       </label>
                       <input
                         id="contact-phone"
@@ -271,93 +229,123 @@ export default function ContactClientView() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98704 07755"
-                        className="w-full h-12 rounded-xl bg-[#F8F5E6] border border-slate-200 px-4 text-sm text-[#171C2C] focus:outline-none focus:border-[#1937A5]"
+                        className="w-full h-11 rounded-xl bg-[#F8F5E6]/70 focus:bg-white border border-slate-200 px-3.5 text-sm text-[#171C2C] placeholder:text-slate-400 focus:outline-none focus:border-[#1937A5] focus:ring-2 focus:ring-[#1937A5]/10 transition-all"
                       />
                       {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className="text-xs font-bold text-[#171C2C] block mb-1.5">
+                        Email (Optional)
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="name@company.com"
+                        className="w-full h-11 rounded-xl bg-[#F8F5E6]/70 focus:bg-white border border-slate-200 px-3.5 text-sm text-[#171C2C] placeholder:text-slate-400 focus:outline-none focus:border-[#1937A5] focus:ring-2 focus:ring-[#1937A5]/10 transition-all"
+                      />
+                      {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-type" className="text-xs font-bold text-[#171C2C] block mb-1">
-                      Inquiry Category
+                    <label htmlFor="contact-type" className="text-xs font-bold text-[#171C2C] block mb-1.5">
+                      Service Type
                     </label>
                     <select
                       id="contact-type"
                       value={formData.inquiryType}
                       onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                      className="w-full h-12 rounded-xl bg-[#F8F5E6] border border-slate-200 px-4 text-sm font-semibold text-[#171C2C] focus:outline-none focus:border-[#1937A5]"
+                      className="w-full h-11 rounded-xl bg-[#F8F5E6]/70 focus:bg-white border border-slate-200 px-3.5 text-sm font-semibold text-[#171C2C] focus:outline-none focus:border-[#1937A5] focus:ring-2 focus:ring-[#1937A5]/10 transition-all"
                     >
-                      <option>Freight Quotation / Rate Contract</option>
-                      <option>Dedicated Contract Fleet Inquiries</option>
-                      <option>Industrial Heavy Cargo (ODC) Movement</option>
-                      <option>Port Drayage & Container Haulage</option>
-                      <option>Consignment Tracking & POD Support</option>
-                      <option>Carrier / Vendor Partnership</option>
+                      <option>Full Truck Load (FTL)</option>
+                      <option>Part Truck Load (PTL)</option>
+                      <option>Industrial / Heavy Cargo</option>
+                      <option>Container / Port Haulage</option>
+                      <option>General Inquiry</option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="text-xs font-bold text-[#171C2C] block mb-1">
-                      Cargo Description & Route Details *
+                    <label htmlFor="contact-message" className="text-xs font-bold text-[#171C2C] block mb-1.5">
+                      Route &amp; Load Details *
                     </label>
                     <textarea
                       id="contact-message"
-                      rows={4}
+                      rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Please specify pickup/delivery cities, estimated tonnage, preferred vehicle type, and schedule requirements..."
-                      className="w-full rounded-xl bg-[#F8F5E6] border border-slate-200 p-4 text-sm text-[#171C2C] focus:outline-none focus:border-[#1937A5]"
+                      placeholder="Pickup city, drop city, load weight & vehicle type..."
+                      className="w-full rounded-xl bg-[#F8F5E6]/70 focus:bg-white border border-slate-200 p-3.5 text-sm text-[#171C2C] placeholder:text-slate-400 focus:outline-none focus:border-[#1937A5] focus:ring-2 focus:ring-[#1937A5]/10 transition-all"
                     />
                     {errors.message && <p className="text-xs text-red-500 mt-1">{errors.message}</p>}
                   </div>
 
-                  <button
+                  <motion.button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full h-13 rounded-2xl bg-[#B6D94C] hover:brightness-95 active:scale-[0.98] text-[#171C2C] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
+                    whileHover={{ y: -3, scale: 1.01 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 22 }}
+                    className="group relative overflow-hidden w-full h-12 sm:h-13 rounded-2xl bg-gradient-to-r from-[#C2E35B] via-[#B6D94C] to-[#A4C839] text-[#171C2C] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 ring-1 ring-inset ring-white/40 shadow-[0_10px_25px_-8px_rgba(164,200,57,0.65)] hover:shadow-[0_18px_35px_-8px_rgba(182,217,76,0.75)] transition-shadow duration-300 cursor-pointer disabled:opacity-60"
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
-                    <Send className="w-4 h-4" />
-                    {isSubmitting ? "Sending Inquiry..." : "Submit Commercial Inquiry"}
-                  </button>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/45 to-transparent"
+                    />
+                    <Send className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="relative z-10">
+                      {isSubmitting ? "Sending..." : "Send Inquiry"}
+                    </span>
+                  </motion.button>
                 </form>
               )}
             </div>
           </div>
 
-          {/* Right Info Column — Corporate HQ Graphic Banner & Assurances */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Corporate HQ Banner Image — Full width edge-to-edge on mobile, sleek framed card on desktop */}
-            <div className="-mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full rounded-none sm:rounded-3xl overflow-hidden shadow-lg border-y sm:border border-white/10 bg-[#171C2C]">
-              <Image
-                src="/images/contact-hq-banner.jpg"
-                alt="Excellent Trans Corporation Corporate Headquarters - Transport Nagar - Nigdi, Pune, Maharashtra"
-                width={1024}
-                height={341}
-                sizes="(max-width: 1024px) 100vw, 520px"
-                className="w-full h-auto object-cover block"
-                priority
-              />
+          {/* Right Info Column — Customer Support (No Card Box, Large Illustration) */}
+          <div className="lg:col-span-5 flex flex-col justify-start lg:pt-4">
+            {/* Heading with Logo/Icon */}
+            <div className="flex items-center justify-center gap-2.5 pb-2.5 mb-2 border-b border-slate-300/60">
+              <div className="w-9 h-9 rounded-xl bg-[#1937A5] text-white flex items-center justify-center shrink-0">
+                <Headphones className="w-4.5 h-4.5" />
+              </div>
+              <h4
+                className="text-lg sm:text-xl font-bold text-[#171C2C] tracking-tight"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                Customer Support
+              </h4>
             </div>
 
-            {/* Quick Guarantees */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <h4 className="text-sm font-bold text-[#171C2C] uppercase tracking-wider flex items-center gap-2">
-                <Headphones className="w-4 h-4 text-[#1937A5]" />
-                Customer Support SLA
-              </h4>
-              <ul className="space-y-2 text-xs text-slate-600">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B6D94C]" />
-                  Freight quote response within 15–30 minutes
+            {/* Left Large Illustration + Right Short Points */}
+            <div className="grid grid-cols-12 gap-3 sm:gap-5 items-center">
+              <div className="col-span-7">
+                <Image
+                  src="/images/customer-support-illustration.jpg"
+                  alt="Excellent Trans Corporation Customer Support"
+                  width={736}
+                  height={736}
+                  sizes="(max-width: 640px) 220px, 320px"
+                  className="w-full h-auto object-contain mix-blend-multiply"
+                />
+              </div>
+
+              <ul className="col-span-5 space-y-3 text-xs sm:text-sm font-semibold text-[#171C2C]">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#1937A5] shrink-0 mt-0.5" />
+                  <span>15–30 min quote response</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B6D94C]" />
-                  Instant e-way bill verification desk
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#1937A5] shrink-0 mt-0.5" />
+                  <span>Instant e-way bill support</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B6D94C]" />
-                  24/7 dedicated linehaul tracking coordinator
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#1937A5] shrink-0 mt-0.5" />
+                  <span>24/7 live tracking desk</span>
                 </li>
               </ul>
             </div>

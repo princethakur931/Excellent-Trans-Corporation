@@ -285,7 +285,6 @@ export const siteConfig = {
     { label: "Fleet", href: "/fleet" },
     { label: "Industries", href: "/industries" },
     { label: "Network", href: "/network" },
-    { label: "Tracking", href: "/tracking" },
     { label: "Contact", href: "/contact" },
   ],
   quoteLink: "/quote",

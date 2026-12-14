@@ -7,7 +7,6 @@ import {
   Phone,
   ArrowRight,
   ChevronDown,
-  PackageSearch,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/lib/siteConfig";
@@ -17,7 +16,6 @@ interface MobileMenuProps {
   isOpen: boolean;
   activeHref: string;
   onClose: () => void;
-  onOpenTracking: () => void;
 }
 
 interface SubItem {
@@ -57,34 +55,14 @@ const menuItems: MenuItem[] = [
   {
     label: "Fleet",
     href: "/fleet",
-    subItems: [
-      { label: "Commercial Pickup Truck", href: "/fleet#pickup-truck", tag: "Up to 2T" },
-      { label: "Mini Commercial Truck", href: "/fleet#mini-truck", tag: "Up to 3.5T" },
-      { label: "14 Ft Commercial Truck", href: "/fleet#14-ft-truck", tag: "Up to 7T" },
-      { label: "17 Ft Heavy Linehaul", href: "/fleet#17-ft-truck", tag: "Up to 9T" },
-      { label: "Container Truck 32 Ft", href: "/fleet#container-truck", tag: "15 - 25T" },
-    ],
   },
   {
     label: "Industries",
     href: "/industries",
-    subItems: [
-      { label: "Manufacturing Plants", href: "/industries#manufacturing" },
-      { label: "Automotive & JIT Lines", href: "/industries#automotive" },
-      { label: "Pharmaceuticals & Healthcare", href: "/industries#pharmaceuticals" },
-      { label: "FMCG Distribution", href: "/industries#fmcg" },
-      { label: "Construction & Infra", href: "/industries#construction" },
-      { label: "Engineering & Machinery", href: "/industries#engineering" },
-    ],
   },
   {
     label: "Network",
     href: "/network",
-  },
-  {
-    label: "Tracking",
-    href: "/tracking",
-    icon: PackageSearch,
   },
   {
     label: "Contact",
@@ -96,7 +74,6 @@ export default function MobileMenu({
   isOpen,
   activeHref,
   onClose,
-  onOpenTracking,
 }: MobileMenuProps) {
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
@@ -175,27 +152,18 @@ export default function MobileMenu({
                           <span>{item.label}</span>
                         </Link>
 
-                        {/* Dropdown Toggle Arrow & Count Badge */}
+                        {/* Dropdown Toggle Arrow */}
                         <button
                           type="button"
                           onClick={() => toggleSection(item.label)}
                           aria-label={`Toggle ${item.label} dropdown sub-items`}
                           aria-expanded={isExpanded}
-                          className={`py-3 px-3.5 flex items-center gap-2 cursor-pointer transition-colors ${
+                          className={`py-3 px-3.5 flex items-center cursor-pointer transition-colors ${
                             isActive
                               ? "text-white"
                               : "text-slate-500 hover:text-[#1937A5]"
                           }`}
                         >
-                          <span
-                            className={`text-[11px] px-2 py-0.5 rounded-full font-extrabold transition-colors ${
-                              isActive
-                                ? "bg-white text-[#1937A5]"
-                                : "bg-amber-900/10 text-slate-700"
-                            }`}
-                          >
-                            {item.subItems!.length}
-                          </span>
                           <ChevronDown
                             className={`w-5 h-5 transition-transform duration-200 ${
                               isExpanded ? "rotate-180" : ""

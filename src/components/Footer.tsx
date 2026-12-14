@@ -144,7 +144,6 @@ export default function Footer() {
                 { label: "Our Fleet", href: "/fleet" },
                 { label: "Industries", href: "/industries" },
                 { label: "Network", href: "/network" },
-                { label: "Tracking", href: "/tracking" },
                 { label: "Get a Quote", href: "/quote" },
                 { label: "Contact Us", href: "/contact" },
               ].map((item) => (
