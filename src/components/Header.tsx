@@ -85,14 +85,24 @@ export default function Header() {
                 <span className="hidden xl:inline whitespace-nowrap">{siteConfig.phone}</span>
               </a>
 
-              {/* Lime Green Get Quote CTA (Desktop only) */}
+              {/* Mobile circular phone icon matching reference */}
+              <a
+                href={siteConfig.phoneLink}
+                className="lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-300 bg-[#F8F5E6] text-[#1937A5] hover:bg-[#EAF1FC] transition-colors"
+                aria-label={`Call ${siteConfig.phone}`}
+              >
+                <Phone className="w-4 h-4" />
+              </a>
+
+              {/* Lime Green Get Quote CTA */}
               <Link
                 href="/quote"
-                className="hidden lg:inline-flex items-center justify-center gap-1.5 bg-[#B6D94C] text-[#171C2C] font-bold text-[14px] h-11 px-4.5 rounded-full hover:brightness-95 active:scale-[0.98] transition-all shadow-sm whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-[#B6D94C] text-[#171C2C] font-bold text-[11.5px] min-[390px]:text-[12.5px] sm:text-[14px] h-9 sm:h-10 lg:h-11 px-2.5 min-[390px]:px-3 sm:px-4.5 rounded-full hover:brightness-95 active:scale-[0.98] transition-all shadow-sm whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                <span>Get a Quote</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="lg:hidden">Get Quote</span>
+                <span className="hidden lg:inline">Get a Quote</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </Link>
 
               {/* Mobile Hamburger */}
