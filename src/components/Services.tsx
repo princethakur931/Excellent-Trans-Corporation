@@ -199,45 +199,57 @@ function ServiceCard({
   const Icon = serviceIcons[service.icon];
 
   const cardContent = (
-    <div className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 md:hover:border-[#3159E8]/40 shadow-xs md:hover:shadow-xl transition-all duration-300 flex flex-col justify-between w-full">
+    <motion.div
+      whileHover={{ y: -8, scale: 1.015 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+      className="group relative bg-gradient-to-br from-[#C2E35B] via-[#B6D94C] to-[#A4C839] rounded-2xl overflow-hidden border border-[#96BA32]/80 hover:border-[#0D2858]/35 shadow-[0_10px_28px_-10px_rgba(23,28,44,0.18)] hover:shadow-[0_22px_45px_-12px_rgba(13,40,88,0.28)] ring-1 ring-inset ring-white/35 transition-[border-color,box-shadow] duration-300 flex flex-col justify-between w-full h-full"
+    >
+      {/* Subtle diagonal sheen sweep on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/30 to-transparent"
+      />
+
       <div>
-        <div className="relative h-44 sm:h-44 overflow-hidden bg-[#EAF1FC]">
+        <div className="relative h-44 sm:h-44 overflow-hidden bg-[#171C2C]/10 border-b border-[#171C2C]/10">
           <Image
             src={service.image}
             alt={service.title}
             fill
             sizes={mobile ? "100vw" : "(max-width: 1024px) 50vw, 33vw"}
-            className="object-cover md:group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
+            className="object-cover group-hover:scale-[1.07] transition-transform duration-500 ease-out pointer-events-none select-none"
             draggable={false}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171C2C]/45 via-transparent to-transparent pointer-events-none" />
-          {/* Minimal Cobalt Blue Icon Badge */}
-          <div className="absolute bottom-3 left-3.5 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm shadow-sm flex items-center justify-center text-[#1937A5] pointer-events-none">
-            <Icon className="w-5 h-5" />
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#171C2C]/20 via-transparent to-transparent pointer-events-none" />
         </div>
 
         <div className="p-4 sm:p-5">
-          <h3
-            className="text-[17px] sm:text-lg font-semibold text-[#171C2C] leading-snug mb-1.5 md:group-hover:text-[#1937A5] transition-colors"
-            style={{ fontFamily: "var(--font-manrope)" }}
-          >
-            {service.title}
-          </h3>
-          <p className="text-[13px] sm:text-sm text-[#697586] leading-relaxed line-clamp-2">
+          <div className="flex items-center gap-2.5 mb-2">
+            <span className="w-8 h-8 rounded-lg bg-[#171C2C] text-[#B6D94C] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-110">
+              <Icon className="w-4 h-4" />
+            </span>
+            <h3
+              className="text-[17px] sm:text-lg font-bold text-[#171C2C] leading-snug tracking-tight"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              {service.title}
+            </h3>
+          </div>
+          <p className="text-[13px] sm:text-sm text-[#171C2C]/80 font-medium leading-relaxed line-clamp-2">
             {service.description}
           </p>
         </div>
       </div>
 
-      <div className="px-4 sm:px-5 pb-4 pt-1 flex items-center justify-between border-t border-slate-200/50">
+      <div className="relative z-10 px-4 sm:px-5 pb-4 pt-2.5 flex items-center justify-between border-t border-[#171C2C]/12">
         <Link
           href={`/services/${service.id}`}
-          className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#1937A5] md:hover:text-[#3159E8] transition-colors py-1"
+          className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0D2858] hover:text-[#171C2C] transition-colors py-1"
           style={{ fontFamily: "var(--font-manrope)" }}
         >
           <span>Explore Details</span>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <ChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
 
         <button
@@ -251,26 +263,34 @@ function ServiceCard({
             }
           }}
           aria-label={mobile ? "Next service" : `Request quote for ${service.title}`}
-          className="w-9 h-9 min-w-[36px] rounded-full bg-white border border-slate-200 md:group-hover:bg-[#1937A5] md:group-hover:border-[#1937A5] text-[#171C2C] md:group-hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-90"
+          className="w-9 h-9 min-w-[36px] rounded-full bg-[#171C2C] text-[#B6D94C] hover:bg-[#0D2858] flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-90"
         >
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 
-  // On mobile touch: render stable card without framer-motion translateY to avoid scroll shifting
   if (mobile) {
-    return <div className="w-full select-none">{cardContent}</div>;
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.35 }}
+        className="w-full select-none py-2"
+      >
+        {cardContent}
+      </motion.div>
+    );
   }
 
-  // On desktop/tablet: smooth entry animation
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
       className="w-full flex"
     >
       {cardContent}

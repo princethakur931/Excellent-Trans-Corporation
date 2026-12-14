@@ -77,7 +77,7 @@ export const siteConfig = {
       shortTitle: "Full Truck Load (FTL)",
       description:
         "Dedicated trucks for high-volume factory dispatches with direct, point-to-point transit.",
-      image: "/images/service-ftl.webp",
+      image: "/images/service-ftl-v2.jpg",
       icon: "Truck",
       cargoOption: "Full Truck Load (FTL)",
     },
@@ -87,7 +87,7 @@ export const siteConfig = {
       shortTitle: "Part Truck Load (PTL)",
       description:
         "Cost-efficient consolidated cargo space for smaller B2B consignments on scheduled lanes.",
-      image: "/images/service-ptl.webp",
+      image: "/images/service-ptl-v2.jpg",
       icon: "Boxes",
       cargoOption: "Part Truck Load (PTL)",
     },
@@ -97,7 +97,7 @@ export const siteConfig = {
       shortTitle: "Industrial Cargo",
       description:
         "Specialized lashing, flatbed transport, and route planning for machinery and raw materials.",
-      image: "/images/service-industrial.webp",
+      image: "/images/service-industrial-v2.jpg",
       icon: "Factory",
       cargoOption: "Industrial Machinery",
     },
@@ -107,7 +107,7 @@ export const siteConfig = {
       shortTitle: "Loading & Unloading",
       description:
         "Trained handling crews and warehouse equipment for safe dockside loading and unloading.",
-      image: "/images/service-loading.webp",
+      image: "/images/service-loading-v2.jpg",
       icon: "PackageCheck",
       cargoOption: "Palletized Warehouse Cargo",
     },
@@ -117,7 +117,7 @@ export const siteConfig = {
       shortTitle: "Domestic Transport",
       description:
         "Reliable inter-city road freight connecting manufacturing belts and commercial hubs across India.",
-      image: "/images/service-domestic.webp",
+      image: "/images/service-domestic-v2.jpg",
       icon: "Route",
       cargoOption: "General Commercial Goods",
     },
@@ -127,7 +127,7 @@ export const siteConfig = {
       shortTitle: "International Freight",
       description:
         "Port drayage, container haulage, and coordinated cross-border freight forwarding.",
-      image: "/images/service-international.webp",
+      image: "/images/service-international-v2.jpg",
       icon: "Globe2",
       cargoOption: "Import / Export Container",
     },
