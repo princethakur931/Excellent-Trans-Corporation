@@ -18,6 +18,7 @@ interface StateCoverage {
   imagePosition?: "left" | "right";
   imageWidth?: number;
   imageHeight?: number;
+  imageClassName?: string;
 }
 
 const stateCoverageList: StateCoverage[] = [
@@ -119,6 +120,8 @@ const stateCoverageList: StateCoverage[] = [
     imagePosition: "left",
     imageWidth: 710,
     imageHeight: 801,
+    imageClassName:
+      "-ml-3 sm:-ml-4 max-w-[140px] min-[400px]:max-w-[165px] sm:max-w-[230px] md:max-w-[280px] lg:max-w-[330px]",
   },
   {
     state: "West Bengal",
@@ -187,12 +190,19 @@ export default function NetworkClientView() {
     <div className="bg-[#F8F5E6]">
       {/* 1. Page Hero Banner */}
       <section className="relative bg-[#071329] text-white pt-10 pb-14 md:pt-14 md:pb-20 overflow-hidden border-b border-white/10">
-        <div
-          className="absolute -top-24 -right-24 w-96 h-96 bg-[#1937A5]/30 rounded-full blur-3xl pointer-events-none"
-          aria-hidden="true"
+        {/* Background Image (framed for mobile & desktop) */}
+        <Image
+          src="/images/network-hero-bg.jpg"
+          alt="Global and Pan-India sea, air, and road logistics network"
+          fill
+          priority
+          quality={95}
+          sizes="100vw"
+          className="object-cover object-[72%_center] sm:object-[65%_center] md:object-center"
         />
+        {/* Readability Gradient Overlay */}
         <div
-          className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#B6D94C]/10 rounded-full blur-3xl pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-b from-[#071329]/80 via-[#071329]/55 to-[#071329]/90 md:bg-gradient-to-r md:from-[#071329]/95 md:via-[#071329]/65 md:to-[#071329]/25 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -226,21 +236,21 @@ export default function NetworkClientView() {
               100+ industrial cities connected across major Indian states, highway corridors, and maritime ports.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-3 sm:px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Quote Any Route
-                <ArrowRight className="w-4 h-4" />
+                Route Inquiry
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               </Link>
               <a
                 href={siteConfig.phoneLink}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all border border-white/20"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/55 hover:bg-[#071329]/75 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                <Phone className="w-4 h-4 text-[#B6D94C]" />
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B6D94C] shrink-0" />
                 {siteConfig.phone}
               </a>
             </div>
@@ -256,7 +266,7 @@ export default function NetworkClientView() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10 px-4 py-3.5"
+                className="rounded-2xl bg-[#071329]/60 backdrop-blur-md border border-white/15 px-4 py-3.5 shadow-sm"
               >
                 <p
                   className="text-2xl sm:text-3xl font-extrabold text-[#B6D94C] leading-none"
@@ -325,7 +335,7 @@ export default function NetworkClientView() {
                 <div
                   className={
                     item.image
-                      ? `mt-5 flex items-center gap-6 sm:gap-12 md:gap-16 ${
+                      ? `mt-5 flex items-center gap-4 sm:gap-12 md:gap-16 ${
                           item.imagePosition === "left"
                             ? "flex-row-reverse justify-end"
                             : "justify-start"
@@ -356,14 +366,23 @@ export default function NetworkClientView() {
                   </ol>
 
                   {item.image && (
-                    <div className="flex items-center justify-start min-w-0">
+                    <div
+                      className={`flex items-center justify-start min-w-0 ${
+                        item.imageClassName ??
+                        "max-w-[195px] min-[400px]:max-w-[225px] sm:max-w-[300px] md:max-w-[360px] lg:max-w-[420px]"
+                      }`}
+                    >
                       <Image
                         src={item.image}
                         alt={item.imageAlt ?? `${item.state} landmark`}
                         width={item.imageWidth ?? 736}
                         height={item.imageHeight ?? 414}
                         sizes="(max-width: 640px) 220px, (max-width: 1024px) 340px, 420px"
-                        className="w-auto max-w-[195px] min-[400px]:max-w-[225px] sm:max-w-[300px] md:max-w-[360px] lg:max-w-[420px] max-h-[260px] sm:max-h-[340px] md:max-h-[390px] h-auto object-contain"
+                        className={`w-auto max-w-full h-auto object-contain ${
+                          item.state === "Kerala"
+                            ? "max-h-[200px] sm:max-h-[270px] md:max-h-[310px]"
+                            : "max-h-[260px] sm:max-h-[340px] md:max-h-[390px]"
+                        }`}
                       />
                     </div>
                   )}

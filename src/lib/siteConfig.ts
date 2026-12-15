@@ -184,7 +184,7 @@ export const siteConfig = {
       name: "Manufacturing",
       shortName: "Manufacturing",
       description: "Raw materials and finished plant output transported on strict production schedules.",
-      image: "/images/industry-manufacturing.webp",
+      image: "/images/industry-manufacturing-hd.jpg",
       icon: "Factory",
     },
     {
@@ -192,7 +192,7 @@ export const siteConfig = {
       name: "Automotive",
       shortName: "Automotive",
       description: "Just-in-time component, powertrain, and tier-1 supplier linehaul logistics.",
-      image: "/images/industry-automotive.webp",
+      image: "/images/industry-automotive-hd.jpg",
       icon: "CarFront",
     },
     {
@@ -200,7 +200,7 @@ export const siteConfig = {
       name: "Pharmaceuticals",
       shortName: "Pharma",
       description: "Clean, sealed transit protocols for healthcare and pharmaceutical supply chains.",
-      image: "/images/industry-pharma.webp",
+      image: "/images/industry-pharma-hd.jpg",
       icon: "FlaskConical",
     },
     {
@@ -208,7 +208,7 @@ export const siteConfig = {
       name: "FMCG",
       shortName: "FMCG",
       description: "High-frequency regional and national distribution for fast-moving consumer goods.",
-      image: "/images/industry-fmcg.webp",
+      image: "/images/industry-fmcg-hd.jpg",
       icon: "ShoppingBag",
     },
     {

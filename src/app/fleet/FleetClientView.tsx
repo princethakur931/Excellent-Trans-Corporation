@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Truck,
   ChevronRight,
   ArrowRight,
   ShieldCheck,
@@ -13,142 +12,175 @@ import {
   Scale,
   Maximize2,
   Box,
-  Layers,
   Wrench,
   Radio,
   Sparkles,
 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 
-interface DetailedVehicle {
+interface FleetVehicle {
   id: string;
   name: string;
-  category: "Light" | "Medium" | "Heavy" | "Trailer";
-  capacityGuideline: string;
-  dimensionsGuideline: string;
+  category: "Light" | "Medium" | "Heavy";
+  payload: string;
+  dimensions: string;
   grossWeight: string;
   bodyType: string;
   idealFor: string;
   image: string;
-  features: string[];
-  recommendedWeightMaxTons: number;
+  keyPoints: string[];
+  maxTons: number;
 }
 
-const detailedVehicles: DetailedVehicle[] = [
+const fleetVehicles: FleetVehicle[] = [
   {
     id: "pickup-truck",
-    name: "Commercial Pickup Truck",
+    name: "Pickup Truck",
     category: "Light",
-    capacityGuideline: "Up to 1.5 - 2.0 Tons (Payload Guide)",
-    dimensionsGuideline: "9 Ft (L) × 5.5 Ft (W) × 5.0 Ft (H)",
-    grossWeight: "3.5 Tons GVW",
-    bodyType: "Open Deck / Fabric Cover",
-    idealFor: "Rapid urban delivery, emergency replacement machinery parts, light commercial cartons, and intra-city distribution.",
+    payload: "1.5 – 2.0 Tons",
+    dimensions: "9 × 5.5 × 5 ft",
+    grossWeight: "3.5T GVW",
+    bodyType: "Open / Covered Deck",
+    idealFor: "City deliveries, urgent machinery spares, light cartons",
     image: "/images/fleet-pickup.webp",
-    features: [
-      "High urban agility with easy city lane access",
-      "Fast dock loading and unloading",
-      "Real-time GPS tracking",
-      "Ideal for quick turnaround dispatches",
+    keyPoints: [
+      "Easy city-lane access",
+      "Fast dock turnaround",
+      "Live GPS tracking",
     ],
-    recommendedWeightMaxTons: 2,
+    maxTons: 2,
   },
   {
     id: "mini-truck",
-    name: "Mini Commercial Truck",
+    name: "Mini Truck",
     category: "Light",
-    capacityGuideline: "Up to 3.0 - 3.5 Tons (Payload Guide)",
-    dimensionsGuideline: "10 - 12 Ft (L) × 6.0 Ft (W) × 6.0 Ft (H)",
-    grossWeight: "6.0 Tons GVW",
-    bodyType: "Closed Weatherproof Container / Tarpaulin",
-    idealFor: "Regional FMCG distribution, light engineering components, boxed electrical goods, and scheduled retail replenishment.",
+    payload: "3.0 – 3.5 Tons",
+    dimensions: "10–12 × 6 × 6 ft",
+    grossWeight: "6.0T GVW",
+    bodyType: "Closed / Tarpaulin",
+    idealFor: "FMCG distribution, retail stock, boxed electricals",
     image: "/images/fleet-mini-truck.webp",
-    features: [
-      "Weather-safe enclosed cargo box",
-      "Rear double-door access with mechanical lock",
-      "Optimized fuel efficiency for regional routes",
-      "Pre-trip mechanical inspection certified",
+    keyPoints: [
+      "Weatherproof cargo box",
+      "Lockable rear doors",
+      "Fuel-efficient regional run",
     ],
-    recommendedWeightMaxTons: 3.5,
+    maxTons: 3.5,
   },
   {
     id: "14-ft-truck",
-    name: "14 Ft Intermediate Commercial Truck",
+    name: "14 Ft Truck",
     category: "Medium",
-    capacityGuideline: "Up to 6.5 - 7.0 Tons (Payload Guide)",
-    dimensionsGuideline: "14 Ft (L) × 7.0 Ft (W) × 7.0 Ft (H)",
-    grossWeight: "11.0 Tons GVW",
-    bodyType: "Closed Container / High-Side Steel Deck",
-    idealFor: "Palletized factory goods, pharmaceutical cartons, automotive tier-2 components, and medium-distance inter-city freight.",
+    payload: "6.5 – 7.0 Tons",
+    dimensions: "14 × 7 × 7 ft",
+    grossWeight: "11.0T GVW",
+    bodyType: "Closed / High-Side",
+    idealFor: "Palletized goods, pharma cartons, auto components",
     image: "/images/fleet-14ft.webp",
-    features: [
-      "Ample volumetric capacity for bulky carton loads",
-      "Internal tie-down rings for cargo lashing",
-      "Equipped with telematics & electronic e-way bill reader",
-      "Permitted on all national & state highway routes",
+    keyPoints: [
+      "Internal lashing rings",
+      "All-India highway permit",
+      "High volumetric capacity",
     ],
-    recommendedWeightMaxTons: 7,
+    maxTons: 7,
   },
   {
     id: "17-ft-truck",
-    name: "17 Ft Heavy Medium Commercial Truck",
+    name: "17 Ft Truck",
     category: "Medium",
-    capacityGuideline: "Up to 8.5 - 9.0 Tons (Payload Guide)",
-    dimensionsGuideline: "17 Ft (L) × 7.5 Ft (W) × 7.5 Ft (H)",
-    grossWeight: "14.5 Tons GVW",
-    bodyType: "Heavy-Duty Enclosed Container / Drop-Side",
-    idealFor: "Inter-state linehaul for manufacturing raw materials, packaged lubricants, industrial castings, and retail stock transfers.",
+    payload: "8.5 – 9.0 Tons",
+    dimensions: "17 × 7.5 × 7.5 ft",
+    grossWeight: "14.5T GVW",
+    bodyType: "Heavy Closed / Drop-Side",
+    idealFor: "Inter-state raw materials, industrial castings, stock transfers",
     image: "/images/fleet-17ft.webp",
-    features: [
-      "Reinforced chassis for high-density industrial cargo",
-      "Tamper-proof lock rods with bolt-seal compatibility",
-      "Dual-driver configuration available for 24-hr transit",
-      "Full roadside breakdown assistance coverage",
+    keyPoints: [
+      "Reinforced heavy chassis",
+      "Bolt-seal lock compatible",
+      "Dual-driver 24h transit option",
     ],
-    recommendedWeightMaxTons: 9,
+    maxTons: 9,
   },
   {
     id: "container-truck",
-    name: "32 Ft Heavy Container Truck (Single / Multi-Axle)",
+    name: "32 Ft Container (SXL / MXL)",
     category: "Heavy",
-    capacityGuideline: "Up to 15.0 - 25.0 Tons (Payload Guide)",
-    dimensionsGuideline: "32 Ft (L) × 8.0 Ft (W) × 8.5 - 9.5 Ft (H)",
-    grossWeight: "28.0 - 40.0 Tons GVW",
-    bodyType: "High-Cube Sealed Corrugated Container",
-    idealFor: "Full Truck Load (FTL) bulk dispatches, automotive assembly line feeds, port container haulage, and long-haul inter-state corridors.",
+    payload: "15.0 – 25.0 Tons",
+    dimensions: "32 × 8 × 8.5–9.5 ft",
+    grossWeight: "28–40T GVW",
+    bodyType: "High-Cube Sealed",
+    idealFor: "FTL bulk freight, port haulage, long-haul corridors",
     image: "/images/fleet-container.webp",
-    features: [
-      "Maximum volumetric capacity (up to 2,000+ cu ft)",
-      "Certified for port gate entry (JNPT, Mundra, Chennai)",
-      "High-security container latching with electronic seal support",
-      "Continuous GPS telematics and geofence monitoring",
+    keyPoints: [
+      "2,000+ cu ft load volume",
+      "Port-gate entry certified",
+      "Geofenced e-seal security",
     ],
-    recommendedWeightMaxTons: 25,
+    maxTons: 25,
+  },
+];
+
+const heroStats = [
+  { value: "5", label: "Vehicle Classes" },
+  { value: "1.5–25T", label: "Payload Range" },
+  { value: "100%", label: "GPS Tracked" },
+  { value: "24/7", label: "Dispatch Desk" },
+];
+
+const fleetStandards = [
+  {
+    icon: Wrench,
+    title: "Pre-Trip Inspections",
+    summary: "Brakes, tires, locks, and fluids checked before every dispatch.",
+  },
+  {
+    icon: Radio,
+    title: "Live GPS Telemetry",
+    summary: "Real-time location, geofence alerts, and route visibility.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Highway Backup",
+    summary: "Rapid roadside assistance and replacement vehicle support.",
   },
 ];
 
 export default function FleetClientView() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [calcWeight, setCalcWeight] = useState<number>(5);
-  const [calcCargoType, setCalcCargoType] = useState<string>("cartons");
+  const [calcWeight, setCalcWeight] = useState<number>(7);
 
-  // Determine recommended vehicle based on calculator inputs
   const recommendedVehicle =
-    detailedVehicles.find((v) => v.recommendedWeightMaxTons >= calcWeight) ||
-    detailedVehicles[detailedVehicles.length - 1];
+    fleetVehicles.find((v) => v.maxTons >= calcWeight) ??
+    fleetVehicles[fleetVehicles.length - 1];
 
   const filteredVehicles =
     selectedCategory === "All"
-      ? detailedVehicles
-      : detailedVehicles.filter((v) => v.category === selectedCategory);
+      ? fleetVehicles
+      : fleetVehicles.filter((v) => v.category === selectedCategory);
 
   return (
     <div className="bg-[#F8F5E6] min-h-screen">
-      {/* 1. Page Hero Banner */}
-      <section className="relative bg-[#171C2C] text-white pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#3159E8_1px,transparent_1px)] [background-size:24px_24px]" />
+      {/* 1. Hero Section */}
+      <section className="relative bg-[#071329] text-white pt-10 pb-16 md:pt-14 md:pb-24 overflow-hidden border-b border-white/10">
+        <Image
+          src="/images/fleet-hero-bg.jpg"
+          alt="Excellent Trans Corporation commercial truck fleet lineup"
+          fill
+          priority
+          quality={95}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#071329]/85 via-[#071329]/60 to-[#071329]/90 md:bg-gradient-to-r md:from-[#071329]/90 md:via-[#071329]/65 md:to-[#071329]/35 pointer-events-none"
+          aria-hidden="true"
+        />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-5"
+          >
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -158,164 +190,176 @@ export default function FleetClientView() {
 
           <div className="max-w-3xl">
             <span
-              className="inline-block text-xs md:text-sm font-bold tracking-wider text-[#B6D94C] uppercase mb-3"
+              className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#B6D94C] uppercase mb-2.5"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              MODERN COMMERCIAL FLEET
+              COMMERCIAL FLEET
             </span>
             <h1
-              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5"
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Precision Vehicles for{" "}
-              <span className="text-[#B6D94C]">Every Payload & Volume</span>
+              Right Vehicle for{" "}
+              <span className="text-[#B6D94C]">Every Payload</span>
             </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
-              From nimble pickup trucks for urban distribution to heavy 32ft closed containers and multi-axle trailers, our fleet is 100% telematics-enabled and maintained to rigorous industrial safety specifications.
+            <p className="text-sm sm:text-base text-blue-100/80 leading-relaxed max-w-xl">
+              GPS-tracked trucks from 1.5T pickups to 32ft high-cube containers for safe, on-time pan-India delivery.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+
+            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#171C2C] font-bold text-sm md:text-base px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-3 sm:px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Book a Vehicle Now
-                <ArrowRight className="w-4 h-4" />
+                Book a Vehicle
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               </Link>
               <a
                 href={siteConfig.phoneLink}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm md:text-base px-6 py-3 rounded-full transition-all border border-white/20"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/60 hover:bg-[#071329]/80 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                <Phone className="w-4 h-4 text-[#B6D94C]" />
-                Fleet Control: {siteConfig.phone}
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B6D94C] shrink-0" />
+                {siteConfig.phone}
               </a>
             </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            {heroStats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl bg-[#071329]/60 backdrop-blur-md border border-white/15 px-4 py-3.5 shadow-sm"
+              >
+                <p
+                  className="text-2xl sm:text-3xl font-extrabold text-[#B6D94C] leading-none"
+                  style={{ fontFamily: "var(--font-manrope)" }}
+                >
+                  {stat.value}
+                </p>
+                <p className="text-xs text-blue-100/75 mt-1 font-medium">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 2. Interactive Vehicle Fitment Calculator */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl border border-slate-200">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1937A5] uppercase tracking-wider mb-1">
-                <Sparkles className="w-4 h-4 text-[#B6D94C]" />
-                Interactive Vehicle Matcher
+      {/* 2. Quick Load Matcher */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border border-[#171C2C]/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            {/* Weight Selector */}
+            <div className="lg:col-span-5 space-y-5">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1937A5] uppercase tracking-[0.16em] mb-1">
+                  <Sparkles className="w-3.5 h-3.5 text-[#6F8E16]" />
+                  Quick Load Matcher
+                </div>
+                <h2
+                  className="text-xl sm:text-2xl font-extrabold text-[#171C2C]"
+                  style={{ fontFamily: "var(--font-manrope)" }}
+                >
+                  Match Cargo Weight to Truck
+                </h2>
               </div>
-              <h2
-                className="text-xl sm:text-2xl font-extrabold text-[#171C2C]"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                Find the Right Vehicle for Your Load
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-sm">
-              Adjust your cargo weight to instantly view recommended vehicle specifications and volume suitability.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-6">
-            {/* Controls */}
-            <div className="lg:col-span-6 space-y-6">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label htmlFor="weight-slider" className="text-xs sm:text-sm font-bold text-[#171C2C]">
-                    Approximate Cargo Weight (Tons):
+                  <label
+                    htmlFor="weight-slider"
+                    className="text-xs sm:text-sm font-semibold text-[#4A5568]"
+                  >
+                    Cargo Weight
                   </label>
-                  <span className="text-base font-extrabold text-[#1937A5] px-3 py-1 rounded-lg bg-[#EAF1FC]">
+                  <span className="text-sm sm:text-base font-extrabold text-[#1937A5] px-3 py-1 rounded-lg bg-[#EAF1FC]">
                     {calcWeight} Tons
                   </span>
                 </div>
                 <input
                   id="weight-slider"
                   type="range"
-                  min="0.5"
+                  min="1"
                   max="25"
                   step="0.5"
                   value={calcWeight}
                   onChange={(e) => setCalcWeight(parseFloat(e.target.value))}
                   className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#1937A5]"
                 />
-                <div className="flex justify-between text-[11px] text-slate-600 mt-1">
-                  <span>0.5 Ton (Pickup)</span>
-                  <span>7 Tons (14 Ft)</span>
-                  <span>15 Tons (Container)</span>
-                  <span>25 Tons (Multi-Axle)</span>
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs sm:text-sm font-bold text-[#171C2C] block mb-2">
-                  Cargo Packaging Type:
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: "cartons", label: "Boxes / Cartons" },
-                    { id: "pallets", label: "Standard Pallets" },
-                    { id: "machinery", label: "Heavy Machinery" },
-                  ].map((cat) => (
+                <div className="flex flex-wrap gap-1.5 mt-3">
+                  {[2, 3.5, 7, 9, 18].map((preset) => (
                     <button
-                      key={cat.id}
+                      key={preset}
                       type="button"
-                      onClick={() => setCalcCargoType(cat.id)}
-                      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                        calcCargoType === cat.id
-                          ? "bg-[#1937A5] text-white border-[#1937A5] shadow-xs"
-                          : "bg-white text-slate-700 border-slate-200 hover:bg-[#F8F5E6]"
+                      onClick={() => setCalcWeight(preset)}
+                      className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                        calcWeight === preset
+                          ? "bg-[#1937A5] text-white border-[#1937A5]"
+                          : "bg-[#F8F5E6] text-[#171C2C] border-slate-200 hover:border-[#1937A5]/40"
                       }`}
                     >
-                      {cat.label}
+                      {preset}T
                     </button>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Recommendation Result Card */}
-            <div className="lg:col-span-6">
-              <div className="bg-[#EAF1FC] border border-[#1937A5]/20 rounded-2xl p-6 relative overflow-hidden">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#1937A5] uppercase tracking-wider mb-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#B6D94C]" />
-                  Best Recommended Vehicle
-                </div>
-                <h3
-                  className="text-xl sm:text-2xl font-extrabold text-[#171C2C] mb-2"
-                  style={{ fontFamily: "var(--font-manrope)" }}
-                >
-                  {recommendedVehicle.name}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mb-4">
-                  {recommendedVehicle.idealFor}
-                </p>
-
-                <div className="grid grid-cols-2 gap-3 mb-4 text-xs">
-                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
-                    <span className="text-slate-500 block">Payload Limit:</span>
-                    <strong className="text-[#171C2C]">{recommendedVehicle.capacityGuideline}</strong>
-                  </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
-                    <span className="text-slate-500 block">Box Dimensions:</span>
-                    <strong className="text-[#171C2C]">{recommendedVehicle.dimensionsGuideline}</strong>
-                  </div>
+            {/* Matched Vehicle Card */}
+            <div className="lg:col-span-7">
+              <div className="bg-[#F8F5E6] border border-[#171C2C]/10 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-center">
+                <div className="relative w-full sm:w-44 aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 shrink-0">
+                  <Image
+                    src={recommendedVehicle.image}
+                    alt={recommendedVehicle.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, 176px"
+                  />
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <Link
-                    href={`/quote?vehicle=${recommendedVehicle.id}&weight=${calcWeight}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1937A5] text-white font-bold text-xs sm:text-sm hover:bg-[#0D2858] transition-colors"
+                <div className="flex-1 min-w-0 w-full">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#6F8E16] uppercase tracking-wider">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Recommended Match
+                  </div>
+                  <h3
+                    className="text-lg sm:text-xl font-extrabold text-[#171C2C] mt-0.5"
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
-                    Select This Vehicle in Quote
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <a
-                    href={`#${recommendedVehicle.id}`}
-                    className="text-xs font-semibold text-[#1937A5] hover:underline"
-                  >
-                    View Full Specs ↓
-                  </a>
+                    {recommendedVehicle.name}
+                  </h3>
+                  <p className="text-xs text-[#4A5568] mt-1">
+                    {recommendedVehicle.idealFor}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 mt-3 text-xs">
+                    <span className="bg-white px-2.5 py-1 rounded-md border border-slate-200 font-semibold text-[#171C2C]">
+                      {recommendedVehicle.payload}
+                    </span>
+                    <span className="bg-white px-2.5 py-1 rounded-md border border-slate-200 font-semibold text-[#171C2C]">
+                      {recommendedVehicle.dimensions}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/quote?vehicle=${recommendedVehicle.id}&weight=${calcWeight}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1937A5] text-white font-bold text-xs hover:bg-[#0D2858] transition-colors"
+                      style={{ fontFamily: "var(--font-manrope)" }}
+                    >
+                      Get Quote
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <a
+                      href={`#${recommendedVehicle.id}`}
+                      className="text-xs font-bold text-[#1937A5] hover:underline"
+                    >
+                      View Specs ↓
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -323,243 +367,235 @@ export default function FleetClientView() {
         </div>
       </section>
 
-      {/* 3. Category Filter Tabs */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="flex items-center justify-between flex-wrap gap-4 border-b border-slate-200 pb-4">
+      {/* 3. Fleet Lineup & Filter */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171C2C]/15 pb-5">
           <div>
+            <p
+              className="text-xs font-bold tracking-[0.16em] uppercase text-[#6F8E16] mb-1"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              VEHICLE LINEUP
+            </p>
             <h2
               className="text-2xl sm:text-3xl font-extrabold text-[#171C2C]"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Complete Vehicle Inventory
+              Fleet Specifications
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Select a category to filter our dedicated road freight fleet.
-            </p>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
             {["All", "Light", "Medium", "Heavy"].map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
                   selectedCategory === cat
                     ? "bg-[#171C2C] text-white shadow-sm"
-                    : "bg-white text-slate-600 border border-slate-200 hover:bg-[#EAF1FC]"
+                    : "bg-white text-[#4A5568] border border-slate-200 hover:border-[#171C2C]/30"
                 }`}
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                {cat === "All" ? "All Fleet Vehicles" : `${cat} Duty`}
+                {cat === "All" ? "All Vehicles" : `${cat} Duty`}
               </button>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* 4. Detailed Vehicle Cards Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-        {filteredVehicles.map((vehicle, idx) => (
-          <div
-            key={vehicle.id}
-            id={vehicle.id}
-            className="scroll-mt-32 bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Photo Column */}
-              <div className="lg:col-span-5">
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 shadow-lg border border-slate-100">
-                  <Image
-                    src={vehicle.image}
-                    alt={`${vehicle.name} by Excellent Trans Corporation`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                  />
-                  <div className="absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-[#171C2C]/85 text-white backdrop-blur-sm text-xs font-bold uppercase tracking-wider">
-                    {vehicle.category} Commercial
-                  </div>
-                  <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-white/95 backdrop-blur-sm text-[#171C2C] flex items-center justify-between text-xs font-semibold">
-                    <span>Gross Vehicle Weight:</span>
-                    <span className="text-[#1937A5] font-bold">{vehicle.grossWeight}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Specs Column */}
-              <div className="lg:col-span-7 space-y-5">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-bold text-[#1937A5] tracking-wider uppercase">
-                      VEHICLE MODEL #{idx + 1}
+        {/* Vehicle Cards */}
+        <div className="mt-8 space-y-6">
+          {filteredVehicles.map((vehicle) => (
+            <div
+              key={vehicle.id}
+              id={vehicle.id}
+              className="scroll-mt-28 bg-white rounded-3xl p-5 sm:p-7 border border-[#171C2C]/10 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                {/* Image */}
+                <div className="lg:col-span-5">
+                  <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 border border-slate-100">
+                    <Image
+                      src={vehicle.image}
+                      alt={`${vehicle.name} - Excellent Trans Corporation`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#071329]/85 text-white backdrop-blur-sm text-[11px] font-bold uppercase tracking-wider">
+                      {vehicle.category} Duty
                     </span>
-                    <span className="text-slate-300">•</span>
-                    <span className="text-xs text-slate-500 font-medium">{vehicle.bodyType}</span>
-                  </div>
-                  <h3
-                    className="text-2xl sm:text-3xl font-extrabold text-[#171C2C]"
-                    style={{ fontFamily: "var(--font-manrope)" }}
-                  >
-                    {vehicle.name}
-                  </h3>
-                </div>
-
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {vehicle.idealFor}
-                </p>
-
-                {/* Specs Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-3 rounded-xl bg-[#F8F5E6] border border-slate-200/80">
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
-                      <Scale className="w-3.5 h-3.5 text-[#1937A5]" />
-                      Payload Capacity
-                    </div>
-                    <p className="text-xs sm:text-sm font-bold text-[#171C2C]">
-                      {vehicle.capacityGuideline}
-                    </p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-[#F8F5E6] border border-slate-200/80">
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
-                      <Maximize2 className="w-3.5 h-3.5 text-[#1937A5]" />
-                      Dimensions
-                    </div>
-                    <p className="text-xs sm:text-sm font-bold text-[#171C2C]">
-                      {vehicle.dimensionsGuideline}
-                    </p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-[#F8F5E6] border border-slate-200/80">
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
-                      <Box className="w-3.5 h-3.5 text-[#1937A5]" />
-                      Body Structure
-                    </div>
-                    <p className="text-xs sm:text-sm font-bold text-[#171C2C]">
-                      {vehicle.bodyType}
-                    </p>
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-white/95 text-[#171C2C] text-[11px] font-bold shadow-xs">
+                      {vehicle.grossWeight}
+                    </span>
                   </div>
                 </div>
 
-                {/* Features Checklist */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  {vehicle.features.map((feat) => (
-                    <div key={feat} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#B6D94C] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
+                {/* Key Specs */}
+                <div className="lg:col-span-7 space-y-4">
+                  <div>
+                    <h3
+                      className="text-xl sm:text-2xl font-extrabold text-[#171C2C]"
+                      style={{ fontFamily: "var(--font-manrope)" }}
+                    >
+                      {vehicle.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#4A5568] mt-1">
+                      {vehicle.idealFor}
+                    </p>
+                  </div>
 
-                {/* CTAs */}
-                <div className="pt-3 flex flex-wrap items-center gap-3">
-                  <Link
-                    href={`/quote?vehicle=${vehicle.id}`}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B6D94C] text-[#171C2C] font-bold text-xs sm:text-sm hover:brightness-95 transition-all shadow-xs"
-                    style={{ fontFamily: "var(--font-manrope)" }}
-                  >
-                    Request Booking for {vehicle.name}
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <a
-                    href={siteConfig.phoneLink}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-[#171C2C] font-semibold text-xs sm:text-sm transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#1937A5]" />
-                    Inquire Availability
-                  </a>
+                  {/* 3 Key Specs */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div className="p-3 rounded-xl bg-[#F8F5E6] border border-[#171C2C]/10">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#697586]">
+                        <Scale className="w-3.5 h-3.5 text-[#1937A5]" />
+                        Payload
+                      </div>
+                      <p className="text-xs sm:text-sm font-bold text-[#171C2C] mt-0.5">
+                        {vehicle.payload}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#F8F5E6] border border-[#171C2C]/10">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#697586]">
+                        <Maximize2 className="w-3.5 h-3.5 text-[#1937A5]" />
+                        Dimensions
+                      </div>
+                      <p className="text-xs sm:text-sm font-bold text-[#171C2C] mt-0.5">
+                        {vehicle.dimensions}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#F8F5E6] border border-[#171C2C]/10">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#697586]">
+                        <Box className="w-3.5 h-3.5 text-[#1937A5]" />
+                        Body Type
+                      </div>
+                      <p className="text-xs sm:text-sm font-bold text-[#171C2C] mt-0.5">
+                        {vehicle.bodyType}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Key Points */}
+                  <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+                    {vehicle.keyPoints.map((point) => (
+                      <div
+                        key={point}
+                        className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#171C2C]"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#6F8E16] shrink-0" />
+                        <span>{point}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* CTAs */}
+                  <div className="pt-2 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                    <Link
+                      href={`/quote?vehicle=${vehicle.id}`}
+                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-full bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm hover:brightness-95 transition-all shadow-xs whitespace-nowrap"
+                      style={{ fontFamily: "var(--font-manrope)" }}
+                    >
+                      Book Vehicle
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    </Link>
+                    <a
+                      href={siteConfig.phoneLink}
+                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#171C2C] font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#1937A5] shrink-0" />
+                      Check Availability
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
-      {/* 5. Fleet Telematics & Maintenance Quality Standard */}
-      <section className="py-16 bg-white border-t border-slate-200">
+      {/* 4. Fleet Standards */}
+      <section className="py-12 md:py-16 bg-[#071329] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs md:text-sm font-bold tracking-wider text-[#1937A5] uppercase">
-              OPERATIONAL ASSURANCE
-            </span>
-            <h2
-              className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#171C2C] mt-1"
+          <div className="mb-8">
+            <p
+              className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#B6D94C] mb-1.5"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              How We Maintain Fleet Excellence
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Every truck in our fleet is backed by rigorous preventive maintenance, pre-trip checklists, and round-the-clock telemetry.
+              OPERATIONAL STANDARDS
             </p>
+            <h2
+              className="text-2xl sm:text-3xl font-bold text-white"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Built for Reliable Transit
+            </h2>
+            <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#F8F5E6] border border-slate-200/80 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF1FC] text-[#1937A5] flex items-center justify-center">
-                <Wrench className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-[#171C2C]" style={{ fontFamily: "var(--font-manrope)" }}>
-                Pre-Trip 48-Point Checklist
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Tire pressure, brake systems, hydraulic seals, latch locks, and engine fluids are inspected prior to every highway linehaul assignment.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F8F5E6] border border-slate-200/80 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF1FC] text-[#1937A5] flex items-center justify-center">
-                <Radio className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-[#171C2C]" style={{ fontFamily: "var(--font-manrope)" }}>
-                24x7 Real-Time Telematics
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Continuous satellite tracking, driver fatigue sensors, speed govern limits, and geofence alarms ensure safety and route compliance.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F8F5E6] border border-slate-200/80 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF1FC] text-[#1937A5] flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-[#171C2C]" style={{ fontFamily: "var(--font-manrope)" }}>
-                Contingency Breakdown Network
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Strategic tie-ups across national highways ensure mobile mechanics or replacement prime movers can be deployed rapidly if needed.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {fleetStandards.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl bg-white/[0.06] border border-white/10 p-5"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#B6D94C]/15 border border-[#B6D94C]/30 flex items-center justify-center mb-3">
+                    <Icon className="w-5 h-5 text-[#B6D94C]" />
+                  </div>
+                  <h3
+                    className="text-base font-bold text-white"
+                    style={{ fontFamily: "var(--font-manrope)" }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-blue-100/75 mt-1.5 leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 6. Fleet CTA Strip */}
-      <section className="py-14 bg-gradient-to-r from-[#1937A5] to-[#3159E8] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold" style={{ fontFamily: "var(--font-manrope)" }}>
-              Need a Custom Fleet Dedicated to Your Factory?
-            </h2>
-            <p className="text-white/80 text-sm sm:text-base mt-1">
-              We offer dedicated contract fleet arrangements for manufacturing plants requiring guaranteed daily vehicle availability.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/contact?type=contract-fleet"
-              className="px-6 py-3 rounded-full bg-[#B6D94C] text-[#171C2C] font-bold text-sm sm:text-base hover:brightness-95 transition-all shadow-md"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Discuss Contract Fleet
-            </Link>
-            <a
-              href={siteConfig.phoneLink}
-              className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base transition-all border border-white/20"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Call {siteConfig.phone}
-            </a>
+      {/* 5. Bottom CTA Banner */}
+      <section className="py-10 md:py-14 px-4 sm:px-6 lg:px-8 bg-[#F8F5E6]">
+        <div className="max-w-7xl mx-auto">
+          <div className="rounded-2xl lg:rounded-3xl bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] p-6 sm:p-8 lg:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
+            <div className="text-center md:text-left">
+              <h2
+                className="text-xl sm:text-2xl font-bold text-white"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                Need a Dedicated Contract Fleet?
+              </h2>
+              <p className="text-xs sm:text-sm text-blue-100/80 mt-1">
+                Guaranteed daily vehicle placement for factories and high-volume lanes.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+              <Link
+                href="/contact?type=contract-fleet"
+                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                Discuss Contract Fleet
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={siteConfig.phoneLink}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all border border-white/20"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                <Phone className="w-4 h-4 text-[#B6D94C]" />
+                Call Now
+              </a>
+            </div>
           </div>
         </div>
       </section>
