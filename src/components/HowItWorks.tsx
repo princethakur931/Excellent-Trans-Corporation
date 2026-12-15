@@ -2,44 +2,49 @@
 
 import { motion, type Variants } from "framer-motion";
 import {
-  FileText,
-  CalendarCheck2,
-  Truck,
-  PackageCheck,
   ArrowRight,
   ArrowDown,
-  Sparkles,
+  CheckCircle2,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
-const steps = [
+interface StepItem {
+  image: string;
+  number: string;
+  title: string;
+  description: string;
+  highlight: string;
+}
+
+const steps: StepItem[] = [
   {
-    icon: FileText,
+    image: "/images/icon-step-quote.png",
     number: "01",
     title: "Request a Quote",
-    description: "Share your transport requirements, cargo type, pickup, and delivery destination.",
-    highlight: "Quick & Paperless",
+    description: "Submit your cargo weight, dimensions, pickup origin, and destination lane in under a minute.",
+    highlight: "Fast Turnaround",
   },
   {
-    icon: CalendarCheck2,
+    image: "/images/icon-step-plan-v2.png",
     number: "02",
     title: "Get the Best Plan",
-    description: "Receive tailored vehicle allocation, optimized lane routing, and competitive pricing.",
-    highlight: "Tailored Fleet & Route",
+    description: "Get matched with the right vehicle class, optimized transit route, and transparent freight pricing.",
+    highlight: "Tailored Fleet & Pricing",
   },
   {
-    icon: Truck,
+    image: "/images/Glossy Green Eco Delivery Truck.png",
     number: "03",
     title: "Pickup & Loading",
-    description: "Our verified fleet arrives on schedule with professional cargo lashing and safety protocols.",
-    highlight: "Safe On-Site Loading",
+    description: "Verified drivers arrive on schedule with proper lashing, tarpaulin cover, and loading checks.",
+    highlight: "Scheduled & Secured",
   },
   {
-    icon: PackageCheck,
+    image: "/images/icon-step-delivery-v2.png",
     number: "04",
     title: "Timely Delivery",
-    description: "Track your shipment in real-time until safe doorstep delivery and digital POD handover.",
-    highlight: "Live GPS & POD",
+    description: "Monitor live transit updates until safe unloading and instant digital POD confirmation.",
+    highlight: "Live Tracking & POD",
   },
 ];
 
@@ -91,8 +96,8 @@ export default function HowItWorks() {
             <div className="w-12 h-1.5 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
           </div>
 
-          <p className="text-xs sm:text-sm text-blue-100/70 max-w-md leading-relaxed">
-            From seamless booking to verified delivery, our streamlined 4-step workflow ensures your cargo moves with zero friction.
+          <p className="text-xs sm:text-sm text-blue-100/75 max-w-md leading-relaxed">
+            Four structured stages from inquiry to proof of delivery—built for predictable transit times and complete cargo visibility.
           </p>
         </div>
 
@@ -125,8 +130,14 @@ export default function HowItWorks() {
               {/* Card Header: Icon & Step Badge */}
               <div>
                 <div className="relative z-10 flex items-center justify-between mb-5">
-                  <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#B6D94C] shadow-inner group-hover:bg-[#B6D94C] group-hover:text-[#0D2056] transition-all duration-300">
-                    <step.icon className="w-7 h-7 transition-transform duration-300 group-hover:scale-110" />
+                  <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-inner group-hover:bg-white/25 group-hover:border-[#B6D94C]/60 transition-all duration-300 p-2">
+                    <Image
+                      src={step.image}
+                      alt={step.title}
+                      width={48}
+                      height={48}
+                      className="w-12 h-12 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110"
+                    />
                   </div>
 
                   <span
@@ -149,13 +160,10 @@ export default function HowItWorks() {
                 </p>
               </div>
 
-              {/* Card Footer: Highlight pill & arrow */}
-              <div className="relative z-10 pt-3.5 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-[#B6D94C]">
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 opacity-80" />
-                  {step.highlight}
-                </span>
-                <ArrowRight className="w-4 h-4 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              {/* Card Footer: Key assurance */}
+              <div className="relative z-10 pt-3.5 border-t border-white/15 flex items-center gap-2 text-xs font-semibold text-[#B6D94C]">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                <span>{step.highlight}</span>
               </div>
 
               {/* Connecting indicator between cards on desktop */}
@@ -192,53 +200,51 @@ export default function HowItWorks() {
                   aria-hidden="true"
                 />
 
-                {/* Top Row: Icon and Step Pill */}
-                <div className="relative z-10 flex items-center justify-between mb-3.5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#B6D94C] shadow-inner">
-                      <step.icon className="w-6 h-6" />
+                {/* Top Row: Icon, Title and Step Badge */}
+                <div className="relative z-10 flex items-center justify-between gap-3 mb-3.5">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-inner shrink-0 p-1.5">
+                      <Image
+                        src={step.image}
+                        alt={step.title}
+                        width={44}
+                        height={44}
+                        className="w-11 h-11 object-contain drop-shadow-md"
+                      />
                     </div>
-                    <div>
-                      <span
-                        className="inline-block text-[11px] font-black tracking-wider text-[#B6D94C] uppercase"
-                        style={{ fontFamily: "var(--font-manrope)" }}
-                      >
-                        Step {step.number}
-                      </span>
-                      <h3
-                        className="text-base font-bold text-white leading-tight"
-                        style={{ fontFamily: "var(--font-manrope)" }}
-                      >
-                        {step.title}
-                      </h3>
-                    </div>
+                    <h3
+                      className="text-base font-bold text-white leading-snug"
+                      style={{ fontFamily: "var(--font-manrope)" }}
+                    >
+                      {step.title}
+                    </h3>
                   </div>
 
-                  <span className="w-7 h-7 rounded-full bg-[#B6D94C]/20 border border-[#B6D94C]/40 text-[#B6D94C] flex items-center justify-center font-bold text-xs shrink-0">
-                    {step.number}
+                  <span
+                    className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-black tracking-wider bg-[#B6D94C] text-[#0D2858] shadow-sm shrink-0"
+                    style={{ fontFamily: "var(--font-manrope)" }}
+                  >
+                    STEP {step.number}
                   </span>
                 </div>
 
                 {/* Description */}
-                <p className="relative z-10 text-xs text-blue-100/85 leading-relaxed mb-3">
+                <p className="relative z-10 text-xs text-blue-100/85 leading-relaxed mb-3.5">
                   {step.description}
                 </p>
 
-                {/* Highlight Tag */}
-                <div className="relative z-10 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] font-semibold text-[#B6D94C]">
-                  <span className="flex items-center gap-1.5">
-                    <Sparkles className="w-3 h-3 opacity-80" />
-                    {step.highlight}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-80" />
+                {/* Key assurance */}
+                <div className="relative z-10 pt-2.5 border-t border-white/15 flex items-center gap-1.5 text-[11px] font-semibold text-[#B6D94C]">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>{step.highlight}</span>
                 </div>
               </motion.div>
 
-              {/* Downward Connector Arrow for mobile */}
+              {/* Subtle Downward Connector for mobile */}
               {i < steps.length - 1 && (
-                <div className="py-1.5 flex items-center justify-center" aria-hidden="true">
-                  <div className="w-7 h-7 rounded-full bg-[#B6D94C] flex items-center justify-center text-[#0D2858] shadow-md">
-                    <ArrowDown className="w-4 h-4" />
+                <div className="py-1 flex items-center justify-center" aria-hidden="true">
+                  <div className="w-5 h-5 rounded-full bg-[#B6D94C]/15 border border-[#B6D94C]/40 flex items-center justify-center text-[#B6D94C]">
+                    <ArrowDown className="w-3 h-3" />
                   </div>
                 </div>
               )}
@@ -253,10 +259,10 @@ export default function HowItWorks() {
               className="text-sm sm:text-base font-bold text-white"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Have a freight requirement ready to transport?
+              Ready to schedule your next shipment?
             </p>
-            <p className="text-xs text-blue-100/60 mt-0.5">
-              Get an instant quote tailored for your cargo volume and delivery lanes.
+            <p className="text-xs text-blue-100/65 mt-0.5">
+              Share your route and load details for a custom freight quote.
             </p>
           </div>
           <Link
@@ -264,7 +270,7 @@ export default function HowItWorks() {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#B6D94C] text-[#171C2C] font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-sm shrink-0"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
-            Request Instant Quote
+            Get a Freight Quote
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
