@@ -6,7 +6,7 @@ import QuoteClientView from "./QuoteClientView";
 export const metadata: Metadata = {
   title: `Request a Freight Quote | ${siteConfig.companyFullName}`,
   description:
-    "Calculate instant B2B freight rates and request commercial vehicle quotes from Excellent Trans Corporation. FTL, PTL, Industrial Machinery, and Container Haulage across 150+ Indian cities.",
+    "Calculate instant B2B freight rates and request commercial vehicle quotes from Excellent Trans Corporation. FTL, PTL, Industrial Machinery, and Container Haulage across 100+ Indian cities.",
 };
 
 export default function QuotePage() {

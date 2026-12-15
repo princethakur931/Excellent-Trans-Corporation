@@ -219,7 +219,7 @@ export const servicesData: ServiceDetail[] = [
     id: "domestic",
     title: "Domestic Transportation & Inter-City Freight",
     shortTitle: "Domestic Transport",
-    tagline: "Nationwide highway freight connecting 150+ industrial hubs with guaranteed transit timelines.",
+    tagline: "Nationwide highway freight connecting 100+ industrial hubs with guaranteed transit timelines.",
     overview:
       "Excellent Trans Corporation operates one of the most reliable domestic road transportation networks in India. With primary hubs in Mumbai, Delhi NCR, Ahmedabad, Bengaluru, Chennai, and Kolkata, we bridge critical industrial corridors with scheduled departures and end-to-end visibility.",
     heroImage: "/images/service-domestic.webp",

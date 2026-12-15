@@ -66,7 +66,7 @@ export const siteConfig = {
   stats: [
     { value: "10,000+", label: "Shipments Delivered", icon: "Truck" as const },
     { value: "500+", label: "Business Clients", icon: "Users" as const },
-    { value: "150+", label: "Cities Covered", icon: "MapPin" as const },
+    { value: "100+", label: "Cities Covered", icon: "MapPin" as const },
     { value: "15+", label: "Years of Experience", icon: "Award" as const },
   ],
 
@@ -231,7 +231,7 @@ export const siteConfig = {
 
   // Network Hubs — Illustrative corridor nodes; update with operational hub locations
   networkSummary: {
-    domesticStat: "150+",
+    domesticStat: "100+",
     domesticLabel: "Cities Connected",
     internationalLabel: "Ports & Cross-Border",
     internationalSublabel: "Coastal & trade corridors",
@@ -324,7 +324,7 @@ export const siteConfig = {
     { year: "2014", title: "Pan-India Expansion", description: "Scaled scheduled transit lanes connecting Western ports to North and South industrial manufacturing hubs." },
     { year: "2018", title: "100% Telematics Fleet Integration", description: "Equipped entire fleet with real-time GPS tracking, electronic proof of delivery, and safety sensors." },
     { year: "2021", title: "Specialized Port Drayage & Heavy Lift", description: "Launched multi-axle trailer services for port container haulage and engineering cargo handling." },
-    { year: "2024+", title: "Next-Gen Supply Chain Solutions", description: "Serving 500+ corporate clients with 10,000+ annual dispatches across 150+ industrial cities." },
+    { year: "2024+", title: "Next-Gen Supply Chain Solutions", description: "Serving 500+ corporate clients with 10,000+ annual dispatches across 100+ industrial cities." },
   ],
 
   branches: [

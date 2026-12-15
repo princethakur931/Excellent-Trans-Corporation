@@ -13,64 +13,139 @@ import { siteConfig } from "@/lib/siteConfig";
 interface StateCoverage {
   state: string;
   cities: string[];
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: "left" | "right";
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
 const stateCoverageList: StateCoverage[] = [
   {
     state: "Maharashtra",
     cities: ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Thane", "Kolhapur", "JNPT"],
+    image: "/images/state-maharashtra.png",
+    imageAlt: "Mumbai Landmarks - Maharashtra Logistics Network",
+    imagePosition: "left",
+    imageWidth: 708,
+    imageHeight: 839,
   },
   {
     state: "Gujarat",
     cities: ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Vapi", "Ankleshwar", "Mundra", "Gandhidham"],
+    image: "/images/state-gujarat.png",
+    imageAlt: "Statue of Unity - Gujarat Logistics Network",
+    imagePosition: "right",
+    imageWidth: 433,
+    imageHeight: 583,
   },
   {
     state: "Delhi NCR & Haryana",
     cities: ["New Delhi", "Gurugram", "Faridabad", "Noida", "Manesar", "Panipat", "Sonipat", "Bawal"],
+    image: "/images/state-delhi.png",
+    imageAlt: "Delhi Landmarks - Delhi NCR & Haryana Logistics Network",
+    imagePosition: "left",
+    imageWidth: 710,
+    imageHeight: 947,
   },
   {
     state: "Uttar Pradesh",
     cities: ["Lucknow", "Kanpur", "Ghaziabad", "Agra", "Meerut", "Varanasi", "Prayagraj", "Moradabad"],
+    image: "/images/state-uttar-pradesh.png",
+    imageAlt: "Taj Mahal, Agra - Uttar Pradesh Logistics Network",
+    imagePosition: "right",
+    imageWidth: 736,
+    imageHeight: 668,
   },
   {
     state: "Rajasthan",
     cities: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Bhiwadi", "Neemrana", "Ajmer", "Alwar"],
+    image: "/images/state-rajasthan.png",
+    imageAlt: "Rajasthani Heritage - Rajasthan Logistics Network",
+    imagePosition: "left",
+    imageWidth: 687,
+    imageHeight: 988,
   },
   {
     state: "Punjab",
     cities: ["Ludhiana", "Amritsar", "Jalandhar", "Mohali", "Patiala", "Bathinda"],
+    image: "/images/state-punjab-golden-temple.png",
+    imageAlt: "Golden Temple, Amritsar - Punjab Logistics Network",
+    imagePosition: "right",
+    imageWidth: 736,
+    imageHeight: 414,
   },
   {
     state: "Karnataka",
     cities: ["Bengaluru", "Mysuru", "Hubballi", "Mangaluru", "Belagavi", "Tumakuru"],
+    image: "/images/download.png",
+    imageAlt: "Karnataka Cultural Heritage - Karnataka Logistics Network",
+    imagePosition: "left",
+    imageWidth: 543,
+    imageHeight: 502,
   },
   {
     state: "Tamil Nadu",
     cities: ["Chennai", "Coimbatore", "Hosur", "Tiruppur", "Madurai", "Salem", "Trichy", "Sriperumbudur"],
+    image: "/images/state-tamil-nadu.png",
+    imageAlt: "Tamil Nadu Temple Heritage - Tamil Nadu Logistics Network",
+    imagePosition: "right",
+    imageWidth: 720,
+    imageHeight: 992,
   },
   {
     state: "Telangana",
     cities: ["Hyderabad", "Patancheru", "Medchal", "Warangal", "Nizamabad", "Karimnagar"],
+    image: "/images/state-telangana.png",
+    imageAlt: "Charminar, Hyderabad - Telangana Logistics Network",
+    imagePosition: "left",
+    imageWidth: 675,
+    imageHeight: 851,
   },
   {
     state: "Andhra Pradesh",
     cities: ["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Nellore", "Kakinada"],
+    image: "/images/state-andhra-pradesh.png",
+    imageAlt: "Andhra Pradesh Temple Heritage - Andhra Pradesh Logistics Network",
+    imagePosition: "right",
+    imageWidth: 482,
+    imageHeight: 760,
   },
   {
     state: "Kerala",
     cities: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Palakkad"],
+    image: "/images/state-kerala.png",
+    imageAlt: "Kathakali Cultural Heritage - Kerala Logistics Network",
+    imagePosition: "left",
+    imageWidth: 710,
+    imageHeight: 801,
   },
   {
     state: "West Bengal",
     cities: ["Kolkata", "Howrah", "Haldia", "Durgapur", "Siliguri", "Asansol", "Dankuni"],
+    image: "/images/state-west-bengal.png",
+    imageAlt: "Howrah Bridge, Kolkata - West Bengal Logistics Network",
+    imagePosition: "right",
+    imageWidth: 736,
+    imageHeight: 839,
   },
   {
     state: "Odisha & Jharkhand",
     cities: ["Bhubaneswar", "Cuttack", "Rourkela", "Paradip", "Jamshedpur", "Ranchi", "Dhanbad"],
+    image: "/images/state-odisha.png",
+    imageAlt: "Jagannath Puri Temple - Odisha & Jharkhand Logistics Network",
+    imagePosition: "left",
+    imageWidth: 952,
+    imageHeight: 806,
   },
   {
     state: "Madhya Pradesh & Chhattisgarh",
     cities: ["Indore", "Bhopal", "Pithampur", "Jabalpur", "Gwalior", "Raipur", "Bhilai"],
+    image: "/images/state-madhya-pradesh.png",
+    imageAlt: "Khajuraho Temple & Madhya Pradesh Map - Logistics Network",
+    imagePosition: "right",
+    imageWidth: 978,
+    imageHeight: 704,
   },
 ];
 
@@ -148,7 +223,7 @@ export default function NetworkClientView() {
               <span className="text-[#B6D94C]">Logistics Coverage</span>
             </h1>
             <p className="text-sm sm:text-base text-blue-100/80 leading-relaxed max-w-xl">
-              150+ industrial cities connected across major Indian states, highway corridors, and maritime ports.
+              100+ industrial cities connected across major Indian states, highway corridors, and maritime ports.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -174,7 +249,7 @@ export default function NetworkClientView() {
           {/* Key Coverage Metrics Strip */}
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             {[
-              { value: "150+", label: "Cities Connected" },
+              { value: "100+", label: "Cities Connected" },
               { value: "7", label: "Primary Hubs" },
               { value: "6", label: "Major Sea Ports" },
               { value: "24/7", label: "GPS Tracking" },
@@ -217,21 +292,25 @@ export default function NetworkClientView() {
             <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed max-w-2xl">
               We provide reliable transportation and logistics services across multiple states and major cities, ensuring seamless connectivity and timely deliveries.
             </p>
-            <div className="mt-8 sm:mt-10 flex justify-center">
-              <Image
-                src="/images/India Map with Dotted Islands.png"
-                alt="India Map with Dotted Islands - Our Logistics Network"
-                width={1199}
-                height={1312}
-                className="w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] h-auto object-contain"
-              />
-            </div>
+          </div>
+
+          {/* Full-Width Responsive Transparent India Map (No Card) */}
+          <div className="py-8 sm:py-10 md:py-12 w-full flex justify-center border-b border-[#171C2C]/15">
+            <Image
+              src="/images/india-states-map.png"
+              alt="India Logistics Network Map"
+              width={1199}
+              height={1312}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 896px"
+              className="w-full max-w-full sm:max-w-xl md:max-w-2xl lg:max-w-3xl xl:max-w-4xl h-auto object-contain"
+            />
           </div>
 
           {/* Vertical State-by-State Directory */}
           <div className="divide-y divide-[#171C2C]/10">
             {stateCoverageList.map((item) => (
               <div key={item.state} className="py-7 sm:py-9">
+                {/* State Heading (always left-aligned) */}
                 <div>
                   <h3
                     className="text-lg sm:text-xl font-extrabold tracking-wide uppercase text-[#171C2C]"
@@ -242,21 +321,53 @@ export default function NetworkClientView() {
                   <div className="w-8 h-[2.5px] rounded-full bg-[#B6D94C] mt-2" aria-hidden="true" />
                 </div>
 
-                <ol className="mt-5 pl-4 sm:pl-7 flex flex-col gap-2.5">
-                  {item.cities.map((city, idx) => (
-                    <li key={city} className="flex items-baseline gap-3">
-                      <span className="font-mono text-xs sm:text-sm font-bold text-[#6F8E16] w-7 shrink-0 select-none">
-                        {String(idx + 1).padStart(2, "0")}.
-                      </span>
-                      <Link
-                        href={`/quote?origin=${encodeURIComponent(city)}`}
-                        className="text-sm sm:text-base font-medium text-[#171C2C] hover:text-[#1937A5] transition-colors"
-                      >
-                        {city}
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
+                {/* Cities + Optional State Illustration */}
+                <div
+                  className={
+                    item.image
+                      ? `mt-5 flex items-center gap-6 sm:gap-12 md:gap-16 ${
+                          item.imagePosition === "left"
+                            ? "flex-row-reverse justify-end"
+                            : "justify-start"
+                        }`
+                      : "mt-5"
+                  }
+                >
+                  <ol
+                    className={`flex flex-col gap-2.5 shrink-0 ${
+                      item.image && item.imagePosition === "left"
+                        ? "pl-0"
+                        : "pl-4 sm:pl-7"
+                    }`}
+                  >
+                    {item.cities.map((city, idx) => (
+                      <li key={city} className="flex items-baseline gap-3">
+                        <span className="font-mono text-xs sm:text-sm font-bold text-[#6F8E16] w-7 shrink-0 select-none">
+                          {String(idx + 1).padStart(2, "0")}.
+                        </span>
+                        <Link
+                          href={`/quote?origin=${encodeURIComponent(city)}`}
+                          className="text-sm sm:text-base font-medium text-[#171C2C] hover:text-[#1937A5] transition-colors"
+                        >
+                          {city}
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+
+                  {item.image && (
+                    <div className="flex items-center justify-start min-w-0">
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt ?? `${item.state} landmark`}
+                        width={item.imageWidth ?? 736}
+                        height={item.imageHeight ?? 414}
+                        sizes="(max-width: 640px) 220px, (max-width: 1024px) 340px, 420px"
+                        className="w-auto max-w-[195px] min-[400px]:max-w-[225px] sm:max-w-[300px] md:max-w-[360px] lg:max-w-[420px] max-h-[260px] sm:max-h-[340px] md:max-h-[390px] h-auto object-contain"
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>

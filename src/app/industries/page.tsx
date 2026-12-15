@@ -278,7 +278,7 @@ export default function IndustriesPage() {
               </p>
             </div>
             <div className="p-6 rounded-2xl bg-[#F8F5E6] border border-slate-200/80 space-y-2.5">
-              <span className="text-2xl font-extrabold text-[#1937A5] block">150+</span>
+              <span className="text-2xl font-extrabold text-[#1937A5] block">100+</span>
               <h3 className="text-base font-bold text-[#171C2C]">Industrial Cities</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Direct road routes connecting major manufacturing clusters, SEZs, and major ports.
