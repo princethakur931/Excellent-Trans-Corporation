@@ -80,11 +80,18 @@ export default function HeroSection() {
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5"
             >
               <a
-                href="#quote"
+                href="#fleet"
+                onClick={(e) => {
+                  const fleetSection = document.getElementById("fleet");
+                  if (fleetSection) {
+                    e.preventDefault();
+                    fleetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }}
                 className="inline-flex items-center justify-center gap-2 bg-[#B6D94C] text-[#171C2C] font-bold text-[15px] lg:text-base min-h-[46px] px-5 sm:px-6 rounded-full hover:brightness-95 active:scale-[0.98] transition-all shadow-lg whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Get a Transport Quote
+                Get a Transport Truck
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
               <a

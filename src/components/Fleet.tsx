@@ -105,7 +105,7 @@ export default function Fleet() {
   return (
     <section
       id="fleet"
-      className="px-4 pt-10 pb-4 md:px-8 lg:px-12 xl:px-16 md:py-16 lg:py-20 bg-[#F8F5E6]"
+      className="scroll-mt-16 md:scroll-mt-20 px-4 pt-10 pb-4 md:px-8 lg:px-12 xl:px-16 md:py-16 lg:py-20 bg-[#F8F5E6]"
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 md:mb-11">

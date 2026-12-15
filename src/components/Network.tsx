@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle2, MapPin, Globe, ArrowRight, Zap, Radio } from "lucide-react";
+import { MapPin, Globe, ArrowRight, Radio, Navigation } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 
 const corridors = [
@@ -109,65 +109,53 @@ export default function Network() {
           {/* Left Copy & Controls */}
           <div className="lg:col-span-4 space-y-5">
             <div>
-              <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#B6D94C] mb-2.5">
+              <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#B6D94C] mb-2">
                 <Radio className="w-3.5 h-3.5 animate-pulse text-[#B6D94C]" />
                 PAN-INDIA LOGISTICS GRID
               </div>
               <h2
-                className="text-[26px] sm:text-[34px] lg:text-[38px] font-bold text-white leading-tight"
+                className="text-[24px] sm:text-[32px] lg:text-[36px] font-bold text-white leading-tight"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                A Strong &amp; Expanding Logistics Network
+                Connected Across Every Major Hub
               </h2>
+              <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-3" aria-hidden="true" />
             </div>
 
-            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-              Seamless transportation across major Indian industrial hubs, dedicated freight corridors, and global maritime ports.
+            <p className="text-xs sm:text-sm text-blue-100/75 leading-relaxed max-w-sm">
+              Express freight corridors linking India&apos;s top industrial zones and maritime ports.
             </p>
 
-            <ul className="space-y-2.5 pt-1">
-              {[
-                "High-Speed Express Freight Corridors",
-                "Dedicated Multi-Axle Container Lines",
-                "24/7 Satellite Telematics & Live GPS",
-              ].map((feature) => (
-                <li key={feature} className="flex items-center gap-2.5 text-xs sm:text-sm text-white">
-                  <CheckCircle2 className="w-4 h-4 text-[#B6D94C] shrink-0" />
-                  <span className="font-medium text-white/95">{feature}</span>
-                </li>
-              ))}
-            </ul>
-
             {/* Selected Active Hub Card */}
-            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 space-y-2">
+            <div className="rounded-2xl bg-gradient-to-br from-white/12 to-white/[0.04] backdrop-blur-md border border-white/15 p-4 space-y-2.5 shadow-lg">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-wider text-[#B6D94C] font-bold">
-                  Active Hub Node
+                <span className="text-[10px] uppercase tracking-widest text-[#B6D94C] font-bold">
+                  Active Hub
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#B6D94C]/20 text-[#B6D94C] text-[10px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#B6D94C]/15 border border-[#B6D94C]/30 text-[#B6D94C] text-[10px] font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B6D94C] animate-ping" />
-                  Online
+                  Live
                 </span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-lg font-bold text-white leading-tight">
+                  <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
                     {selectedHub.name}
                   </h3>
-                  <p className="text-xs text-white/70">{selectedHub.region}</p>
+                  <p className="text-xs text-blue-100/65">{selectedHub.region}</p>
                 </div>
                 <Link
                   href={`/quote?origin=${encodeURIComponent(selectedHub.name)}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#B6D94C] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#B6D94C]/15 hover:bg-[#B6D94C] text-[#B6D94C] hover:text-[#071329] text-xs font-bold transition-all shrink-0"
                 >
-                  Quote Route
+                  Book Route
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
 
             {/* Quick Hub Selector Pills */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-1.5">
               {siteConfig.networkHubs.map((hub) => {
                 const isActive = selectedHub.name === hub.name;
                 return (
@@ -175,9 +163,9 @@ export default function Network() {
                     key={hub.name}
                     type="button"
                     onClick={() => setSelectedHub(hub)}
-                    className={`text-[11px] font-semibold px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                    className={`text-[11px] font-semibold px-3 py-1 rounded-full transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[#B6D94C] text-[#171C2C] shadow-sm font-bold scale-105"
+                        ? "bg-[#B6D94C] text-[#071329] shadow-sm font-bold"
                         : "bg-white/10 text-white/80 hover:bg-white/20 border border-white/10"
                     }`}
                   >
@@ -396,68 +384,68 @@ export default function Network() {
             </div>
           </motion.div>
 
-          {/* Right Summary Statistics Card */}
+          {/* Right Summary Telemetry Card */}
           <div className="lg:col-span-3">
-            <div className="bg-white/95 backdrop-blur-md rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5 border border-white/20">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EAF1FC] text-[#1937A5] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-[#1937A5]" />
+            <div className="rounded-2xl bg-gradient-to-br from-[#132B5C]/90 via-[#0E2046]/95 to-[#09152E] backdrop-blur-xl p-5 sm:p-6 shadow-2xl border border-blue-400/20 space-y-4">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#B6D94C]/15 border border-[#B6D94C]/30 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 text-[#B6D94C]" />
                 </div>
                 <div>
                   <span
-                    className="block text-2xl sm:text-3xl font-extrabold text-[#171C2C] leading-none"
+                    className="block text-2xl font-extrabold text-white leading-none"
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
                     {siteConfig.networkSummary.domesticStat}
                   </span>
-                  <span className="block text-xs text-[#697586] mt-1 font-medium">
+                  <span className="block text-xs text-blue-100/70 mt-1 font-medium">
                     {siteConfig.networkSummary.domesticLabel}
                   </span>
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EAF1FC] text-[#1937A5] flex items-center justify-center shrink-0">
-                  <Globe className="w-5 h-5 text-[#1937A5]" />
+              <div className="border-t border-white/10 pt-4 flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                  <Globe className="w-5 h-5 text-[#B6D94C]" />
                 </div>
                 <div>
                   <span
-                    className="block text-sm font-bold text-[#171C2C] leading-snug"
+                    className="block text-sm font-bold text-white leading-snug"
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
                     {siteConfig.networkSummary.internationalLabel}
                   </span>
-                  <span className="block text-xs text-[#697586] mt-0.5">
+                  <span className="block text-xs text-blue-100/65 mt-0.5">
                     {siteConfig.networkSummary.internationalSublabel}
                   </span>
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#B6D94C]/25 text-[#171C2C] flex items-center justify-center shrink-0">
-                  <Zap className="w-5 h-5 text-[#171C2C]" />
+              <div className="border-t border-white/10 pt-4 flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                  <Navigation className="w-5 h-5 text-[#B6D94C]" />
                 </div>
                 <div>
                   <span
-                    className="block text-sm font-bold text-[#171C2C] leading-snug"
+                    className="block text-sm font-bold text-white leading-snug"
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
-                    Active Express Transit
+                    24/7 GPS Tracking
                   </span>
-                  <span className="block text-xs text-[#697586] mt-0.5">
-                    Daily scheduled dispatches across golden quadrilateral corridors
+                  <span className="block text-xs text-blue-100/65 mt-0.5">
+                    Daily golden quadrilateral dispatches
                   </span>
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-4">
+              <div className="border-t border-white/10 pt-4">
                 <Link
                   href="/network"
-                  className="w-full flex items-center justify-center gap-1.5 py-3 rounded-xl bg-[#1937A5] hover:bg-[#0D2858] text-white text-xs font-bold transition-all shadow-md active:scale-[0.98]"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#B6D94C] hover:brightness-95 text-[#071329] text-xs font-bold transition-all shadow-md active:scale-[0.98]"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
-                  <span>Explore Interactive Corridors &amp; Ports</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#B6D94C]" />
+                  <span>Explore Full Network</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

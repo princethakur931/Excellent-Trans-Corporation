@@ -232,9 +232,9 @@ export const siteConfig = {
   // Network Hubs — Illustrative corridor nodes; update with operational hub locations
   networkSummary: {
     domesticStat: "150+",
-    domesticLabel: "Cities Covered (Placeholder)",
-    internationalLabel: "Cross-Border Solutions",
-    internationalSublabel: "Configurable Port & Trade Lanes",
+    domesticLabel: "Cities Connected",
+    internationalLabel: "Ports & Cross-Border",
+    internationalSublabel: "Coastal & trade corridors",
   },
 
   networkHubs: [
