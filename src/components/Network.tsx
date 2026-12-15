@@ -87,7 +87,7 @@ const corridors = [
   },
 ];
 
-export default function Network() {
+export default function Network({ isStandalonePage = false }: { isStandalonePage?: boolean }) {
   const [selectedHub, setSelectedHub] = useState<(typeof siteConfig.networkHubs)[number]>(
     siteConfig.networkHubs[0]
   );
@@ -440,11 +440,11 @@ export default function Network() {
 
               <div className="border-t border-white/10 pt-4">
                 <Link
-                  href="/network"
+                  href={isStandalonePage ? "/quote" : "/network"}
                   className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#B6D94C] hover:brightness-95 text-[#071329] text-xs font-bold transition-all shadow-md active:scale-[0.98]"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
-                  <span>Explore Full Network</span>
+                  <span>{isStandalonePage ? "Request Route Quote" : "Explore Full Network"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

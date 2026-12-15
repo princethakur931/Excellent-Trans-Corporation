@@ -1,17 +1,131 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, ArrowRight, Phone } from "lucide-react";
+import {
+  ChevronRight,
+  ArrowRight,
+  Phone,
+  Anchor,
+} from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
+
+interface StateCoverage {
+  state: string;
+  cities: string[];
+}
+
+const stateCoverageList: StateCoverage[] = [
+  {
+    state: "Maharashtra",
+    cities: ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Thane", "Kolhapur", "JNPT"],
+  },
+  {
+    state: "Gujarat",
+    cities: ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Vapi", "Ankleshwar", "Mundra", "Gandhidham"],
+  },
+  {
+    state: "Delhi NCR & Haryana",
+    cities: ["New Delhi", "Gurugram", "Faridabad", "Noida", "Manesar", "Panipat", "Sonipat", "Bawal"],
+  },
+  {
+    state: "Uttar Pradesh",
+    cities: ["Lucknow", "Kanpur", "Ghaziabad", "Agra", "Meerut", "Varanasi", "Prayagraj", "Moradabad"],
+  },
+  {
+    state: "Rajasthan",
+    cities: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Bhiwadi", "Neemrana", "Ajmer", "Alwar"],
+  },
+  {
+    state: "Punjab",
+    cities: ["Ludhiana", "Amritsar", "Jalandhar", "Mohali", "Patiala", "Bathinda"],
+  },
+  {
+    state: "Karnataka",
+    cities: ["Bengaluru", "Mysuru", "Hubballi", "Mangaluru", "Belagavi", "Tumakuru"],
+  },
+  {
+    state: "Tamil Nadu",
+    cities: ["Chennai", "Coimbatore", "Hosur", "Tiruppur", "Madurai", "Salem", "Trichy", "Sriperumbudur"],
+  },
+  {
+    state: "Telangana",
+    cities: ["Hyderabad", "Patancheru", "Medchal", "Warangal", "Nizamabad", "Karimnagar"],
+  },
+  {
+    state: "Andhra Pradesh",
+    cities: ["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Nellore", "Kakinada"],
+  },
+  {
+    state: "Kerala",
+    cities: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Palakkad"],
+  },
+  {
+    state: "West Bengal",
+    cities: ["Kolkata", "Howrah", "Haldia", "Durgapur", "Siliguri", "Asansol", "Dankuni"],
+  },
+  {
+    state: "Odisha & Jharkhand",
+    cities: ["Bhubaneswar", "Cuttack", "Rourkela", "Paradip", "Jamshedpur", "Ranchi", "Dhanbad"],
+  },
+  {
+    state: "Madhya Pradesh & Chhattisgarh",
+    cities: ["Indore", "Bhopal", "Pithampur", "Jabalpur", "Gwalior", "Raipur", "Bhilai"],
+  },
+];
+
+const portGateways = [
+  {
+    name: "JNPT / Nhava Sheva",
+    location: "Maharashtra · West Coast",
+    focus: "20ft & 40ft Container Haulage, Exim FCL/LCL",
+  },
+  {
+    name: "Mundra Port",
+    location: "Gujarat · West Coast",
+    focus: "Industrial Machinery, Bulk & Container Lines",
+  },
+  {
+    name: "Chennai Port",
+    location: "Tamil Nadu · East Coast",
+    focus: "Automotive, Engineering & Export Containers",
+  },
+  {
+    name: "Visakhapatnam Port",
+    location: "Andhra Pradesh · East Coast",
+    focus: "Heavy Steel, Project Cargo & ODC Trailers",
+  },
+  {
+    name: "Kolkata & Haldia",
+    location: "West Bengal · East Coast",
+    focus: "Eastern Industrial & Nepal/Bhutan Transit",
+  },
+  {
+    name: "Cochin Port",
+    location: "Kerala · South Coast",
+    focus: "Southern Coastal & Reefer Container Cargo",
+  },
+];
 
 export default function NetworkClientView() {
   return (
     <div className="bg-[#F8F5E6]">
       {/* 1. Page Hero Banner */}
-      <section className="relative bg-[#171C2C] text-white pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#3159E8_1px,transparent_1px)] [background-size:24px_24px]" />
+      <section className="relative bg-[#071329] text-white pt-10 pb-14 md:pt-14 md:pb-20 overflow-hidden border-b border-white/10">
+        <div
+          className="absolute -top-24 -right-24 w-96 h-96 bg-[#1937A5]/30 rounded-full blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#B6D94C]/10 rounded-full blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-5"
+          >
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -21,39 +135,212 @@ export default function NetworkClientView() {
 
           <div className="max-w-3xl">
             <span
-              className="inline-block text-xs md:text-sm font-bold tracking-wider text-[#B6D94C] uppercase mb-3"
+              className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#B6D94C] uppercase mb-2.5"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              PAN-INDIA &amp; MARITIME CONNECTIVITY
+              PAN-INDIA &amp; PORT CONNECTIVITY
             </span>
             <h1
-              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5"
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              A Resilient Nationwide{" "}
-              <span className="text-[#B6D94C]">Logistics Network</span>
+              Nationwide{" "}
+              <span className="text-[#B6D94C]">Logistics Coverage</span>
             </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
-              Connecting 150+ industrial cities across India through primary staging hubs, dedicated highway freight corridors, and major port gateways. We ensure prompt dispatches with zero detour.
+            <p className="text-sm sm:text-base text-blue-100/80 leading-relaxed max-w-xl">
+              150+ industrial cities connected across major Indian states, highway corridors, and maritime ports.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#171C2C] font-bold text-sm md:text-base px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
+                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Quote on Any Route
+                Quote Any Route
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
                 href={siteConfig.phoneLink}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm md:text-base px-6 py-3 rounded-full transition-all border border-white/20"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all border border-white/20"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
                 <Phone className="w-4 h-4 text-[#B6D94C]" />
-                Network Control: {siteConfig.phone}
+                {siteConfig.phone}
               </a>
             </div>
+          </div>
+
+          {/* Key Coverage Metrics Strip */}
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            {[
+              { value: "150+", label: "Cities Connected" },
+              { value: "7", label: "Primary Hubs" },
+              { value: "6", label: "Major Sea Ports" },
+              { value: "24/7", label: "GPS Tracking" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10 px-4 py-3.5"
+              >
+                <p
+                  className="text-2xl sm:text-3xl font-extrabold text-[#B6D94C] leading-none"
+                  style={{ fontFamily: "var(--font-manrope)" }}
+                >
+                  {stat.value}
+                </p>
+                <p className="text-xs text-blue-100/75 mt-1 font-medium">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. State-wise City Directory */}
+      <section className="py-14 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#F8F5E6]">
+        <div className="max-w-4xl mx-auto">
+          {/* Section Header */}
+          <div className="pb-10 md:pb-12 border-b border-[#171C2C]/15">
+            <p
+              className="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-[#6F8E16] mb-2"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Connecting Businesses Across India
+            </p>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#171C2C] tracking-tight leading-tight"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Our Logistics Network
+            </h2>
+            <div className="w-14 h-[3px] rounded-full bg-[#B6D94C] mt-3.5 mb-4" aria-hidden="true" />
+            <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed max-w-2xl">
+              We provide reliable transportation and logistics services across multiple states and major cities, ensuring seamless connectivity and timely deliveries.
+            </p>
+            <div className="mt-8 sm:mt-10 flex justify-center">
+              <Image
+                src="/images/India Map with Dotted Islands.png"
+                alt="India Map with Dotted Islands - Our Logistics Network"
+                width={1199}
+                height={1312}
+                className="w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] h-auto object-contain"
+              />
+            </div>
+          </div>
+
+          {/* Vertical State-by-State Directory */}
+          <div className="divide-y divide-[#171C2C]/10">
+            {stateCoverageList.map((item) => (
+              <div key={item.state} className="py-7 sm:py-9">
+                <div>
+                  <h3
+                    className="text-lg sm:text-xl font-extrabold tracking-wide uppercase text-[#171C2C]"
+                    style={{ fontFamily: "var(--font-manrope)" }}
+                  >
+                    {item.state}
+                  </h3>
+                  <div className="w-8 h-[2.5px] rounded-full bg-[#B6D94C] mt-2" aria-hidden="true" />
+                </div>
+
+                <ol className="mt-5 pl-4 sm:pl-7 flex flex-col gap-2.5">
+                  {item.cities.map((city, idx) => (
+                    <li key={city} className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs sm:text-sm font-bold text-[#6F8E16] w-7 shrink-0 select-none">
+                        {String(idx + 1).padStart(2, "0")}.
+                      </span>
+                      <Link
+                        href={`/quote?origin=${encodeURIComponent(city)}`}
+                        className="text-sm sm:text-base font-medium text-[#171C2C] hover:text-[#1937A5] transition-colors"
+                      >
+                        {city}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Port Gateways */}
+      <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#071329] text-white border-t border-white/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p
+                className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#B6D94C] mb-1.5"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                MARITIME &amp; EXIM LANES
+              </p>
+              <h2
+                className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                Major Port Gateways
+              </h2>
+              <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
+            </div>
+            <p className="text-xs sm:text-sm text-blue-100/75 max-w-md">
+              Direct container haulage and inland connectivity across India&apos;s busiest seaports.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {portGateways.map((port) => (
+              <div
+                key={port.name}
+                className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 hover:border-[#B6D94C]/40 transition-all"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#B6D94C]/15 border border-[#B6D94C]/30 flex items-center justify-center shrink-0">
+                    <Anchor className="w-5 h-5 text-[#B6D94C]" />
+                  </div>
+                  <div>
+                    <h3
+                      className="text-base font-bold text-white leading-snug"
+                      style={{ fontFamily: "var(--font-manrope)" }}
+                    >
+                      {port.name}
+                    </h3>
+                    <p className="text-[11px] font-semibold text-[#B6D94C] mt-0.5">
+                      {port.location}
+                    </p>
+                    <p className="text-xs text-blue-100/75 mt-2 leading-relaxed">
+                      {port.focus}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Bottom CTA Banner */}
+      <section className="py-10 md:py-14 px-4 sm:px-6 lg:px-8 bg-[#F8F5E6]">
+        <div className="max-w-7xl mx-auto">
+          <div className="rounded-2xl lg:rounded-3xl bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] p-6 sm:p-8 lg:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
+            <div className="text-center md:text-left">
+              <h2
+                className="text-xl sm:text-2xl font-bold text-white"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                Need a dedicated lane or custom route?
+              </h2>
+              <p className="text-xs sm:text-sm text-blue-100/80 mt-1">
+                Share your pickup and delivery locations for immediate truck availability.
+              </p>
+            </div>
+            <Link
+              href="/quote"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-7 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md shrink-0"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Get a Route Quote
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
