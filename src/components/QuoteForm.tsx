@@ -72,7 +72,7 @@ export default function QuoteForm() {
   )}&body=${summaryText}`;
 
   return (
-    <section id="quote" className="relative z-20 -mt-9 sm:-mt-12 lg:-mt-14 px-3.5 sm:px-6 lg:px-8">
+    <section id="quote" className="relative z-20 mt-6 md:-mt-12 lg:-mt-14 px-3.5 sm:px-6 lg:px-8">
       <motion.div
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
