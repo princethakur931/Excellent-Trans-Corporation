@@ -193,8 +193,26 @@ export default function NetworkClientView() {
   return (
     <div className="bg-[#F8F5E6]">
       {/* 1. Page Hero Banner */}
-      <section className="relative bg-[#071329] text-white min-h-[calc(100svh-8rem)] md:min-h-0 flex flex-col pt-6 pb-8 md:block md:pt-14 md:pb-20 overflow-hidden border-b border-white/10">
-        {/* Background Image (framed for mobile & desktop) */}
+      <section className="relative bg-[#071329] text-white min-h-[calc(100svh-8rem)] md:min-h-0 flex flex-col pt-6 pb-6 md:block md:pt-14 md:pb-20 overflow-hidden border-b border-white/10">
+        {/* Mobile Background: Framed at bottom so globe, ship, airplane & full truck stay uncropped */}
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute inset-x-0 bottom-0 h-[58%] min-h-[280px] max-h-[380px] pointer-events-none select-none"
+        >
+          <Image
+            src="/images/network-hero-bg.jpg"
+            alt="Global and Pan-India sea, air, and road logistics network"
+            fill
+            priority
+            quality={95}
+            sizes="100vw"
+            className="object-cover object-[88%_bottom]"
+          />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#071329] via-[#071329]/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#071329]/65 to-transparent" />
+        </div>
+
+        {/* Desktop Background */}
         <Image
           src="/images/network-hero-bg.jpg"
           alt="Global and Pan-India sea, air, and road logistics network"
@@ -202,22 +220,21 @@ export default function NetworkClientView() {
           priority
           quality={95}
           sizes="100vw"
-          className="object-cover object-[72%_center] sm:object-[65%_center] md:object-center"
+          className="hidden md:block object-cover object-center select-none pointer-events-none"
         />
-        {/* Readability Gradient Overlay */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#071329]/80 via-[#071329]/55 to-[#071329]/90 md:bg-gradient-to-r md:from-[#071329]/95 md:via-[#071329]/65 md:to-[#071329]/25 pointer-events-none"
           aria-hidden="true"
+          className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#071329]/95 via-[#071329]/65 to-[#071329]/25 pointer-events-none"
         />
 
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex-1 flex flex-col justify-between md:block">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex-1 flex flex-col md:block">
           <div>
             <motion.nav
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
               aria-label="Breadcrumb"
-              className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-3.5 md:mb-5"
+              className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-2.5 md:mb-5"
             >
               <Link href="/" className="hover:text-white transition-colors">
                 Home
@@ -230,7 +247,7 @@ export default function NetworkClientView() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05 }}
-              className="max-w-3xl mt-8 min-[390px]:mt-12 md:mt-0"
+              className="max-w-3xl mt-2 min-[390px]:mt-3 md:mt-0"
             >
               <span
                 className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#B6D94C] uppercase mb-2"
@@ -239,7 +256,7 @@ export default function NetworkClientView() {
                 PAN-INDIA &amp; PORT CONNECTIVITY
               </span>
               <h1
-                className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3 md:mb-4"
+                className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-2.5 md:mb-4"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
                 Nationwide{" "}
@@ -249,10 +266,10 @@ export default function NetworkClientView() {
                 100+ industrial cities connected across major Indian states, highway corridors, and maritime ports.
               </p>
 
-              <div className="mt-5 md:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 max-w-[240px] sm:max-w-none">
+              <div className="mt-4 md:mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <Link
                   href="/quote"
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
                   Route Inquiry
@@ -260,7 +277,7 @@ export default function NetworkClientView() {
                 </Link>
                 <a
                   href={siteConfig.phoneLink}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/55 hover:bg-[#071329]/75 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-5 py-2.5 sm:py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/55 hover:bg-[#071329]/75 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
                   <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B6D94C] shrink-0" />
@@ -271,7 +288,7 @@ export default function NetworkClientView() {
           </div>
 
           {/* Single-Row Compact Animated Coverage Metrics Strip */}
-          <div className="mt-6 md:mt-10 grid grid-cols-4 gap-1.5 sm:gap-3.5 max-w-4xl">
+          <div className="mt-4 md:mt-10 grid grid-cols-4 gap-1.5 sm:gap-3.5 max-w-4xl">
             {[
               { value: "100+", label: "Cities Connected", icon: MapPin },
               { value: "7", label: "Primary Hubs", icon: Building2 },

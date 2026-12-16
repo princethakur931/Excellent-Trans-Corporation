@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   ChevronRight,
   ArrowRight,
@@ -15,6 +16,8 @@ import {
   Wrench,
   Radio,
   Sparkles,
+  Truck,
+  Clock,
 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -121,10 +124,10 @@ const fleetVehicles: FleetVehicle[] = [
 ];
 
 const heroStats = [
-  { value: "5", label: "Vehicle Classes" },
-  { value: "1.5–25T", label: "Payload Range" },
-  { value: "100%", label: "GPS Tracked" },
-  { value: "24/7", label: "Dispatch Desk" },
+  { value: "5", label: "Vehicle Classes", icon: Truck },
+  { value: "1.5–25T", label: "Payload Range", icon: Scale },
+  { value: "100%", label: "GPS Tracked", icon: Radio },
+  { value: "24/7", label: "Dispatch Desk", icon: Clock },
 ];
 
 const fleetStandards = [
@@ -161,7 +164,26 @@ export default function FleetClientView() {
   return (
     <div className="bg-[#F8F5E6] min-h-screen">
       {/* 1. Hero Section */}
-      <section className="relative bg-[#071329] text-white pt-10 pb-16 md:pt-14 md:pb-24 overflow-hidden border-b border-white/10">
+      <section className="relative bg-[#071329] text-white min-h-[calc(100svh-8rem)] md:min-h-0 flex flex-col pt-5 pb-6 md:block md:pt-14 md:pb-24 overflow-hidden border-b border-white/10">
+        {/* Mobile Background: Framed at bottom so all 5 trucks stay cleanly visible below text */}
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute inset-x-0 bottom-0 h-[72vw] min-h-[240px] max-h-[320px] pointer-events-none select-none"
+        >
+          <Image
+            src="/images/fleet-hero-bg.jpg"
+            alt="Excellent Trans Corporation commercial truck fleet lineup"
+            fill
+            priority
+            quality={95}
+            sizes="100vw"
+            className="object-cover object-[49%_bottom]"
+          />
+          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#071329] via-[#071329]/75 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#071329]/60 to-transparent" />
+        </div>
+
+        {/* Desktop Background */}
         <Image
           src="/images/fleet-hero-bg.jpg"
           alt="Excellent Trans Corporation commercial truck fleet lineup"
@@ -169,34 +191,42 @@ export default function FleetClientView() {
           priority
           quality={95}
           sizes="100vw"
-          className="object-cover object-center"
+          className="hidden md:block object-cover object-center select-none pointer-events-none"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#071329]/85 via-[#071329]/60 to-[#071329]/90 md:bg-gradient-to-r md:from-[#071329]/90 md:via-[#071329]/65 md:to-[#071329]/35 pointer-events-none"
+          className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#071329]/90 via-[#071329]/65 to-[#071329]/35 pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex-1 flex flex-col md:block">
+          <motion.nav
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-5"
+            className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-2.5 md:mb-5"
           >
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-[#B6D94C] font-semibold">Our Fleet</span>
-          </nav>
+          </motion.nav>
 
-          <div className="max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="max-w-3xl mt-2 min-[390px]:mt-3 md:mt-0"
+          >
             <span
-              className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#B6D94C] uppercase mb-2.5"
+              className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#B6D94C] uppercase mb-2"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               COMMERCIAL FLEET
             </span>
             <h1
-              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4"
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-2.5 md:mb-4"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Right Vehicle for{" "}
@@ -206,10 +236,10 @@ export default function FleetClientView() {
               GPS-tracked trucks from 1.5T pickups to 32ft high-cube containers for safe, on-time pan-India delivery.
             </p>
 
-            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="mt-4 md:mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href="/quote"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-3 sm:px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
                 Book a Vehicle
@@ -217,38 +247,62 @@ export default function FleetClientView() {
               </Link>
               <a
                 href={siteConfig.phoneLink}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/60 hover:bg-[#071329]/80 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/60 hover:bg-[#071329]/80 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
                 <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B6D94C] shrink-0" />
                 {siteConfig.phone}
               </a>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {heroStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl bg-[#071329]/60 backdrop-blur-md border border-white/15 px-4 py-3.5 shadow-sm"
-              >
-                <p
-                  className="text-2xl sm:text-3xl font-extrabold text-[#B6D94C] leading-none"
-                  style={{ fontFamily: "var(--font-manrope)" }}
+          {/* Single-Row Compact Animated Fleet KPI Strip */}
+          <div className="mt-4 md:mt-10 grid grid-cols-4 gap-1.5 sm:gap-3.5 max-w-4xl">
+            {heroStats.map((stat, idx) => {
+              const StatIcon = stat.icon;
+              return (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.16 + idx * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -4, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0B1B38]/85 via-[#071329]/75 to-[#112A58]/75 backdrop-blur-md border border-white/15 hover:border-[#B6D94C]/55 ring-1 ring-inset ring-white/10 px-2 py-2 sm:px-4 sm:py-3.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-8px_rgba(182,217,76,0.25)] transition-[border-color,box-shadow] duration-300"
                 >
-                  {stat.value}
-                </p>
-                <p className="text-xs text-blue-100/75 mt-1 font-medium">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/15 to-transparent"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-[#B6D94C] to-[#3159E8] transition-all duration-300"
+                  />
+                  <div className="flex items-center justify-between gap-1 relative z-10">
+                    <p
+                      className="text-[15px] min-[390px]:text-[17px] sm:text-2xl font-extrabold text-[#B6D94C] leading-none"
+                      style={{ fontFamily: "var(--font-manrope)" }}
+                    >
+                      {stat.value}
+                    </p>
+                    <StatIcon className="w-3 h-3 sm:w-4 sm:h-4 text-[#B6D94C]/70 group-hover:text-[#B6D94C] group-hover:scale-110 transition-all shrink-0" />
+                  </div>
+                  <p className="relative z-10 text-[9.5px] min-[390px]:text-[10.5px] sm:text-xs text-blue-100/80 mt-1 font-medium leading-[1.2]">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* 2. Quick Load Matcher */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 md:-mt-8 relative z-20">
         <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border border-[#171C2C]/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Weight Selector */}
