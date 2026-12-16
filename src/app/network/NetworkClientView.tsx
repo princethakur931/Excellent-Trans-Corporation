@@ -193,7 +193,7 @@ export default function NetworkClientView() {
   return (
     <div className="bg-[#F8F5E6]">
       {/* 1. Page Hero Banner */}
-      <section className="relative bg-[#071329] text-white min-h-[calc(100dvh-8rem)] md:min-h-0 flex flex-col pt-6 pb-8 md:block md:pt-14 md:pb-20 overflow-hidden border-b border-white/10">
+      <section className="relative bg-[#071329] text-white min-h-[calc(100svh-8rem)] md:min-h-0 flex flex-col pt-6 pb-8 md:block md:pt-14 md:pb-20 overflow-hidden border-b border-white/10">
         {/* Background Image (framed for mobile & desktop) */}
         <Image
           src="/images/network-hero-bg.jpg"

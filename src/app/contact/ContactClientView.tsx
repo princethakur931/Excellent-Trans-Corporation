@@ -69,7 +69,26 @@ export default function ContactClientView() {
   return (
     <div className="bg-[#F8F5E6] min-h-screen">
       {/* 1. Page Hero Banner */}
-      <section className="relative bg-[#071426] text-white pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
+      <section className="relative bg-[#071426] text-white min-h-[calc(100svh-8rem)] md:min-h-0 flex flex-col pt-6 pb-8 md:block md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
+        {/* Mobile Background: Positioned at bottom so the full truck & ship stay uncropped below text */}
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute inset-x-0 bottom-0 h-[56%] min-h-[260px] max-h-[360px] pointer-events-none select-none"
+        >
+          <Image
+            src="/images/contact-hero-bg.jpg"
+            alt="Excellent Trans Corporation global logistics port and freight corridor"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-[92%_bottom]"
+          />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#071426] via-[#071426]/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#071426]/65 to-transparent" />
+        </div>
+
+        {/* Desktop Background */}
         <Image
           src="/images/contact-hero-bg.jpg"
           alt="Excellent Trans Corporation global logistics port and freight corridor"
@@ -77,22 +96,34 @@ export default function ContactClientView() {
           priority
           unoptimized
           sizes="100vw"
-          className="object-cover object-[76%_70%] sm:object-[72%_center] md:object-center select-none pointer-events-none"
+          className="hidden md:block object-cover object-center select-none pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[1] bg-gradient-to-b from-[#071426]/70 via-[#071426]/25 to-transparent md:bg-gradient-to-r md:from-[#071426]/75 md:via-[#071426]/20 md:via-45% md:to-transparent"
+          className="hidden md:block absolute inset-0 z-[1] bg-gradient-to-r from-[#071426]/80 via-[#071426]/25 via-45% to-transparent"
         />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-6">
+
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex-1 flex flex-col md:block">
+          <motion.nav
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-3 md:mb-6"
+          >
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-[#B6D94C] font-semibold">Contact</span>
-          </nav>
+          </motion.nav>
 
-          <div className="max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="max-w-3xl mt-4 min-[390px]:mt-6 md:mt-0"
+          >
             <span
               className="inline-block text-xs md:text-sm font-bold tracking-wider text-[#B6D94C] uppercase mb-3"
               style={{ fontFamily: "var(--font-manrope)" }}
@@ -100,16 +131,16 @@ export default function ContactClientView() {
               24/7 NATIONWIDE LOGISTICS DESK
             </span>
             <h1
-              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5"
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4 md:mb-5"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Connect With Our{" "}
               <span className="text-[#B6D94C]">Freight & Dispatch Team</span>
             </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-lg text-white/80 leading-relaxed max-w-2xl">
               Whether you need instant vehicle allocation, corporate rate contracts, or linehaul route consultations, our logistics experts are ready to assist across all major industrial corridors.
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
