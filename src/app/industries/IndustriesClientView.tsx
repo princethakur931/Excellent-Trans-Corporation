@@ -485,45 +485,43 @@ export default function IndustriesClientView() {
       </section>
 
       {/* 5. Final CTA Banner */}
-      <section className="py-10 md:py-14 px-4 sm:px-6 lg:px-8 bg-[#F8F5E6]">
+      <section className="w-full py-12 md:py-16 bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] text-white border-t border-white/10">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
-          className="max-w-7xl mx-auto"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5"
         >
-          <div className="rounded-2xl lg:rounded-3xl bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] p-6 sm:p-8 lg:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
-            <div className="text-center md:text-left">
-              <h2
-                className="text-xl sm:text-2xl font-bold text-white"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                Need Custom Plant Handling SOPs?
-              </h2>
-              <p className="text-xs sm:text-sm text-blue-100/80 mt-1">
-                Our operations team builds dedicated lane protocols for your factory dispatch requirements.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-              <Link
-                href="/quote"
-                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                Get Custom Quote
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={siteConfig.phoneLink}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all border border-white/20"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                <Phone className="w-4 h-4 text-[#B6D94C]" />
-                Call Now
-              </a>
-            </div>
+          <div className="text-center md:text-left">
+            <h2
+              className="text-xl sm:text-2xl font-bold text-white"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Need Custom Plant Handling SOPs?
+            </h2>
+            <p className="text-xs sm:text-sm text-blue-100/80 mt-1.5 max-w-xl">
+              Our operations team builds dedicated lane protocols for your factory dispatch requirements.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link
+              href="/quote"
+              className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Get Custom Quote
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={siteConfig.phoneLink}
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all border border-white/20"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              <Phone className="w-4 h-4 text-[#B6D94C]" />
+              Call Now
+            </a>
           </div>
         </motion.div>
       </section>

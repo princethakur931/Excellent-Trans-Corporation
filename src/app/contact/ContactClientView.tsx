@@ -37,7 +37,6 @@ export default function ContactClientView() {
   const validate = () => {
     const errs: Record<string, string> = {};
     if (!formData.name.trim()) errs.name = "Full Name is required.";
-    if (!formData.company.trim()) errs.company = "Company Name is required.";
     if (formData.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       errs.email = "Please enter a valid work email address.";
     }
@@ -151,7 +150,7 @@ export default function ContactClientView() {
           <div className="lg:col-span-7">
             <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-md">
               {/* Form Header with Illustration */}
-              <div className="flex items-center justify-between gap-3 sm:gap-5 pb-5 mb-6 border-b border-slate-100">
+              <div className="flex items-center justify-between gap-3 sm:gap-5 pb-4 mb-4 border-b border-slate-100">
                 <div>
                   <span className="text-[11px] font-bold text-[#1937A5] uppercase tracking-[0.16em]">
                     SEND AN INQUIRY
@@ -164,6 +163,9 @@ export default function ContactClientView() {
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md">
                     Share your route and load details for a quick rate estimate.
+                  </p>
+                  <p className="text-xs font-semibold text-red-600 mt-2">
+                    Fields marked with * are mandatory.
                   </p>
                 </div>
 
@@ -220,7 +222,7 @@ export default function ContactClientView() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="contact-name" className="text-xs font-bold text-[#171C2C] block mb-1.5">
-                        Your Name *
+                        Your Name <span className="text-red-600">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -235,7 +237,7 @@ export default function ContactClientView() {
 
                     <div>
                       <label htmlFor="contact-company" className="text-xs font-bold text-[#171C2C] block mb-1.5">
-                        Company Name *
+                        Company Name
                       </label>
                       <input
                         id="contact-company"
@@ -245,14 +247,13 @@ export default function ContactClientView() {
                         placeholder="e.g. Apex Industries"
                         className="w-full h-11 rounded-xl bg-[#F8F5E6]/70 focus:bg-white border border-slate-200 px-3.5 text-sm text-[#171C2C] placeholder:text-slate-400 focus:outline-none focus:border-[#1937A5] focus:ring-2 focus:ring-[#1937A5]/10 transition-all"
                       />
-                      {errors.company && <p className="text-xs text-red-500 mt-1">{errors.company}</p>}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="contact-phone" className="text-xs font-bold text-[#171C2C] block mb-1.5">
-                        Phone Number *
+                        Phone Number <span className="text-red-600">*</span>
                       </label>
                       <input
                         id="contact-phone"
@@ -267,7 +268,7 @@ export default function ContactClientView() {
 
                     <div>
                       <label htmlFor="contact-email" className="text-xs font-bold text-[#171C2C] block mb-1.5">
-                        Email (Optional)
+                        Email
                       </label>
                       <input
                         id="contact-email"
@@ -301,7 +302,7 @@ export default function ContactClientView() {
 
                   <div>
                     <label htmlFor="contact-message" className="text-xs font-bold text-[#171C2C] block mb-1.5">
-                      Route &amp; Load Details *
+                      Route &amp; Load Details <span className="text-red-600">*</span>
                     </label>
                     <textarea
                       id="contact-message"

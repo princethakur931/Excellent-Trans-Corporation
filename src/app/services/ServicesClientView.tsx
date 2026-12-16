@@ -229,7 +229,7 @@ export default function ServicesClientView() {
                   }}
                   whileHover={{ y: -4, scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
-                  className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0B1B38]/85 via-[#071329]/75 to-[#112A58]/75 backdrop-blur-md border border-white/15 hover:border-[#B6D94C]/55 ring-1 ring-inset ring-white/10 px-2 py-2 sm:px-4 sm:py-3.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-8px_rgba(182,217,76,0.25)] transition-[border-color,box-shadow] duration-300"
+                  className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0B1B38]/85 via-[#071329]/75 to-[#112A58]/75 backdrop-blur-md border border-white/15 hover:border-[#B6D94C]/55 ring-1 ring-inset ring-white/10 px-1.5 py-2 sm:px-4 sm:py-3.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-8px_rgba(182,217,76,0.25)] transition-[border-color,box-shadow] duration-300"
                 >
                   <div
                     aria-hidden="true"
@@ -239,14 +239,14 @@ export default function ServicesClientView() {
                     aria-hidden="true"
                     className="absolute top-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-[#B6D94C] to-[#3159E8] transition-all duration-300"
                   />
-                  <div className="flex items-center justify-between gap-1 relative z-10">
+                  <div className="flex items-center justify-between gap-0.5 sm:gap-1 relative z-10">
                     <p
-                      className="text-[15px] min-[390px]:text-[17px] sm:text-2xl font-extrabold text-[#B6D94C] leading-none"
+                      className="text-[11px] min-[390px]:text-[13px] sm:text-2xl font-extrabold text-[#B6D94C] leading-none tracking-tight whitespace-nowrap"
                       style={{ fontFamily: "var(--font-manrope)" }}
                     >
                       {stat.value}
                     </p>
-                    <StatIcon className="w-3 h-3 sm:w-4 sm:h-4 text-[#B6D94C]/70 group-hover:text-[#B6D94C] group-hover:scale-110 transition-all shrink-0" />
+                    <StatIcon className="w-2.5 h-2.5 sm:w-4 sm:h-4 text-[#B6D94C]/70 group-hover:text-[#B6D94C] group-hover:scale-110 transition-all shrink-0" />
                   </div>
                   <p className="relative z-10 text-[9.5px] min-[390px]:text-[10.5px] sm:text-xs text-blue-100/80 mt-1 font-medium leading-[1.2]">
                     {stat.label}
@@ -592,45 +592,43 @@ export default function ServicesClientView() {
       </section>
 
       {/* 6. Final Gradient CTA Banner */}
-      <section className="py-10 md:py-14 px-4 sm:px-6 lg:px-8 bg-[#F8F5E6]">
+      <section className="w-full py-12 md:py-16 bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] text-white border-t border-white/10">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4 }}
-          className="max-w-7xl mx-auto"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5"
         >
-          <div className="rounded-2xl lg:rounded-3xl bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] p-6 sm:p-8 lg:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
-            <div className="text-center md:text-left">
-              <h2
-                className="text-xl sm:text-2xl font-bold text-white"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                Need Help Matching the Right Vehicle?
-              </h2>
-              <p className="text-xs sm:text-sm text-blue-100/80 mt-1">
-                Share your cargo weight and route—our dispatch desk assigns the best truck in minutes.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-              <Link
-                href="/quote"
-                className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                Get Custom Quote
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={siteConfig.phoneLink}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all border border-white/20"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                <Phone className="w-4 h-4 text-[#B6D94C]" />
-                Call Now
-              </a>
-            </div>
+          <div className="text-center md:text-left">
+            <h2
+              className="text-xl sm:text-2xl font-bold text-white"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Need Help Matching the Right Vehicle?
+            </h2>
+            <p className="text-xs sm:text-sm text-blue-100/80 mt-1.5 max-w-xl">
+              Share your cargo weight and route—our dispatch desk assigns the best truck in minutes.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link
+              href="/quote"
+              className="inline-flex items-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-6 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              Get Custom Quote
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={siteConfig.phoneLink}
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all border border-white/20"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
+              <Phone className="w-4 h-4 text-[#B6D94C]" />
+              Call Now
+            </a>
           </div>
         </motion.div>
       </section>

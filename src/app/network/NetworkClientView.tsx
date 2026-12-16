@@ -507,29 +507,27 @@ export default function NetworkClientView() {
       </section>
 
       {/* 5. Bottom CTA Banner */}
-      <section className="py-10 md:py-14 px-4 sm:px-6 lg:px-8 bg-[#F8F5E6]">
-        <div className="max-w-7xl mx-auto">
-          <div className="rounded-2xl lg:rounded-3xl bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] p-6 sm:p-8 lg:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
-            <div className="text-center md:text-left">
-              <h2
-                className="text-xl sm:text-2xl font-bold text-white"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
-                Need a dedicated lane or custom route?
-              </h2>
-              <p className="text-xs sm:text-sm text-blue-100/80 mt-1">
-                Share your pickup and delivery locations for immediate truck availability.
-              </p>
-            </div>
-            <Link
-              href="/quote"
-              className="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-7 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md shrink-0"
+      <section className="w-full py-12 md:py-16 bg-gradient-to-r from-[#1937A5] via-[#152E8A] to-[#0D2056] text-white border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="text-center md:text-left">
+            <h2
+              className="text-xl sm:text-2xl font-bold text-white"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Get a Route Quote
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              Need a dedicated lane or custom route?
+            </h2>
+            <p className="text-xs sm:text-sm text-blue-100/80 mt-1.5 max-w-xl">
+              Share your pickup and delivery locations for immediate truck availability.
+            </p>
           </div>
+          <Link
+            href="/quote"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#B6D94C] text-[#071329] font-bold text-sm px-7 py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md shrink-0"
+            style={{ fontFamily: "var(--font-manrope)" }}
+          >
+            Get a Route Quote
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </div>
