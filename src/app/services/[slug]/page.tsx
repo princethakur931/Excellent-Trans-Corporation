@@ -12,14 +12,12 @@ import {
   ChevronRight,
   ArrowRight,
   CheckCircle2,
-  ShieldCheck,
   Phone,
   HelpCircle,
-  Clock,
   Layers,
 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { servicesData, ServiceDetail } from "../servicesData";
+import { servicesData } from "../servicesData";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -64,8 +62,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   return (
     <div className="bg-[#F8F5E6] min-h-screen">
       {/* 1. Service Hero Banner */}
-      <section className="relative bg-[#171C2C] text-white pt-12 pb-20 md:pt-16 md:pb-24 overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#3159E8_1px,transparent_1px)] [background-size:24px_24px]" />
+      <section className="relative bg-[#071329] text-white pt-10 pb-16 md:pt-14 md:pb-22 overflow-hidden border-b border-white/10">
+        <div
+          className="absolute -top-24 -right-24 w-96 h-96 bg-[#1937A5]/30 rounded-full blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#B6D94C]/10 rounded-full blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-6">
             <Link href="/" className="hover:text-white transition-colors">
