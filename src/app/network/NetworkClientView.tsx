@@ -230,7 +230,7 @@ export default function NetworkClientView() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05 }}
-              className="max-w-3xl"
+              className="max-w-3xl mt-8 min-[390px]:mt-12 md:mt-0"
             >
               <span
                 className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#B6D94C] uppercase mb-2"
@@ -249,10 +249,10 @@ export default function NetworkClientView() {
                 100+ industrial cities connected across major Indian states, highway corridors, and maritime ports.
               </p>
 
-              <div className="mt-5 md:mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="mt-5 md:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 max-w-[240px] sm:max-w-none">
                 <Link
                   href="/quote"
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#B6D94C] text-[#071329] font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:brightness-95 active:scale-95 transition-all shadow-md whitespace-nowrap"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
                   Route Inquiry
@@ -260,7 +260,7 @@ export default function NetworkClientView() {
                 </Link>
                 <a
                   href={siteConfig.phoneLink}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/55 hover:bg-[#071329]/75 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#071329]/55 hover:bg-[#071329]/75 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-5 py-2.5 sm:py-3 rounded-full transition-all border border-white/25 whitespace-nowrap"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
                   <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B6D94C] shrink-0" />
