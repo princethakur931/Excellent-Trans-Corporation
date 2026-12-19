@@ -63,22 +63,27 @@ export default function Footer() {
                   { label: "Twitter", href: siteConfig.social.twitter, icon: "/images/social-twitter.png" },
                   { label: "Instagram", href: siteConfig.social.instagram, icon: "/images/social-instagram.png" },
                 ] as const
-              ).map(({ label, href, icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-10 h-10 rounded-xl overflow-hidden hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 shadow-sm block"
-                >
-                  <Image
-                    src={icon}
-                    alt={label}
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-cover"
-                  />
-                </a>
-              ))}
+              ).map(({ label, href, icon }) => {
+                const isExternal = href.startsWith("http");
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    aria-label={label}
+                    className="w-10 h-10 rounded-xl overflow-hidden hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 shadow-sm block"
+                  >
+                    <Image
+                      src={icon}
+                      alt={label}
+                      width={40}
+                      height={40}
+                      className="w-full h-full object-cover"
+                    />
+                  </a>
+                );
+              })}
             </div>
           </div>
 

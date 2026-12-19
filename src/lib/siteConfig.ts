@@ -56,9 +56,9 @@ export const siteConfig = {
 
   social: {
     facebook: "#contact",
-    twitter: "#contact",
-    linkedin: "#contact",
-    instagram: "#contact",
+    twitter: "https://x.com/ExcellentTransC",
+    linkedin: "https://www.linkedin.com/company/excellenttranscorporation/",
+    instagram: "https://www.instagram.com/excellenttranscorporation.in/",
   },
 
   // Prototype Placeholder Statistics — replace with verified company figures
