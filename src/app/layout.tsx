@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://excellenttrans.example"),
+  metadataBase: new URL("https://excellenttranscorporation.in"),
   title: "Excellent Trans Corporation — Moving Industries Across Borders",
   description:
     "Reliable, scalable, and cost-efficient B2B transportation and logistics solutions for factories, manufacturing plants, and global businesses. FTL, PTL, Industrial Cargo, Domestic & International Freight.",

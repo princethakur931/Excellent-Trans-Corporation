@@ -369,21 +369,85 @@ export default function Footer() {
             )}
 
             {infoModal === "sitemap" && (
-              <ul className="grid grid-cols-2 gap-2.5 text-sm">
-                {siteConfig.navLinks
-                  .filter((l) => l.href.startsWith("#"))
-                  .map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
+              <div className="space-y-5 max-h-[70vh] overflow-y-auto pr-1">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#697586] mb-2.5">
+                    Main Pages
+                  </p>
+                  <ul className="grid grid-cols-2 gap-2 text-sm">
+                    {[
+                      ...siteConfig.navLinks,
+                      { label: "Get a Quote", href: siteConfig.quoteLink },
+                    ].map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          onClick={() => setInfoModal(null)}
+                          className="block px-3 py-2 rounded-lg bg-[#F5F7F9] hover:bg-[#EAF1FC] text-[#1937A5] font-medium transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#697586] mb-2.5">
+                    Transport &amp; Logistics Services
+                  </p>
+                  <ul className="grid grid-cols-2 gap-2 text-sm">
+                    {siteConfig.services.map((svc) => (
+                      <li key={svc.id}>
+                        <Link
+                          href={`/services/${svc.id}`}
+                          onClick={() => setInfoModal(null)}
+                          className="block px-3 py-2 rounded-lg bg-[#F5F7F9] hover:bg-[#EAF1FC] text-[#1937A5] font-medium transition-colors"
+                        >
+                          {svc.shortTitle}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#697586] mb-2.5">
+                    Legal &amp; XML Sitemap
+                  </p>
+                  <ul className="grid grid-cols-2 gap-2 text-sm">
+                    <li>
+                      <Link
+                        href="/privacy-policy"
                         onClick={() => setInfoModal(null)}
                         className="block px-3 py-2 rounded-lg bg-[#F5F7F9] hover:bg-[#EAF1FC] text-[#1937A5] font-medium transition-colors"
                       >
-                        {link.label}
+                        Privacy Policy
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/terms-and-conditions"
+                        onClick={() => setInfoModal(null)}
+                        className="block px-3 py-2 rounded-lg bg-[#F5F7F9] hover:bg-[#EAF1FC] text-[#1937A5] font-medium transition-colors"
+                      >
+                        Terms &amp; Conditions
+                      </Link>
+                    </li>
+                    <li className="col-span-2">
+                      <a
+                        href="/sitemap.xml"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setInfoModal(null)}
+                        className="block px-3 py-2 rounded-lg bg-[#EAF1FC] hover:bg-[#d8e5fb] text-[#1937A5] font-semibold transition-colors text-center"
+                      >
+                        View XML Sitemap (/sitemap.xml)
                       </a>
                     </li>
-                  ))}
-              </ul>
+                  </ul>
+                </div>
+              </div>
             )}
           </div>
         </div>
