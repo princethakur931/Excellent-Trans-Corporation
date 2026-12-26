@@ -30,6 +30,20 @@ export const metadata: Metadata = {
   title: "Excellent Trans Corporation — Moving Industries Across Borders",
   description:
     "Reliable, scalable, and cost-efficient B2B transportation and logistics solutions for factories, manufacturing plants, and global businesses. FTL, PTL, Industrial Cargo, Domestic & International Freight.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-144.png", sizes: "144x144", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   keywords: [
     "Excellent Trans Corporation",
     "B2B logistics",
