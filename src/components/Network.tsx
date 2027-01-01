@@ -108,23 +108,30 @@ export default function Network({ isStandalonePage = false }: { isStandalonePage
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Copy & Controls */}
           <div className="lg:col-span-4 space-y-5">
-            <div>
-              <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#B6D94C] mb-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45 }}
+              className="space-y-3"
+            >
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B6D94C]/12 border border-[#B6D94C]/30 text-[11px] font-bold tracking-[0.14em] uppercase text-[#B6D94C]">
                 <Radio className="w-3.5 h-3.5 animate-pulse text-[#B6D94C]" />
                 PAN-INDIA LOGISTICS GRID
-              </div>
+              </span>
               <h2
-                className="text-[24px] sm:text-[32px] lg:text-[36px] font-bold text-white leading-tight"
+                className="text-[26px] sm:text-[32px] lg:text-[38px] font-extrabold text-white leading-[1.18] tracking-tight text-balance"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Connected Across Every Major Hub
+                Connected Across{" "}
+                <span className="text-[#B6D94C]">Every Major Hub</span>
               </h2>
-              <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-3" aria-hidden="true" />
-            </div>
-
-            <p className="text-xs sm:text-sm text-blue-100/75 leading-relaxed max-w-sm">
-              Express freight corridors linking India&apos;s top industrial zones and maritime ports.
-            </p>
+              <div className="pl-3.5 border-l-2 border-[#B6D94C]">
+                <p className="text-[13.5px] sm:text-sm text-blue-100/80 leading-relaxed max-w-sm">
+                  Express freight corridors linking India&apos;s top industrial zones and maritime ports.
+                </p>
+              </div>
+            </motion.div>
 
             {/* Selected Active Hub Card */}
             <div className="rounded-2xl bg-gradient-to-br from-white/12 to-white/[0.04] backdrop-blur-md border border-white/15 p-4 space-y-2.5 shadow-lg">

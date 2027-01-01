@@ -385,7 +385,7 @@ export default function ContactClientView() {
       </section>
 
       {/* 3. Pune Headquarter — Interactive Map View */}
-      <section className="bg-white border-t border-slate-200/80 pt-10 pb-0 md:py-16">
+      <section className="bg-[#F8F5E6] border-t border-slate-300/60 pt-10 pb-0 md:py-16">
         <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -394,27 +394,30 @@ export default function ContactClientView() {
             transition={{ duration: 0.45 }}
             className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 px-4 sm:px-6 md:px-0"
           >
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1937A5] uppercase tracking-[0.16em]">
-                <MapPin className="w-3.5 h-3.5" />
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold tracking-[0.14em] text-[#1937A5] uppercase">
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#1937A5]" />
                 PUNE HEADQUARTER
               </span>
               <h2
-                className="text-2xl sm:text-3xl font-extrabold text-[#171C2C] mt-1 tracking-tight"
+                className="text-[26px] sm:text-3xl md:text-4xl font-extrabold text-[#171C2C] leading-[1.2] tracking-tight text-balance"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Locate Our Pune Head Office
+                Locate Our{" "}
+                <span className="text-[#1937A5]">Pune Head Office</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-xl">
-                Visit our central transport &amp; dispatch headquarters in Transport Nagar, Nigdi, Pune for corporate meetings, fleet coordination, and cargo consultations.
-              </p>
+              <div className="pl-4 border-l-2 border-[#B6D94C]">
+                <p className="text-[14px] sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                  Visit our central transport &amp; dispatch headquarters in Transport Nagar, Nigdi, Pune for corporate meetings, fleet coordination, and cargo consultations.
+                </p>
+              </div>
             </div>
 
             <a
               href={siteConfig.headquartersMap.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-full bg-[#F8F5E6] hover:bg-[#EAF1FC] border border-slate-200 hover:border-[#1937A5]/30 text-xs sm:text-sm font-bold text-[#171C2C] hover:text-[#1937A5] transition-colors"
+              className="hidden md:inline-flex items-center gap-2 self-start md:self-auto px-5 py-2.5 rounded-full bg-white hover:bg-[#EAF1FC] border border-slate-200/90 hover:border-[#1937A5]/35 text-xs sm:text-sm font-bold text-[#171C2C] hover:text-[#1937A5] shadow-sm transition-all shrink-0"
             >
               <ExternalLink className="w-4 h-4 text-[#1937A5]" />
               Open in Google Maps
@@ -426,82 +429,98 @@ export default function ContactClientView() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className="grid grid-cols-1 lg:grid-cols-12 md:rounded-3xl md:overflow-hidden md:border md:border-slate-200/90 md:shadow-md md:bg-[#F8F5E6]"
+            className="grid grid-cols-1 lg:grid-cols-12 md:rounded-3xl md:overflow-hidden md:border md:border-slate-200/90 md:shadow-lg md:bg-white"
           >
             {/* Left HQ Details Card */}
-            <div className="lg:col-span-4 mx-4 sm:mx-6 md:mx-0 rounded-3xl md:rounded-none shadow-md md:shadow-none bg-[#171C2C] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div className="lg:col-span-4 mx-4 sm:mx-6 md:mx-0 rounded-3xl md:rounded-none shadow-lg md:shadow-none bg-gradient-to-br from-[#0D1B35] via-[#171C2C] to-[#1E2A44] text-white p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B6D94C] to-[#8FB82E]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#3159E8]/25 blur-2xl"
+              />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 opacity-15 bg-[radial-gradient(#3159E8_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"
               />
 
-              <div className="relative z-10 space-y-6">
+              <div className="relative z-10 space-y-5">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B6D94C] text-[#171C2C] text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B6D94C] text-[#171C2C] text-[11px] font-extrabold uppercase tracking-wider mb-3.5">
                     <Building2 className="w-3.5 h-3.5" />
                     Head Office
                   </span>
                   <h3
-                    className="text-xl sm:text-2xl font-extrabold text-white tracking-tight"
+                    className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug"
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
                     {siteConfig.headquartersMap.name}
                   </h3>
-                  <p className="text-xs text-white/65 mt-1">
-                    Pune Headquarter &amp; 24/7 Control Desk
+                  <p className="text-xs sm:text-[13px] text-white/65 mt-1">
+                    Pune Headquarter &amp; Central Control Desk
                   </p>
                 </div>
 
-                <div className="space-y-4 text-xs sm:text-sm border-t border-white/10 pt-5">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#B6D94C] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-white/55 text-[11px] font-semibold uppercase tracking-wider block mb-0.5">
+                <div className="space-y-2.5 text-xs sm:text-sm pt-1">
+                  <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-[#B6D94C]/35 transition-colors">
+                    <span className="w-9 h-9 rounded-lg bg-[#B6D94C]/12 border border-[#B6D94C]/25 text-[#B6D94C] flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="text-white/50 text-[10.5px] font-semibold uppercase tracking-wider block mb-0.5">
                         Address
                       </span>
-                      <p className="text-white/90 leading-relaxed">
+                      <p className="text-white/90 text-[13px] sm:text-sm leading-snug">
                         {siteConfig.headquartersMap.address}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-[#B6D94C] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-white/55 text-[11px] font-semibold uppercase tracking-wider block mb-0.5">
+                  <a
+                    href={siteConfig.phoneLink}
+                    className="group flex items-start gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-[#B6D94C]/35 transition-colors"
+                  >
+                    <span className="w-9 h-9 rounded-lg bg-[#B6D94C]/12 border border-[#B6D94C]/25 text-[#B6D94C] flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="text-white/50 text-[10.5px] font-semibold uppercase tracking-wider block mb-0.5">
                         24x7 Dispatch Desk
                       </span>
-                      <a
-                        href={siteConfig.phoneLink}
-                        className="text-white/95 font-semibold hover:text-[#B6D94C] transition-colors"
-                      >
+                      <span className="text-white/95 font-semibold text-[13.5px] sm:text-sm group-hover:text-[#B6D94C] transition-colors block">
                         {siteConfig.phone}
-                      </a>
+                      </span>
                     </div>
-                  </div>
+                  </a>
 
-                  <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-[#B6D94C] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-white/55 text-[11px] font-semibold uppercase tracking-wider block mb-0.5">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="group flex items-start gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-[#B6D94C]/35 transition-colors"
+                  >
+                    <span className="w-9 h-9 rounded-lg bg-[#B6D94C]/12 border border-[#B6D94C]/25 text-[#B6D94C] flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="text-white/50 text-[10.5px] font-semibold uppercase tracking-wider block mb-0.5">
                         Email
                       </span>
-                      <a
-                        href={`mailto:${siteConfig.email}`}
-                        className="text-white/95 hover:text-[#B6D94C] transition-colors break-all"
-                      >
+                      <span className="text-white/95 text-[13px] sm:text-[13.5px] group-hover:text-[#B6D94C] transition-colors break-all block">
                         {siteConfig.email}
-                      </a>
+                      </span>
                     </div>
-                  </div>
+                  </a>
 
-                  <div className="flex items-start gap-3">
-                    <Clock className="w-4 h-4 text-[#B6D94C] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-white/55 text-[11px] font-semibold uppercase tracking-wider block mb-0.5">
+                  <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-[#B6D94C]/35 transition-colors">
+                    <span className="w-9 h-9 rounded-lg bg-[#B6D94C]/12 border border-[#B6D94C]/25 text-[#B6D94C] flex items-center justify-center shrink-0">
+                      <Clock className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="text-white/50 text-[10.5px] font-semibold uppercase tracking-wider block mb-0.5">
                         Operating Hours
                       </span>
-                      <p className="text-white/90">
+                      <p className="text-white/90 text-[13px] sm:text-sm">
                         Open 24 Hours / 7 Days a Week
                       </p>
                     </div>
@@ -509,22 +528,26 @@ export default function ContactClientView() {
                 </div>
               </div>
 
-              <div className="relative z-10 pt-6 mt-6 border-t border-white/10 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+              <div className="relative z-10 pt-5 mt-5 border-t border-white/10 flex flex-col sm:flex-row lg:flex-col gap-2.5">
                 <a
                   href={siteConfig.headquartersMap.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full h-11 rounded-xl bg-[#B6D94C] hover:brightness-95 text-[#171C2C] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all"
+                  className="group relative overflow-hidden w-full h-12 rounded-xl bg-gradient-to-r from-[#C2E35B] via-[#B6D94C] to-[#A4C839] text-[#171C2C] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 ring-1 ring-inset ring-white/40 shadow-[0_10px_24px_-10px_rgba(164,200,57,0.65)] hover:shadow-[0_14px_28px_-8px_rgba(182,217,76,0.75)] transition-all"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
-                  <Navigation className="w-4 h-4" />
-                  Get Directions
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/45 to-transparent"
+                  />
+                  <Navigation className="relative z-10 w-4 h-4" />
+                  <span className="relative z-10">Get Directions</span>
                 </a>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden md:inline-flex w-full h-11 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm items-center justify-center gap-2 transition-all"
+                  className="hidden md:inline-flex w-full h-11 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/30 text-white font-bold text-xs sm:text-sm items-center justify-center gap-2 transition-all"
                 >
                   WhatsApp Dispatch Desk
                 </a>

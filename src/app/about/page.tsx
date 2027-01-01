@@ -30,7 +30,7 @@ export default function AboutPage() {
       <AboutHero />
 
       {/* 2. Company Story, Highlights & Vision */}
-      <section className="py-12 sm:py-16 md:py-22 bg-white">
+      <section className="py-12 sm:py-16 md:py-22 bg-[#F8F5E6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 md:space-y-10">
           {/* Top Story + Key Numbers Row */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 ].map(({ icon: PillarIcon, label }) => (
                   <div
                     key={label}
-                    className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2.5 px-2 py-3 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#F8F5E6]/80 border border-slate-200/80"
+                    className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2.5 px-2 py-3 sm:px-3.5 sm:py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-sm"
                   >
                     <span className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-[#1937A5]/10 text-[#1937A5] flex items-center justify-center shrink-0">
                       <PillarIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -122,7 +122,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-[#F8F5E6] border border-slate-200/90">
+            <div className="relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
               <div
                 aria-hidden="true"
                 className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B6D94C] to-[#8FB82E]"
@@ -152,7 +152,7 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Core Values */}
-      <section aria-label="Our Core Operational Values" className="w-full bg-white border-y border-slate-200/80 overflow-hidden">
+      <section aria-label="Our Core Operational Values" className="w-full bg-[#F8F5E6] border-y border-slate-200/80 overflow-hidden">
         {/* Mobile View Only */}
         <div className="block md:hidden w-full">
           <Image
@@ -180,7 +180,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Verified Standards & Safety Compliance */}
-      <section className="py-12 sm:py-16 md:py-22 bg-white">
+      <section className="py-12 sm:py-16 md:py-22 bg-[#F8F5E6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
             {/* Left — Heading & Checklist */}
@@ -214,7 +214,7 @@ export default function AboutPage() {
                 ].map((item) => (
                   <div
                     key={item.title}
-                    className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8F5E6]/75 border border-slate-200/80 hover:border-[#1937A5]/25 transition-colors"
+                    className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-sm hover:border-[#1937A5]/25 transition-colors"
                   >
                     <span className="w-7 h-7 rounded-lg bg-[#1937A5]/10 text-[#1937A5] flex items-center justify-center shrink-0 mt-0.5">
                       <CheckCircle2 className="w-4 h-4" />
@@ -324,7 +324,7 @@ export default function AboutPage() {
               </div>
 
               {/* 04 — Dedicated Hub Infrastructure */}
-              <div className="relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-[#F8F5E6] border border-slate-200/90 text-[#171C2C] shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 flex flex-col justify-between gap-4">
+              <div className="relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 text-[#171C2C] shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 flex flex-col justify-between gap-4">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B6D94C] to-[#8FB82E]"

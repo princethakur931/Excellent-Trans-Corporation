@@ -108,32 +108,46 @@ export default function Fleet() {
       className="scroll-mt-16 md:scroll-mt-20 px-4 pt-10 pb-4 md:px-8 lg:px-12 xl:px-16 md:py-16 lg:py-20 bg-[#F8F5E6]"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 md:mb-11">
-          <div>
-            <p className="eyebrow">OUR FLEET</p>
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 md:mb-11"
+        >
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold tracking-[0.14em] text-[#1937A5] uppercase">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#1937A5]"
+              />
+              OUR FLEET
+            </span>
             <h2
-              className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
+              className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-[#171C2C] leading-[1.18] tracking-tight text-balance"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Right Vehicles for Every Load
+              Right Vehicles for{" "}
+              <span className="text-[#1937A5]">Every Load</span>
             </h2>
-            <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
-            <p className="text-sm sm:text-base text-[#697586] mt-3 max-w-2xl">
-              A modern and well-maintained fleet built for different types of industrial and
-              commercial cargo.
-            </p>
+            <div className="pl-3.5 border-l-2 border-[#B6D94C]">
+              <p className="text-[13.5px] sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                A modern and well-maintained fleet built for different types of industrial and commercial cargo.
+              </p>
+            </div>
           </div>
 
           {/* Desktop link to full fleet page */}
           <Link
             href="/fleet"
-            className="hidden md:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors pb-1 self-end"
+            className="group hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#EAF1FC] border border-slate-200/90 hover:border-[#1937A5]/35 text-xs sm:text-sm font-bold text-[#171C2C] hover:text-[#1937A5] shadow-sm transition-all shrink-0"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             <span>View Full Fleet Specs</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 text-[#1937A5] transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
-        </div>
+        </motion.div>
 
         {/* Mobile: 1 complete card at a time with smooth auto-swipe & gesture */}
         <div

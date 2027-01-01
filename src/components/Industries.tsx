@@ -2,9 +2,10 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig, IndustryItem } from "@/lib/siteConfig";
 import { motion } from "framer-motion";
-import { Factory, CarFront, FlaskConical, ShoppingBag, HardHat, Cog } from "lucide-react";
+import { ArrowRight, Factory, CarFront, FlaskConical, ShoppingBag, HardHat, Cog } from "lucide-react";
 
 const industryIcons = {
   Factory,
@@ -146,18 +147,45 @@ export default function Industries() {
       className="px-4 pt-4 pb-12 md:px-8 lg:px-12 xl:px-16 md:py-16 lg:py-20 bg-[#F8F5E6]"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-end justify-between gap-4 mb-7 md:mb-11">
-          <div>
-            <p className="eyebrow">INDUSTRIES WE SERVE</p>
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 md:mb-11"
+        >
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold tracking-[0.14em] text-[#1937A5] uppercase">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#1937A5]"
+              />
+              INDUSTRIES WE SERVE
+            </span>
             <h2
-              className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
+              className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-[#171C2C] leading-[1.18] tracking-tight text-balance"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Trusted by Leading Industries
+              Trusted by{" "}
+              <span className="text-[#1937A5]">Leading Industries</span>
             </h2>
-            <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
+            <div className="pl-3.5 border-l-2 border-[#B6D94C]">
+              <p className="text-[13.5px] sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                Specialized freight handling tailored to strict manufacturing, pharma, auto, and project schedules.
+              </p>
+            </div>
           </div>
-        </div>
+
+          <Link
+            href="/industries"
+            className="group hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#EAF1FC] border border-slate-200/90 hover:border-[#1937A5]/35 text-xs sm:text-sm font-bold text-[#171C2C] hover:text-[#1937A5] shadow-sm transition-all shrink-0"
+            style={{ fontFamily: "var(--font-manrope)" }}
+          >
+            <span>Explore Industries</span>
+            <ArrowRight className="w-4 h-4 text-[#1937A5] transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
+        </motion.div>
 
         {/* Mobile: Exactly 2 complete cards at a time with smooth left/right swipe & auto-swipe */}
         <div

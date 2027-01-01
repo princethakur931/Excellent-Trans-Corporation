@@ -79,27 +79,36 @@ export default function HowItWorks() {
     <section id="how-it-works" className="w-full bg-[#071329] py-10 md:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div>
-            <p
-              className="text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-[#B6D94C] mb-1.5"
-              style={{ color: "#B6D94C" }}
-            >
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
+        >
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B6D94C]/12 border border-[#B6D94C]/30 text-[11px] font-bold tracking-[0.14em] text-[#B6D94C] uppercase">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#B6D94C]"
+              />
               HOW IT WORKS
-            </p>
+            </span>
             <h2
-              className="text-[20px] min-[360px]:text-[22px] min-[400px]:text-[24px] sm:text-[32px] lg:text-[40px] font-bold text-white leading-tight"
+              className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-white leading-[1.18] tracking-tight text-balance"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              A Simple &amp; Reliable Process
+              A Simple &amp;{" "}
+              <span className="text-[#B6D94C]">Reliable Process</span>
             </h2>
-            <div className="w-12 h-1.5 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
           </div>
 
-          <p className="text-xs sm:text-sm text-blue-100/75 max-w-md leading-relaxed">
-            Four structured stages from inquiry to proof of delivery—built for predictable transit times and complete cargo visibility.
-          </p>
-        </div>
+          <div className="pl-3.5 border-l-2 border-[#B6D94C] md:max-w-sm">
+            <p className="text-[13.5px] sm:text-sm text-blue-100/80 leading-relaxed">
+              Four structured stages from inquiry to proof of delivery—built for predictable transit times and complete cargo visibility.
+            </p>
+          </div>
+        </motion.div>
 
         {/* Process Cards Grid (Desktop & Tablet) */}
         <motion.div

@@ -67,44 +67,6 @@ const operationalEdge = [
   },
 ];
 
-const comparisonRows = [
-  {
-    label: "Load Size",
-    ftl: "7T – 25T+ (Full Truck)",
-    ptl: "100 kg – 5,000 kg",
-    industrial: "Up to 40T+ (ODC)",
-    port: "20ft / 40ft ISO",
-  },
-  {
-    label: "Transit",
-    ftl: "Direct Point-to-Point",
-    ptl: "Scheduled Hub Lanes",
-    industrial: "Permitted Linehaul",
-    port: "Port to Factory",
-  },
-  {
-    label: "Security",
-    ftl: "Numbered Bolt Seal",
-    ptl: "Barcoded Pallets",
-    industrial: "Grade-80 Chain Lash",
-    port: "Customs Port Seal",
-  },
-  {
-    label: "Tracking",
-    ftl: "Live Vehicle GPS",
-    ptl: "Milestone Hub Scans",
-    industrial: "GPS + Pilot Escort",
-    port: "Port Gate & GPS",
-  },
-  {
-    label: "Best For",
-    ftl: "Bulk factory loads",
-    ptl: "Small B2B batches",
-    industrial: "Heavy CNCs & plants",
-    port: "Import / Export cargo",
-  },
-];
-
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
   visible: { opacity: 1, y: 0 },
@@ -312,7 +274,7 @@ export default function ServicesClientView() {
       </section>
 
       {/* 3. Concise Service Showcase Cards */}
-      <section className="py-12 md:py-20">
+      <section className="pt-4 pb-10 md:pt-8 md:pb-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 md:space-y-14">
           {visibleServices.map((svc, index) => {
             const IconComp = iconMap[svc.iconName] || Truck;
@@ -465,92 +427,39 @@ export default function ServicesClientView() {
         </div>
       </section>
 
-      {/* 4. Clean Mode Comparison Matrix */}
-      <section className="py-12 md:py-16 bg-white border-t border-[#171C2C]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
-            <span className="text-[11px] sm:text-xs font-bold tracking-[0.18em] text-[#1937A5] uppercase">
-              QUICK COMPARISON
-            </span>
-            <h2
-              className="text-2xl sm:text-3xl font-extrabold text-[#171C2C] mt-1"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Choose the Right Freight Mode
-            </h2>
-            <p className="text-[#4A5568] text-xs sm:text-sm mt-1.5">
-              Compare payload capacity, transit model, and cargo security at a glance.
-            </p>
-          </div>
-        </div>
-
-        <div className="w-full sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8">
-          <div className="w-full overflow-hidden border-y sm:border border-[#171C2C]/10 sm:rounded-2xl bg-white shadow-none sm:shadow-sm">
-            <table className="w-full table-fixed text-left border-collapse text-[10px] min-[360px]:text-[11px] sm:text-sm">
-              <thead>
-                <tr className="bg-[#071329] text-white">
-                  <th className="w-[20%] p-2 sm:p-4 font-bold border-r border-white/10 sm:border-r-0">
-                    Spec
-                  </th>
-                  <th className="w-[20%] p-2 sm:p-4 font-bold text-[#B6D94C] border-r border-white/10 sm:border-r-0">
-                    FTL
-                  </th>
-                  <th className="w-[20%] p-2 sm:p-4 font-bold border-r border-white/10 sm:border-r-0">
-                    PTL
-                  </th>
-                  <th className="w-[20%] p-2 sm:p-4 font-bold border-r border-white/10 sm:border-r-0">
-                    Industrial
-                  </th>
-                  <th className="w-[20%] p-2 sm:p-4 font-bold">
-                    Port Cargo
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 text-[#4A5568]">
-                {comparisonRows.map((row, idx) => (
-                  <tr
-                    key={row.label}
-                    className={idx % 2 === 1 ? "bg-[#F8F5E6]/45" : "bg-white"}
-                  >
-                    <td className="p-2 sm:p-4 font-bold text-[#171C2C] border-r border-slate-100 sm:border-r-0">
-                      {row.label}
-                    </td>
-                    <td className="p-2 sm:p-4 font-semibold text-[#1937A5] border-r border-slate-100 sm:border-r-0 leading-tight">
-                      {row.ftl}
-                    </td>
-                    <td className="p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
-                      {row.ptl}
-                    </td>
-                    <td className="p-2 sm:p-4 border-r border-slate-100 sm:border-r-0 leading-tight">
-                      {row.industrial}
-                    </td>
-                    <td className="p-2 sm:p-4 leading-tight">{row.port}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Dark Navy Operational Edge Strip */}
+      {/* 4. Dark Navy Operational Edge Strip */}
       <section className="py-12 md:py-16 bg-[#071329] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <p
-              className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#B6D94C] mb-1.5"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              OPERATIONAL STANDARD
-            </p>
-            <h2
-              className="text-2xl sm:text-3xl font-bold text-white"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Built Into Every Dispatch
-            </h2>
-            <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
-          </div>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-10"
+          >
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B6D94C]/12 border border-[#B6D94C]/30 text-[11px] font-bold tracking-[0.14em] uppercase text-[#B6D94C]">
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#B6D94C]"
+                />
+                OPERATIONAL STANDARD
+              </span>
+              <h2
+                className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-white leading-[1.18] tracking-tight text-balance"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                Built Into{" "}
+                <span className="text-[#B6D94C]">Every Dispatch</span>
+              </h2>
+            </div>
+            <div className="pl-3.5 border-l-2 border-[#B6D94C] md:max-w-sm">
+              <p className="text-[13.5px] sm:text-sm text-blue-100/80 leading-relaxed">
+                Verified documentation, live GPS tracking, and strict safety checklists on every consignment.
+              </p>
+            </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {operationalEdge.map((item, idx) => {
@@ -563,25 +472,31 @@ export default function ServicesClientView() {
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.35, delay: idx * 0.06 }}
-                  whileHover={{ y: -4 }}
-                  className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 hover:border-[#B6D94C]/40 transition-colors"
+                  whileHover={{ y: -5 }}
+                  className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/10 hover:border-[#B6D94C]/50 p-5 hover:shadow-xl transition-all duration-200"
                 >
-                  <div className="flex items-center justify-between">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[#B6D94C]/0 group-hover:bg-[#B6D94C] transition-colors duration-300"
+                  />
+                  <div className="flex items-center justify-between gap-2">
                     <span
-                      className="text-2xl font-extrabold text-[#B6D94C] leading-none"
+                      className="text-2xl font-extrabold text-[#B6D94C] stat-number leading-none"
                       style={{ fontFamily: "var(--font-manrope)" }}
                     >
                       {item.metric}
                     </span>
-                    <EdgeIcon className="w-5 h-5 text-white/50" />
+                    <span className="w-9 h-9 rounded-xl bg-[#B6D94C]/12 border border-[#B6D94C]/25 flex items-center justify-center text-[#B6D94C] group-hover:bg-[#B6D94C] group-hover:text-[#071329] group-hover:scale-105 transition-all duration-300">
+                      <EdgeIcon className="w-4 h-4" />
+                    </span>
                   </div>
                   <h3
-                    className="text-base font-bold text-white mt-3"
+                    className="text-base font-bold text-white mt-3.5"
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
                     {item.title}
                   </h3>
-                  <p className="text-xs text-blue-100/75 mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-blue-100/75 mt-1.5 leading-relaxed">
                     {item.desc}
                   </p>
                 </motion.div>

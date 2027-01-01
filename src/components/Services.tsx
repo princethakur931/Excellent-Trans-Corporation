@@ -122,28 +122,45 @@ export default function Services() {
   return (
     <section id="services" className="section-padding bg-[#F8F5E6]">
       <div className="max-w-7xl mx-auto">
-        {/* Header with single-line title on mobile and no extra chevrons */}
-        <div className="flex items-center justify-between gap-3 mb-7 md:mb-11">
-          <div>
-            <p className="eyebrow">OUR SERVICES</p>
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 md:mb-11"
+        >
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold tracking-[0.14em] text-[#1937A5] uppercase">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#1937A5]"
+              />
+              OUR SERVICES
+            </span>
             <h2
-              className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
+              className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-[#171C2C] leading-[1.18] tracking-tight text-balance"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              End-to-End Transport Solutions
+              End-to-End{" "}
+              <span className="text-[#1937A5]">Transport Solutions</span>
             </h2>
-            <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
+            <div className="pl-3.5 border-l-2 border-[#B6D94C]">
+              <p className="text-[13.5px] sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                Dedicated FTL, PTL, industrial, and cross-border freight built for reliable B2B dispatch.
+              </p>
+            </div>
           </div>
 
           <Link
             href="/services"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1937A5] hover:text-[#3159E8] transition-colors shrink-0 pb-1"
+            className="group hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#EAF1FC] border border-slate-200/90 hover:border-[#1937A5]/35 text-xs sm:text-sm font-bold text-[#171C2C] hover:text-[#1937A5] shadow-sm transition-all shrink-0"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             <span>View All Services</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 text-[#1937A5] transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
-        </div>
+        </motion.div>
 
         {/* Mobile: 1 complete card at a time with auto-swipe + gesture and card -> arrow */}
         <div

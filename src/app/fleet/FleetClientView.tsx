@@ -307,16 +307,17 @@ export default function FleetClientView() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Weight Selector */}
             <div className="lg:col-span-5 space-y-5">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1937A5] uppercase tracking-[0.16em] mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#6F8E16]" />
+              <div className="space-y-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold text-[#1937A5] uppercase tracking-[0.14em]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#1937A5]" />
                   Quick Load Matcher
-                </div>
+                </span>
                 <h2
-                  className="text-xl sm:text-2xl font-extrabold text-[#171C2C]"
+                  className="text-xl sm:text-2xl font-extrabold text-[#171C2C] tracking-tight"
                   style={{ fontFamily: "var(--font-manrope)" }}
                 >
-                  Match Cargo Weight to Truck
+                  Match Cargo Weight to{" "}
+                  <span className="text-[#1937A5]">Truck</span>
                 </h2>
               </div>
 
@@ -423,19 +424,20 @@ export default function FleetClientView() {
 
       {/* 3. Fleet Lineup & Filter */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171C2C]/15 pb-5">
-          <div>
-            <p
-              className="text-xs font-bold tracking-[0.16em] uppercase text-[#6F8E16] mb-1"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#171C2C]/15 pb-6">
+          <div className="space-y-2.5">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold tracking-[0.14em] uppercase text-[#1937A5]">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#1937A5]"
+              />
               VEHICLE LINEUP
-            </p>
+            </span>
             <h2
-              className="text-2xl sm:text-3xl font-extrabold text-[#171C2C]"
+              className="text-[26px] sm:text-3xl lg:text-[38px] font-extrabold text-[#171C2C] leading-[1.18] tracking-tight text-balance"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Fleet Specifications
+              Fleet <span className="text-[#1937A5]">Specifications</span>
             </h2>
           </div>
 
@@ -574,32 +576,55 @@ export default function FleetClientView() {
       {/* 4. Fleet Standards */}
       <section className="py-12 md:py-16 bg-[#071329] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <p
-              className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#B6D94C] mb-1.5"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              OPERATIONAL STANDARDS
-            </p>
-            <h2
-              className="text-2xl sm:text-3xl font-bold text-white"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Built for Reliable Transit
-            </h2>
-            <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-10"
+          >
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B6D94C]/12 border border-[#B6D94C]/30 text-[11px] font-bold tracking-[0.14em] uppercase text-[#B6D94C]">
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#B6D94C]"
+                />
+                OPERATIONAL STANDARDS
+              </span>
+              <h2
+                className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-white leading-[1.18] tracking-tight text-balance"
+                style={{ fontFamily: "var(--font-manrope)" }}
+              >
+                Built for{" "}
+                <span className="text-[#B6D94C]">Reliable Transit</span>
+              </h2>
+            </div>
+            <div className="pl-3.5 border-l-2 border-[#B6D94C] md:max-w-sm">
+              <p className="text-[13.5px] sm:text-sm text-blue-100/80 leading-relaxed">
+                Every truck undergoes strict maintenance checks, GPS onboarding, and verified dispatch clearance.
+              </p>
+            </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {fleetStandards.map((item) => {
+            {fleetStandards.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl bg-white/[0.06] border border-white/10 p-5"
+                  className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/10 hover:border-[#B6D94C]/50 p-5 sm:p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-200"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#B6D94C]/15 border border-[#B6D94C]/30 flex items-center justify-center mb-3">
-                    <Icon className="w-5 h-5 text-[#B6D94C]" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[#B6D94C]/0 group-hover:bg-[#B6D94C] transition-colors duration-300"
+                  />
+                  <div className="flex items-start justify-between gap-3 mb-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#B6D94C]/15 border border-[#B6D94C]/30 flex items-center justify-center text-[#B6D94C] group-hover:bg-[#B6D94C] group-hover:text-[#071329] group-hover:scale-105 transition-all duration-300">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-extrabold tracking-widest text-white/25 stat-number">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
                   </div>
                   <h3
                     className="text-base font-bold text-white"
@@ -607,7 +632,7 @@ export default function FleetClientView() {
                   >
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-blue-100/75 mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-blue-100/75 mt-1.5 leading-relaxed">
                     {item.summary}
                   </p>
                 </div>

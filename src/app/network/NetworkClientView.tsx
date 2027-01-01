@@ -343,24 +343,33 @@ export default function NetworkClientView() {
       <section className="py-14 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#F8F5E6]">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
-          <div className="pb-10 md:pb-12 border-b border-[#171C2C]/15">
-            <p
-              className="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-[#6F8E16] mb-2"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              Connecting Businesses Across India
-            </p>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="pb-10 md:pb-12 border-b border-[#171C2C]/15 space-y-3"
+          >
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold tracking-[0.14em] uppercase text-[#1937A5]">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#1937A5]"
+              />
+              CONNECTING BUSINESSES ACROSS INDIA
+            </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#171C2C] tracking-tight leading-tight"
+              className="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold text-[#171C2C] tracking-tight leading-[1.18] text-balance"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
-              Our Logistics Network
+              Our{" "}
+              <span className="text-[#1937A5]">Logistics Network</span>
             </h2>
-            <div className="w-14 h-[3px] rounded-full bg-[#B6D94C] mt-3.5 mb-4" aria-hidden="true" />
-            <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed max-w-2xl">
-              We provide reliable transportation and logistics services across multiple states and major cities, ensuring seamless connectivity and timely deliveries.
-            </p>
-          </div>
+            <div className="pl-3.5 border-l-2 border-[#B6D94C]">
+              <p className="text-[14px] sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                We provide reliable transportation and logistics services across multiple states and major cities, ensuring seamless connectivity and timely deliveries.
+              </p>
+            </div>
+          </motion.div>
 
           {/* Full-Width Responsive Transparent India Map (No Card) */}
           <div className="py-8 sm:py-10 md:py-12 w-full flex justify-center border-b border-[#171C2C]/15">
@@ -454,52 +463,66 @@ export default function NetworkClientView() {
       {/* 4. Port Gateways */}
       <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#071329] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <p
-                className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#B6D94C] mb-1.5"
-                style={{ fontFamily: "var(--font-manrope)" }}
-              >
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-10"
+          >
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B6D94C]/12 border border-[#B6D94C]/30 text-[11px] font-bold tracking-[0.14em] uppercase text-[#B6D94C]">
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#B6D94C]"
+                />
                 MARITIME &amp; EXIM LANES
-              </p>
+              </span>
               <h2
-                className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight"
+                className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-white leading-[1.18] tracking-tight text-balance"
                 style={{ fontFamily: "var(--font-manrope)" }}
               >
-                Major Port Gateways
+                Major{" "}
+                <span className="text-[#B6D94C]">Port Gateways</span>
               </h2>
-              <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
             </div>
-            <p className="text-xs sm:text-sm text-blue-100/75 max-w-md">
-              Direct container haulage and inland connectivity across India&apos;s busiest seaports.
-            </p>
-          </div>
+            <div className="pl-3.5 border-l-2 border-[#B6D94C] md:max-w-sm">
+              <p className="text-[13.5px] sm:text-sm text-blue-100/80 leading-relaxed">
+                Direct container haulage and inland connectivity across India&apos;s busiest seaports.
+              </p>
+            </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {portGateways.map((port) => (
+            {portGateways.map((port, idx) => (
               <div
                 key={port.name}
-                className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 hover:border-[#B6D94C]/40 transition-all"
+                className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/10 hover:border-[#B6D94C]/50 p-5 hover:-translate-y-1 hover:shadow-xl transition-all duration-200"
               >
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#B6D94C]/15 border border-[#B6D94C]/30 flex items-center justify-center shrink-0">
-                    <Anchor className="w-5 h-5 text-[#B6D94C]" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[#B6D94C]/0 group-hover:bg-[#B6D94C] transition-colors duration-300"
+                />
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#B6D94C]/15 border border-[#B6D94C]/30 flex items-center justify-center shrink-0 text-[#B6D94C] group-hover:bg-[#B6D94C] group-hover:text-[#071329] group-hover:scale-105 transition-all duration-300">
+                    <Anchor className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3
-                      className="text-base font-bold text-white leading-snug"
-                      style={{ fontFamily: "var(--font-manrope)" }}
-                    >
-                      {port.name}
-                    </h3>
-                    <p className="text-[11px] font-semibold text-[#B6D94C] mt-0.5">
-                      {port.location}
-                    </p>
-                    <p className="text-xs text-blue-100/75 mt-2 leading-relaxed">
-                      {port.focus}
-                    </p>
-                  </div>
+                  <span className="text-xs font-extrabold tracking-widest text-white/25 stat-number">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
                 </div>
+                <h3
+                  className="text-base font-bold text-white leading-snug"
+                  style={{ fontFamily: "var(--font-manrope)" }}
+                >
+                  {port.name}
+                </h3>
+                <p className="text-[11px] font-semibold text-[#B6D94C] mt-0.5">
+                  {port.location}
+                </p>
+                <p className="text-xs sm:text-[13px] text-blue-100/75 mt-2 leading-relaxed">
+                  {port.focus}
+                </p>
               </div>
             ))}
           </div>

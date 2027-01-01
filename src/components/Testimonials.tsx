@@ -58,16 +58,33 @@ export default function Testimonials() {
   return (
     <section className="section-padding bg-[#F8F5E6]">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8 md:mb-12">
-          <p className="eyebrow">CLIENT TESTIMONIALS</p>
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="mb-8 md:mb-12 space-y-3"
+        >
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF1FC] border border-[#1937A5]/15 text-[11px] font-bold tracking-[0.14em] text-[#1937A5] uppercase">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-[#1937A5]"
+            />
+            CLIENT TESTIMONIALS
+          </span>
           <h2
-            className="text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[32px] lg:text-[40px] font-bold text-[#171C2C] leading-tight whitespace-nowrap"
+            className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold text-[#171C2C] leading-[1.18] tracking-tight text-balance"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
-            What Our Clients Say
+            What Our <span className="text-[#1937A5]">Clients Say</span>
           </h2>
-          <div className="w-11 h-1 rounded-full bg-[#B6D94C] mt-2.5" aria-hidden="true" />
-        </div>
+          <div className="pl-3.5 border-l-2 border-[#B6D94C]">
+            <p className="text-[13.5px] sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+              Trusted by operations and supply chain leaders across India&apos;s manufacturing and industrial corridors.
+            </p>
+          </div>
+        </motion.div>
 
         <div
           className="relative max-w-3xl mx-auto flex items-center gap-2 sm:gap-5"

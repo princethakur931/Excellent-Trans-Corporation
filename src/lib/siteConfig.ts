@@ -64,7 +64,7 @@ export const siteConfig = {
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=18.664277,73.7676707",
     embedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.175!2d73.7676707!3d18.664277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b7569abaca45%3A0xcefde5ae6333c128!2sExcellent%20Trans%20Corporation!5e1!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.175!2d73.7676707!3d18.664277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b7569abaca45%3A0xcefde5ae6333c128!2sExcellent%20Trans%20Corporation!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
   },
 
   social: {
