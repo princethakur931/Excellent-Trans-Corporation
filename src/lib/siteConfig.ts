@@ -53,6 +53,19 @@ export const siteConfig = {
   email: "info@excellenttranscorporation.in",
   whatsappNumber: "919870407755",
   address: "Transport Nagar - Nigdi, Pune, Maharashtra, India",
+  headquartersMap: {
+    name: "Excellent Trans Corporation",
+    label: "Pune Headquarter",
+    address: "Transport Nagar - Nigdi, Pune, Maharashtra, India",
+    lat: 18.664277,
+    lng: 73.7676707,
+    googleMapsUrl:
+      "https://www.google.com/maps/place/Excellent+Trans+Corporation/@18.664277,73.7676707,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2b7569abaca45:0xcefde5ae6333c128!8m2!3d18.664277!4d73.7676707!16s%2Fg%2F11_2kk5nlg?entry=ttu",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=18.664277,73.7676707",
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.175!2d73.7676707!3d18.664277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b7569abaca45%3A0xcefde5ae6333c128!2sExcellent%20Trans%20Corporation!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
+  },
 
   social: {
     facebook: "#contact",
