@@ -26,7 +26,7 @@ export default function Footer() {
             >
               <NorthlineLogo variant="dark" />
             </Link>
-            <p className="text-[13px] md:text-sm text-white/70 leading-relaxed max-w-[290px] md:max-w-xs mb-5">
+            <p className="text-[15px] md:text-sm text-white/75 md:text-white/70 leading-relaxed max-w-[340px] md:max-w-xs mb-5">
               {siteConfig.companyDescription}
             </p>
             <div className="flex items-center justify-center md:justify-start gap-3.5 md:gap-3">
@@ -64,7 +64,7 @@ export default function Footer() {
           {/* Column 2 — Quick Links */}
           <div className="lg:col-span-4 border-t border-white/10 pt-6 md:border-t-0 md:pt-0">
             <h3
-              className="text-base font-bold text-white text-center md:text-left tracking-wide md:tracking-normal mb-2 md:mb-4"
+              className="text-[18px] md:text-base font-bold text-white text-center md:text-left tracking-wide md:tracking-normal mb-2 md:mb-4"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Quick Links
@@ -87,7 +87,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="flex md:inline-flex items-center justify-center md:justify-start w-full md:w-auto min-h-[42px] md:min-h-0 px-3 py-2 md:px-0 md:py-1 rounded-xl md:rounded-none bg-white/[0.04] md:bg-transparent border border-white/10 md:border-0 text-center md:text-left text-sm font-medium md:font-normal text-white/80 md:text-white/70 hover:text-[#B6D94C] hover:border-[#B6D94C]/40 hover:bg-white/[0.08] md:hover:bg-transparent md:hover:border-0 transition-all"
+                    className="flex md:inline-flex items-center justify-center md:justify-start w-full md:w-auto min-h-[44px] md:min-h-0 px-3 py-2.5 md:px-0 md:py-1 rounded-xl md:rounded-none bg-white/[0.04] md:bg-transparent border border-white/10 md:border-0 text-center md:text-left text-[15px] md:text-sm font-medium md:font-normal text-white/85 md:text-white/70 hover:text-[#B6D94C] hover:border-[#B6D94C]/40 hover:bg-white/[0.08] md:hover:bg-transparent md:hover:border-0 transition-all"
                   >
                     {item.label}
                   </Link>
@@ -99,7 +99,7 @@ export default function Footer() {
           {/* Column 3 — Contact Us */}
           <div className="lg:col-span-4 border-t border-white/10 pt-6 md:border-t-0 md:pt-0">
             <h3
-              className="text-base font-bold text-white text-center md:text-left tracking-wide md:tracking-normal mb-2 md:mb-4"
+              className="text-[18px] md:text-base font-bold text-white text-center md:text-left tracking-wide md:tracking-normal mb-2 md:mb-4"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Contact Us
@@ -118,10 +118,10 @@ export default function Footer() {
                     <Phone className="w-4 h-4 text-[#B6D94C]" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block md:hidden text-[10px] font-semibold uppercase tracking-wider text-white/45 mb-0.5">
+                    <span className="block md:hidden text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-0.5">
                       24x7 Dispatch Desk
                     </span>
-                    <span className="block text-sm font-medium md:font-normal text-white/90 md:text-white/75 group-hover:text-[#B6D94C] transition-colors">
+                    <span className="block text-[15px] md:text-sm font-medium md:font-normal text-white/95 md:text-white/75 group-hover:text-[#B6D94C] transition-colors">
                       {siteConfig.phone}
                     </span>
                   </div>
@@ -136,10 +136,10 @@ export default function Footer() {
                     <Mail className="w-4 h-4 text-[#B6D94C]" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block md:hidden text-[10px] font-semibold uppercase tracking-wider text-white/45 mb-0.5">
+                    <span className="block md:hidden text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-0.5">
                       Email Us
                     </span>
-                    <span className="block text-[13px] sm:text-sm font-medium md:font-normal text-white/90 md:text-white/75 group-hover:text-[#B6D94C] transition-colors break-all">
+                    <span className="block text-[13.5px] sm:text-[14.5px] md:text-sm font-medium md:font-normal text-white/95 md:text-white/75 group-hover:text-[#B6D94C] transition-colors break-all">
                       {siteConfig.email}
                     </span>
                   </div>
@@ -156,10 +156,10 @@ export default function Footer() {
                     <MapPin className="w-4 h-4 text-[#B6D94C]" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block md:hidden text-[10px] font-semibold uppercase tracking-wider text-white/45 mb-0.5">
+                    <span className="block md:hidden text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-0.5">
                       Pune Head Office
                     </span>
-                    <span className="block text-sm font-medium md:font-normal text-white/90 md:text-white/70 group-hover:text-[#B6D94C] transition-colors leading-snug">
+                    <span className="block text-[15px] md:text-sm font-medium md:font-normal text-white/95 md:text-white/70 group-hover:text-[#B6D94C] transition-colors leading-snug">
                       {siteConfig.address}
                     </span>
                   </div>
@@ -171,28 +171,32 @@ export default function Footer() {
 
         {/* Bottom Footer */}
         <div className="pt-6 pb-1 sm:pb-0 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
-          <p className="text-xs text-white/60 leading-relaxed">
+          <p className="text-[13px] md:text-xs text-white/65 md:text-white/60 leading-relaxed">
             &copy; 2027{" "}
-            <span className="font-semibold text-white/85">
+            <span className="font-semibold text-white/90 md:text-white/85">
               {siteConfig.companyFullName}
             </span>
             . All rights reserved.
           </p>
-          <div className="flex items-center justify-center gap-3 text-xs font-medium text-white/70">
+          <div className="flex items-center justify-center gap-4 text-[13px] md:text-xs font-medium text-white/75 md:text-white/70">
             <Link
               href="/privacy-policy"
-              className="whitespace-nowrap hover:text-[#B6D94C] transition-colors py-1"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#B6D94C] transition-colors py-1"
             >
+              <span
+                aria-hidden="true"
+                className="w-1 h-1 rounded-full bg-[#B6D94C]/60 shrink-0"
+              />
               Privacy Policy
             </Link>
-            <span
-              aria-hidden="true"
-              className="w-1 h-1 rounded-full bg-[#B6D94C]/60 shrink-0"
-            />
             <Link
               href="/terms-and-conditions"
-              className="whitespace-nowrap hover:text-[#B6D94C] transition-colors py-1"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#B6D94C] transition-colors py-1"
             >
+              <span
+                aria-hidden="true"
+                className="w-1 h-1 rounded-full bg-[#B6D94C]/60 shrink-0"
+              />
               Terms &amp; Conditions
             </Link>
           </div>
